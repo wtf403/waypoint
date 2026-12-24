@@ -1,0 +1,119 @@
+name: Private app source release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-source-private-release
+  cancel-in-progress: false
+
+jobs:
+  package-release:
+    if: >-
+      github.repository == 'wtf403/waypoint' &&
+      github.repository_owner == 'wtf403' &&
+      github.event.repository.private == true &&
+      github.actor == 'wtf403' &&
+      github.triggering_actor == 'wtf403' &&
+      github.event_name == 'push' &&
+      github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      APP_SOURCE_REPOSITORY: wtf403/waypoint
+    steps:
+      - name: Check out reviewed main and tag history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate identity, exact tag and source revision
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_AFTER: ${{ github.event.after }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='wtf403/waypoint'
+          test "$GITHUB_REPOSITORY" = "$repo"
+          test "$GITHUB_ACTOR" = wtf403
+          test "$GITHUB_TRIGGERING_ACTOR" = wtf403
+          test "$GITHUB_REF_TYPE" = tag
+          test "$(gh api "repos/$repo" --jq '.full_name + ":" + (.private|tostring) + ":" + .owner.login + ":" + .default_branch')" = "$repo:true:wtf403:main"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag="${GITHUB_REF#refs/tags/}"
+          else
+            exit 1
+          fi
+          [[ "$tag" =~ ^v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$ ]]
+          ref_sha="$(git rev-parse --verify "refs/tags/$tag")"
+          commit="$(git rev-parse --verify "refs/tags/$tag^{commit}")"
+          [[ "$ref_sha" =~ ^[0-9a-f]{40}$ && "$commit" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$commit" refs/remotes/origin/main
+          # Do not use a different publisher/validator than the reviewed tag.
+          git diff --quiet "$commit" HEAD -- .github/workflows/release.yml .github/scripts/package_app_source.py .github/scripts/publish_app_source.py
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$ref_sha"
+          [[ "$EVENT_AFTER" == "$commit" || "$EVENT_AFTER" == "$ref_sha" ]]
+          [[ "$GITHUB_SHA" == "$commit" || "$GITHUB_SHA" == "$ref_sha" ]]
+          printf 'tag=%s\nref_sha=%s\ncommit=%s\n' "$tag" "$ref_sha" "$commit" >> "$GITHUB_OUTPUT"
+      - name: Package exact reviewed version without executing app code
+        env:
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
+          RELEASE_COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          set -euo pipefail
+          directory="$RUNNER_TEMP/app-source-release"
+          mkdir -m 700 "$directory"
+          python3 .github/scripts/package_app_source.py "$APP_SOURCE_REPOSITORY" "$RELEASE_TAG" "$RELEASE_COMMIT" "$directory/${APP_SOURCE_REPOSITORY##*/}-source-$RELEASE_TAG.zip"
+      - name: Publish only new private release and verify uploaded digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
+          RELEASE_COMMIT: ${{ steps.source.outputs.commit }}
+          TAG_REF_SHA: ${{ steps.source.outputs.ref_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='wtf403/waypoint'
+          tag="$RELEASE_TAG"
+          directory="$RUNNER_TEMP/app-source-release"
+          test "$(gh api "repos/$repo" --jq '.full_name + ":" + (.private|tostring) + ":" + .owner.login + ":" + .default_branch')" = "$repo:true:wtf403:main"
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$TAG_REF_SHA"
+          # List all release metadata, including drafts. Never use a generic
+          # "release view failed" result as permission to create or overwrite.
+          result="$RUNNER_TEMP/app-source-release-list.json"
+          gh api --paginate --slurp "repos/$repo/releases?per_page=100" > "$result"
+          python3 .github/scripts/publish_app_source.py absent "$tag" "$result"
+          # Create draft first. If any subsequent check fails, leave the draft
+          # for explicit owner recovery; never clobber or auto-delete.
+          # Use the REST creation response's exact numeric ID, not a subsequent
+          # eventually consistent release-list lookup. Never retry a write.
+          created="$RUNNER_TEMP/app-source-release-created.json"
+          gh api --method POST "repos/$repo/releases" \
+            -f tag_name="$tag" -f target_commitish="$RELEASE_COMMIT" \
+            -f name="App source $tag" -f body="Private source package from commit $RELEASE_COMMIT. No server deployment." \
+            -F draft=true -F prerelease=false > "$created"
+          release_id="$(python3 .github/scripts/publish_app_source.py created-id "$tag" "$RELEASE_COMMIT" "$created")"
+          # Upload only to the newly created release ID; the helper verifies
+          # the API's upload URL exactly and refuses redirects/asset collisions.
+          python3 .github/scripts/publish_app_source.py upload-created "$tag" "$RELEASE_COMMIT" "$directory" "$created"
+          # Retry readback only, with a bounded wait for newly uploaded assets.
+          # Every 200 must identify the same draft; contradictory metadata fails closed.
+          python3 .github/scripts/publish_app_source.py wait-draft "$tag" "$RELEASE_COMMIT" "$directory" "$created" "$RUNNER_TEMP/app-source-release-draft.json"
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$TAG_REF_SHA"
+          test "$(gh api "repos/$repo" --jq '.full_name + ":" + (.private|tostring) + ":" + .owner.login + ":" + .default_branch')" = "$repo:true:wtf403:main"
+          gh api --method PATCH "repos/$repo/releases/$release_id" -F draft=false > "$RUNNER_TEMP/app-source-release-published.json"
+          python3 .github/scripts/publish_app_source.py verify-published-id "$tag" "$RELEASE_COMMIT" "$directory" "$created" "$RUNNER_TEMP/app-source-release-published.json"
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "$TAG_REF_SHA"
+          test "$(gh api "repos/$repo" --jq '.full_name + ":" + (.private|tostring) + ":" + .owner.login + ":" + .default_branch')" = "$repo:true:wtf403:main"
+          echo "Private release $tag verified; no server deployment."
