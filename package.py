@@ -37,7 +37,7 @@ def verify():
     if (set(app)!={"route","server_name","title","tool_name","resource_uri","html_sha256"}
             or app["route"]!="life-os" or app["server_name"]!="life-os-preview"
             or app["title"]!="Waypoint" or app["tool_name"]!="life_os.open"
-            or app["resource_uri"]!="ui://life-os-preview/today-v0.1.9"
+            or app["resource_uri"]!="ui://life-os-preview/today-v0.2.0"
             or app["html_sha256"]!=digest(blobs["app/index.html"])):
         raise ValueError("descriptor contract mismatch")
     return blobs

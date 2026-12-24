@@ -35,23 +35,32 @@
 .clear-draft{padding:5px 0;margin-top:10px;font-size:12px;color:var(--muted);border:0}
 @media(max-width:480px){.viz-card{padding:14px}.viz-heat{gap:5px;grid-template-columns:minmax(76px,1.35fr) repeat(7,minmax(13px,1fr))}.viz-label{font-size:11px}.viz-cell{height:22px}.viz-wheel{grid-template-columns:1fr;justify-items:center;gap:0}.wheel-info{width:100%}.wheel-info strong{font-size:20px}.rating-grid{gap:8px}.rating-row{font-size:11px}}
 
-/* Dashboard only: private data is never inferred or persisted. */
-.dash-board{--dash-bg:#111315;--dash-card:#191b1e;--dash-line:#2b2e32;--dash-text:#f4f5f7;--dash-muted:#a0a5ae;--dash-accent:#8dc9a0;background:var(--dash-bg);color:var(--dash-text);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;color-scheme:dark}
-.dash-board h2,.dash-board h3{margin:0;color:var(--dash-text);font-weight:620;letter-spacing:-.025em}.dash-board h2{font-size:21px}.dash-board h3{font-size:15px}.dash-board p,.dash-board small{color:var(--dash-muted);margin:0}.dash-head,.dash-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dash-head small,.dash-card-head small{font-size:11px;display:block;margin-top:3px}.dash-toggle{border:1px solid var(--dash-line);border-radius:8px;padding:6px 9px;color:var(--dash-text);font-size:11px}.dash-demo{font-size:11px;color:#f1ca83!important}
-.dash-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-stat,.dash-card{border:1px solid var(--dash-line);background:var(--dash-card);border-radius:12px;padding:14px;margin:0}.dash-stat strong{display:block;font-size:25px;font-weight:640;letter-spacing:-.045em;margin:4px 0}.dash-stat small{font-size:11px;display:block}.dash-card{min-width:0}.dash-card-head{margin-bottom:16px}
-.dash-rank{display:grid;gap:11px}.dash-row{display:grid;grid-template-columns:26px minmax(80px,1fr) minmax(45px,.75fr) 42px;align-items:center;gap:9px}.dash-symbol{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;border:1px solid var(--dash-line);color:var(--dash-accent);font-size:15px}.dash-name{font-size:12px;overflow-wrap:anywhere}.dash-track{height:6px;border-radius:5px;background:#34383c;overflow:hidden}.dash-fill{height:100%;border-radius:5px;background:var(--dash-accent)}.dash-rate{text-align:right;font-size:11px;color:var(--dash-muted);font-variant-numeric:tabular-nums}
-.dash-chart{width:100%;aspect-ratio:340/128;display:block}.dash-chart text{fill:var(--dash-muted);font:9px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}.dash-chart .grid{stroke:var(--dash-line);stroke-width:1}.dash-chart .area{fill:var(--dash-accent);opacity:.16}.dash-chart .trace{fill:none;stroke:var(--dash-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dash-calendar-scroll{overflow-x:auto;padding-bottom:4px}.dash-calendar{display:grid;grid-template-columns:repeat(53,minmax(7px,1fr));grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;min-width:530px}.dash-day{aspect-ratio:1;border-radius:2px;background:#2c3034;border:1px solid transparent;box-sizing:border-box}.dash-day.l0{background:#34393c}.dash-day.l1{background:#345746}.dash-day.l2{background:#487e58}.dash-day.l3{background:#659e70}.dash-day.l4{background:var(--dash-accent)}.dash-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:10px;color:var(--dash-muted);font-size:10px}.dash-legend .dash-day{width:10px;height:10px}.dash-hint{font-size:11px;margin-top:10px!important}
-@media(max-width:420px){.dash-board{padding:12px;gap:12px}.dash-card,.dash-stat{padding:12px}.dash-row{grid-template-columns:22px minmax(76px,1fr) minmax(30px,.6fr) 35px;gap:6px}.dash-symbol{width:21px;height:21px}.dash-stat strong{font-size:22px}}
-
+/* Native theme: host colors when supplied, system defaults otherwise. */
+.dash-board{--dash-card:var(--color-background-secondary,color-mix(in srgb,CanvasText 4%,Canvas));--dash-line:var(--color-border-primary,color-mix(in srgb,CanvasText 14%,Canvas));--dash-text:var(--color-text-primary,CanvasText);--dash-muted:var(--color-text-secondary,GrayText);--dash-accent:#3d8058;color:var(--dash-text);padding:8px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(prefers-color-scheme:dark){.dash-board{--dash-accent:#8ac69a}}
+:root[data-theme="light"] .dash-board{--dash-accent:#3d8058}
+:root[data-theme="dark"] .dash-board{--dash-accent:#8ac69a}
+.dash-board h3{margin:0;font-size:14px;font-weight:600;letter-spacing:-.015em}.dash-board p,.dash-board small{color:var(--dash-muted);margin:0}.dash-head,.dash-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.dash-head small,.dash-card-head small{font-size:11px;display:block;margin-top:3px}.dash-toggle{border:1px solid var(--dash-line);border-radius:7px;padding:5px 8px;color:var(--dash-text);font-size:11px}.dash-demo{font-size:11px;font-weight:600}.dash-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dash-stat{border:1px solid var(--dash-line);border-radius:10px;padding:10px 12px;margin:0}.dash-stat strong{display:block;font-size:23px;font-weight:600;letter-spacing:-.04em;margin:3px 0}.dash-stat small{font-size:11px;display:block}.dash-card{border-top:1px solid var(--dash-line);padding:12px 0 0;margin:0;min-width:0}.dash-card-head{margin-bottom:12px}
+.dash-rank{display:grid;gap:9px}.dash-row{display:grid;grid-template-columns:24px minmax(80px,1fr) minmax(45px,.75fr) 42px;align-items:center;gap:8px}.dash-symbol{width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:var(--dash-card);color:var(--dash-accent);font-size:15px}.dash-name{font-size:12px;overflow-wrap:anywhere}.dash-track{height:5px;border-radius:5px;background:var(--dash-line);overflow:hidden}.dash-fill{height:100%;border-radius:5px;background:var(--dash-accent)}.dash-rate{text-align:right;font-size:11px;color:var(--dash-muted);font-variant-numeric:tabular-nums}
+.dash-chart{width:100%;max-height:150px;display:block}.dash-chart text{fill:var(--dash-muted);font:9px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}.dash-chart .grid{stroke:var(--dash-line);stroke-width:1}.dash-chart .area{fill:var(--dash-accent);opacity:.12}.dash-chart .trace{fill:none;stroke:var(--dash-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dash-calendar-scroll{overflow-x:auto;padding-bottom:4px}.dash-calendar{display:grid;grid-template-columns:repeat(53,minmax(6px,1fr));grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:2px;min-width:422px;max-width:650px}.dash-day{aspect-ratio:1;border-radius:2px;background:var(--dash-line);box-sizing:border-box}.dash-day.l0{background:var(--dash-line)}.dash-day.l1{background:color-mix(in srgb,var(--dash-accent) 25%,var(--dash-card))}.dash-day.l2{background:color-mix(in srgb,var(--dash-accent) 50%,var(--dash-card))}.dash-day.l3{background:color-mix(in srgb,var(--dash-accent) 75%,var(--dash-card))}.dash-day.l4{background:var(--dash-accent)}.dash-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:8px;color:var(--dash-muted);font-size:10px}.dash-legend .dash-day{width:9px;height:9px}.dash-hint{font-size:12px;line-height:1.5}.dash-empty{margin:0;border:1px solid var(--dash-line);border-radius:10px;padding:14px 12px}.dash-empty h3{margin-bottom:4px}.dash-empty p{font-size:12px}.dash-board .dash-demo{color:var(--dash-muted)}
+@media(max-width:420px){.dash-board{padding:8px;gap:12px}.dash-stat{padding:9px}.dash-row{grid-template-columns:22px minmax(76px,1fr) minmax(30px,.6fr) 35px;gap:6px}}
 </style></head><body><main>
 <nav role="tablist" aria-label="Waypoint views"><button role="tab" aria-selected="true" data-view="today">Habits</button><button role="tab" aria-selected="false" data-view="goals">Goals</button><button role="tab" aria-selected="false" data-view="tasks">Reminders</button><button role="tab" aria-selected="false" data-view="calendar">Calendar</button><button role="tab" aria-selected="false" data-view="memory">Memory</button></nav>
 <div id="design-panel" aria-label="Design draft visualizations"></div>
-<div id="content" role="tabpanel" aria-live="polite" aria-busy="false"><p class="empty">No authorized Waypoint connection. Your data will appear here after you connect your owner store.</p></div>
+<div id="content" role="tabpanel" aria-live="polite" aria-busy="false"></div>
 </main><script>
 (()=>{'use strict';
 const root=document.getElementById('content'),tabs=[...document.querySelectorAll('[data-view]')];
 let view='today',origin='*',host=null,ready=false,disposed=false,seq=10,pending=null,timer;
 const send=m=>window.parent.postMessage({jsonrpc:'2.0',...m},origin);
+const themeColors=['--color-background-primary','--color-background-secondary','--color-text-primary','--color-text-secondary','--color-border-primary'];
+function applyHostTheme(context){
+ if(!context||typeof context!=='object')return;
+ const style=document.documentElement.style;
+ if(context.theme==='dark'||context.theme==='light'){document.documentElement.dataset.theme=context.theme;style.colorScheme=context.theme}
+ const vars=context.styles?.variables;if(!vars||typeof vars!=='object')return;
+ for(const key of themeColors){if(!Object.hasOwn(vars,key))continue;const value=vars[key];if(typeof value==='string'&&value.length<=128&&CSS.supports('color',value)&&!/[;{}]|url\s*\(/i.test(value))style.setProperty(key,value);else style.removeProperty(key)}
+}
 const el=(name,value)=>{const n=document.createElement(name);if(value!==undefined)n.textContent=String(value);return n};
 
  const design=document.getElementById('design-panel');
@@ -92,11 +101,12 @@ const el=(name,value)=>{const n=document.createElement(name);if(value!==undefine
  // Fixed simulated history; no owner data or current date/time is consulted.
  function demoDays(){return Array.from({length:365},(_,d)=>dashHabits.map((_,h)=>((d*31+h*17+d%11*7)%100)<(42+((h*13)%45))))}
  function renderDashboard(){
-  const board=el('div');board.className='dash-board';const header=el('div');header.className='dash-head';const title=el('div');title.append(el('h2','Habits'),el('small',dashboardDemo?'Example dashboard · fictional data':'Your habit dashboard · not connected'));const toggle=el('button',dashboardDemo?'Hide example':'Preview example');toggle.className='dash-toggle';toggle.type='button';toggle.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;dashboardDemo=!dashboardDemo;renderDesign()});header.append(title,toggle);board.append(header);
+  const board=el('div');board.className='dash-board';const header=el('div');header.className='dash-head';const title=el('div');title.append(el('small',dashboardDemo?'Example · fictional data':'Not connected'));const toggle=el('button',dashboardDemo?'Hide example':'Preview example');toggle.className='dash-toggle';toggle.type='button';toggle.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;dashboardDemo=!dashboardDemo;renderDesign()});header.append(title,toggle);board.append(header);
   const days=dashboardDemo?demoDays():null, counts=days?days.map(day=>day.filter(Boolean).length):null, rows=counts?counts.map(n=>n/dashHabits.length):null;
   if(dashboardDemo){const notice=el('p','Example only — all habits, counts and scores are fictional.');notice.className='dash-demo';board.append(notice)}
   const summary=el('div');summary.className='dash-summary';let streak=0;if(counts)for(let i=counts.length-1;i>=0&&counts[i]===dashHabits.length;i--)streak++;
   for(const [label,value,caption] of [['Current streak',counts?streak+' days':'—','Consecutive fully completed days'],['Today',counts?counts.at(-1)+' / '+dashHabits.length:'— / —','Habits completed / planned']]){const card=el('div');card.className='dash-stat';card.append(el('small',label),el('strong',value),el('small',caption));summary.append(card)}board.append(summary);
+  if(!days){const empty=el('section');empty.className='dash-empty';empty.append(el('h3','No habit records'),el('p','Rankings, yearly consistency and calendar appear when an authorized habit source is connected.'));board.append(empty);return board}
   const habits=dashSection('Ranked habits','Completion over the last 365 days');const list=el('div');list.className='dash-rank';
   if(days){const ranked=dashHabits.map(([symbol,name],h)=>({symbol,name,pct:Math.round(100*days.filter(day=>day[h]).length/days.length)})).sort((a,b)=>b.pct-a.pct);for(const h of ranked){const row=el('div');row.className='dash-row';const icon=el('span',h.symbol);icon.className='dash-symbol';icon.setAttribute('aria-hidden','true');const name=el('span',h.name);name.className='dash-name';const track=el('div');track.className='dash-track';track.setAttribute('aria-hidden','true');const fill=el('div');fill.className='dash-fill';fill.style.width=h.pct+'%';track.append(fill);const rate=el('span',h.pct+'%');rate.className='dash-rate';row.append(icon,name,track,rate);list.append(row)}}
   else {const empty=el('p','No habit source connected. Connect an authorized habit store to see rankings.');empty.className='dash-hint';list.append(empty)}
@@ -124,7 +134,7 @@ const el=(name,value)=>{const n=document.createElement(name);if(value!==undefine
  function renderDesign(){design.replaceChildren();design.hidden=view!=='today'&&view!=='goals';if(view==='today')design.append(renderDashboard());else if(view==='goals')design.append(renderGoals())}
  renderDesign();
 
-function state(message,busy=false){root.replaceChildren(el('p',message));root.setAttribute('aria-busy',String(busy))}
+function state(message,busy=false){root.replaceChildren();if(view!=='today'||busy||!message.startsWith('No authorized Waypoint connection'))root.append(el('p',message));root.setAttribute('aria-busy',String(busy))}
 function list(title,group,detail){
  const section=el('section');section.append(el('h2',title));const rows=group&&Array.isArray(group.items)?group.items.slice(0,30):[];
  if(!rows.length)section.append(el('p','Nothing scheduled.'));
@@ -186,12 +196,13 @@ if(window.parent!==window){
  window.addEventListener('message',event=>{
   if(disposed||event.source!==window.parent||!event.data||event.data.jsonrpc!=='2.0'||(host!==null&&event.origin!==host))return;
   const m=event.data;
-  if(m.id===1&&host===null&&m.result&&typeof m.result.protocolVersion==='string'){host=event.origin;origin=host==='null'?'*':host;ready=true;send({method:'ui/notifications/initialized'});clearData();return}
+  if(m.id===1&&host===null&&m.result&&typeof m.result.protocolVersion==='string'){host=event.origin;origin=host==='null'?'*':host;ready=true;applyHostTheme(m.result.hostContext);send({method:'ui/notifications/initialized'});clearData();return}
   if(host===null)return;
+  if(m.method==='ui/notifications/host-context-changed'){applyHostTheme(m.params);return}
   if(pending!==null&&m.id===pending){clearTimeout(timer);timer=undefined;pending=null;if(document.visibilityState!=='visible')return;if(m.error||!m.result||m.result.isError)state('View unavailable. Select this tab again to retry.');else render(m.result.structuredContent);return}
   if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){send({id:m.id,result:{}});disposed=true;ready=false;selfRatings.fill(null);design.replaceChildren();design.hidden=true;clearData();for(const tab of tabs)tab.disabled=true;state('Waypoint closed.');return}
   if(m.method==='ping'&&Object.hasOwn(m,'id'))send({id:m.id,result:{}})
  });
- send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.1.9'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
+ send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.2.0'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
 }
 })();</script></body></html>
