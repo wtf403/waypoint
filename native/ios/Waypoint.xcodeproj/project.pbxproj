@@ -1,0 +1,445 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */; };
+		93EFEE4D8B1229F4F1106B96 /* WaypointWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C0A6BFB2779441E9B359E0A0 /* WidgetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275704EC17427AC5596D4ACE /* WidgetStats.swift */; };
+		C7A04CC3D225B66E2FBCE30F /* WidgetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275704EC17427AC5596D4ACE /* WidgetStats.swift */; };
+		EB1BAD26D6D1B3B7B8E383E5 /* WaypointApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4806246D0F1AC28DE90C507A /* WaypointApp.swift */; };
+		F6EBDFF4B66FFE149CAC7F1B /* FlameWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */; };
+		FB6E5FD2B773E503B6409EAE /* FlameWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9B3F5506917F5FB5D65ED6CF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B33832DCC50BBF6D04EAD6FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99F4EEF4AF46A7B764FC54D6;
+			remoteInfo = WaypointWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		870680C9FD5E6D8D315CDB6D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				93EFEE4D8B1229F4F1106B96 /* WaypointWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WaypointWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		275704EC17427AC5596D4ACE /* WidgetStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStats.swift; sourceTree = "<group>"; };
+		4806246D0F1AC28DE90C507A /* WaypointApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointApp.swift; sourceTree = "<group>"; };
+		5714B9F6E46459E0580D6773 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		758BB0A98505BF2010307F35 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlameWidgetCard.swift; sourceTree = "<group>"; };
+		BA0E993CFF4FC1F5EB46A65E /* Waypoint.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Waypoint.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointWidget.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		48DBDF277774A48A4A61A668 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BA0E993CFF4FC1F5EB46A65E /* Waypoint.app */,
+				0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4E35DD7639881259D9DC5B12 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5714B9F6E46459E0580D6773 /* Info.plist */,
+				4806246D0F1AC28DE90C507A /* WaypointApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8B5DD9A4D58A4E6A6FF4654E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */,
+				275704EC17427AC5596D4ACE /* WidgetStats.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A167831D5582DA519E4DBDB9 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				758BB0A98505BF2010307F35 /* Info.plist */,
+				D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		E6D07D279A9539D3CB3AC7C2 = {
+			isa = PBXGroup;
+			children = (
+				4E35DD7639881259D9DC5B12 /* App */,
+				8B5DD9A4D58A4E6A6FF4654E /* Shared */,
+				A167831D5582DA519E4DBDB9 /* Widget */,
+				48DBDF277774A48A4A61A668 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		99F4EEF4AF46A7B764FC54D6 /* WaypointWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1CBBF944EEE99A3EDA9D1C99 /* Build configuration list for PBXNativeTarget "WaypointWidget" */;
+			buildPhases = (
+				3F04EE0AB763F6E85DAFE122 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WaypointWidget;
+			packageProductDependencies = (
+			);
+			productName = WaypointWidget;
+			productReference = 0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C2F92D227913837FFA259593 /* Waypoint */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B18DD62BC49AA7DECA8DB5A /* Build configuration list for PBXNativeTarget "Waypoint" */;
+			buildPhases = (
+				B3B4E65E85A6C36A0EDE4C8A /* Sources */,
+				870680C9FD5E6D8D315CDB6D /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9452ED153FEC0116DB5C5278 /* PBXTargetDependency */,
+			);
+			name = Waypoint;
+			packageProductDependencies = (
+			);
+			productName = Waypoint;
+			productReference = BA0E993CFF4FC1F5EB46A65E /* Waypoint.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B33832DCC50BBF6D04EAD6FA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					99F4EEF4AF46A7B764FC54D6 = {
+						DevelopmentTeam = "";
+					};
+					C2F92D227913837FFA259593 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 61ECA9088B277AB8DAAEB920 /* Build configuration list for PBXProject "Waypoint" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E6D07D279A9539D3CB3AC7C2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 48DBDF277774A48A4A61A668 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C2F92D227913837FFA259593 /* Waypoint */,
+				99F4EEF4AF46A7B764FC54D6 /* WaypointWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3F04EE0AB763F6E85DAFE122 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB6E5FD2B773E503B6409EAE /* FlameWidgetCard.swift in Sources */,
+				91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */,
+				C0A6BFB2779441E9B359E0A0 /* WidgetStats.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3B4E65E85A6C36A0EDE4C8A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6EBDFF4B66FFE149CAC7F1B /* FlameWidgetCard.swift in Sources */,
+				EB1BAD26D6D1B3B7B8E383E5 /* WaypointApp.swift in Sources */,
+				C7A04CC3D225B66E2FBCE30F /* WidgetStats.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9452ED153FEC0116DB5C5278 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99F4EEF4AF46A7B764FC54D6 /* WaypointWidget */;
+			targetProxy = 9B3F5506917F5FB5D65ED6CF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05F475883A011F7622EF250E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.waypoint.preview;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		13E5BFC80E7D1E7E9DF2F585 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WAYPOINT_APP_GROUP = "";
+				WAYPOINT_CHATGPT_PLUGIN_ID = "";
+			};
+			name = Release;
+		};
+		311CD03FD6C68340024EA4E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.waypoint.preview.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		481A06D51B655A13C63492AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.waypoint.preview.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6EA31810FE5E670CD297FDC3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WAYPOINT_APP_GROUP = "";
+				WAYPOINT_CHATGPT_PLUGIN_ID = "";
+			};
+			name = Debug;
+		};
+		6F9A13B39241EEE5657B338E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.waypoint.preview;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1CBBF944EEE99A3EDA9D1C99 /* Build configuration list for PBXNativeTarget "WaypointWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				311CD03FD6C68340024EA4E6 /* Debug */,
+				481A06D51B655A13C63492AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		61ECA9088B277AB8DAAEB920 /* Build configuration list for PBXProject "Waypoint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EA31810FE5E670CD297FDC3 /* Debug */,
+				13E5BFC80E7D1E7E9DF2F585 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B18DD62BC49AA7DECA8DB5A /* Build configuration list for PBXNativeTarget "Waypoint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05F475883A011F7622EF250E /* Debug */,
+				6F9A13B39241EEE5657B338E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B33832DCC50BBF6D04EAD6FA /* Project object */;
+}

@@ -1,0 +1,52 @@
+name: Waypoint
+options:
+  bundleIdPrefix: com.example.waypoint.preview
+  deploymentTarget:
+    iOS: '17.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    DEVELOPMENT_TEAM: ''
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    TARGETED_DEVICE_FAMILY: '1'
+    WAYPOINT_APP_GROUP: ''
+    WAYPOINT_CHATGPT_PLUGIN_ID: ''
+targets:
+  Waypoint:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.waypoint.preview
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: WaypointWidget
+        embed: true
+        codeSign: false
+  WaypointWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.waypoint.preview.widget
+        INFOPLIST_FILE: Widget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        APPLICATION_EXTENSION_API_ONLY: YES
+schemes:
+  Waypoint:
+    build:
+      targets:
+        Waypoint: all
+        WaypointWidget: all
+    run:
+      config: Debug
