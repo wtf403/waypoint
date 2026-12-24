@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		040855D82D1FA3AD5A16F2E0 /* MoodGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2143A373E9D1DF36D55F72 /* MoodGallery.swift */; };
 		3085355D20F1E8F410041E96 /* MoodArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */; };
 		30BAE9E1B75B35304976F794 /* Dosis-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */; };
 		30D2518EDB6BF0805484D014 /* WaypointLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F23F0350F1C492590D2397 /* WaypointLinks.swift */; };
@@ -17,10 +18,14 @@
 		91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */; };
 		93EFEE4D8B1229F4F1106B96 /* WaypointWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A5E9C0AD4EA0DDB54586C1B8 /* MoodArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */; };
+		BFADE26CADE0AAFBEE262F7E /* MoodCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551DB9A0E6DD6307FEB2AE3E /* MoodCatalog.swift */; };
 		C0A6BFB2779441E9B359E0A0 /* WidgetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275704EC17427AC5596D4ACE /* WidgetStats.swift */; };
 		C36930DFBBE024C8AA3C1582 /* Dosis-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */; };
+		C60383A783B29FA99C26A751 /* MoodCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551DB9A0E6DD6307FEB2AE3E /* MoodCatalog.swift */; };
 		C7A04CC3D225B66E2FBCE30F /* WidgetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275704EC17427AC5596D4ACE /* WidgetStats.swift */; };
+		E5321D2B3160AFC00514DB90 /* MoodCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 377E005DB7B2E9D72803D4F9 /* MoodCatalog.json */; };
 		EB1BAD26D6D1B3B7B8E383E5 /* WaypointApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4806246D0F1AC28DE90C507A /* WaypointApp.swift */; };
+		EEFB084400CCB8DCD396FAF1 /* MoodCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 377E005DB7B2E9D72803D4F9 /* MoodCatalog.json */; };
 		F6EBDFF4B66FFE149CAC7F1B /* FlameWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */; };
 		FB6E5FD2B773E503B6409EAE /* FlameWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */; };
 		FF9E3549C3656115E54689C4 /* Dosis-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */; };
@@ -56,8 +61,10 @@
 		0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WaypointWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MoodArt.xcassets; sourceTree = "<group>"; };
 		275704EC17427AC5596D4ACE /* WidgetStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStats.swift; sourceTree = "<group>"; };
+		377E005DB7B2E9D72803D4F9 /* MoodCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MoodCatalog.json; sourceTree = "<group>"; };
 		4806246D0F1AC28DE90C507A /* WaypointApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointApp.swift; sourceTree = "<group>"; };
 		53C6369024980271DFD85750 /* WaypointDigits-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WaypointDigits-Regular.ttf"; sourceTree = "<group>"; };
+		551DB9A0E6DD6307FEB2AE3E /* MoodCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodCatalog.swift; sourceTree = "<group>"; };
 		5714B9F6E46459E0580D6773 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		758BB0A98505BF2010307F35 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		87B8B34FA80C6A200C2320EE /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
@@ -65,6 +72,7 @@
 		BA0E993CFF4FC1F5EB46A65E /* Waypoint.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Waypoint.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Dosis-Variable.ttf"; sourceTree = "<group>"; };
 		D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointWidget.swift; sourceTree = "<group>"; };
+		DC2143A373E9D1DF36D55F72 /* MoodGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodGallery.swift; sourceTree = "<group>"; };
 		E5F23F0350F1C492590D2397 /* WaypointLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointLinks.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -83,6 +91,7 @@
 			children = (
 				87B8B34FA80C6A200C2320EE /* AppIcon.xcassets */,
 				5714B9F6E46459E0580D6773 /* Info.plist */,
+				DC2143A373E9D1DF36D55F72 /* MoodGallery.swift */,
 				4806246D0F1AC28DE90C507A /* WaypointApp.swift */,
 			);
 			path = App;
@@ -93,6 +102,8 @@
 			children = (
 				B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */,
 				0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */,
+				377E005DB7B2E9D72803D4F9 /* MoodCatalog.json */,
+				551DB9A0E6DD6307FEB2AE3E /* MoodCatalog.swift */,
 				E5F23F0350F1C492590D2397 /* WaypointLinks.swift */,
 				275704EC17427AC5596D4ACE /* WidgetStats.swift */,
 				D85BDF40D7E057C6E02A6C8C /* Fonts */,
@@ -215,6 +226,7 @@
 				30BAE9E1B75B35304976F794 /* Dosis-OFL.txt in Resources */,
 				C36930DFBBE024C8AA3C1582 /* Dosis-Variable.ttf in Resources */,
 				3085355D20F1E8F410041E96 /* MoodArt.xcassets in Resources */,
+				E5321D2B3160AFC00514DB90 /* MoodCatalog.json in Resources */,
 				859A1645E21F4B841CEEF14D /* WaypointDigits-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -227,6 +239,7 @@
 				FF9E3549C3656115E54689C4 /* Dosis-OFL.txt in Resources */,
 				690E30B91ACB38B163ADC08F /* Dosis-Variable.ttf in Resources */,
 				A5E9C0AD4EA0DDB54586C1B8 /* MoodArt.xcassets in Resources */,
+				EEFB084400CCB8DCD396FAF1 /* MoodCatalog.json in Resources */,
 				FFC0D8B5E909A080FCC5F7E4 /* WaypointDigits-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -239,6 +252,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FB6E5FD2B773E503B6409EAE /* FlameWidgetCard.swift in Sources */,
+				C60383A783B29FA99C26A751 /* MoodCatalog.swift in Sources */,
 				6F1B2B6A16BC2E7EDBED651D /* WaypointLinks.swift in Sources */,
 				91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */,
 				C0A6BFB2779441E9B359E0A0 /* WidgetStats.swift in Sources */,
@@ -250,6 +264,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				F6EBDFF4B66FFE149CAC7F1B /* FlameWidgetCard.swift in Sources */,
+				BFADE26CADE0AAFBEE262F7E /* MoodCatalog.swift in Sources */,
+				040855D82D1FA3AD5A16F2E0 /* MoodGallery.swift in Sources */,
 				EB1BAD26D6D1B3B7B8E383E5 /* WaypointApp.swift in Sources */,
 				30D2518EDB6BF0805484D014 /* WaypointLinks.swift in Sources */,
 				C7A04CC3D225B66E2FBCE30F /* WidgetStats.swift in Sources */,
@@ -320,7 +336,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -417,7 +433,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

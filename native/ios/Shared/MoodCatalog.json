@@ -1,0 +1,1367 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "keep-moving",
+      "title": "Keep moving",
+      "state": "activity",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "first-light",
+      "title": "First light",
+      "state": "morning",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "wind-down",
+      "title": "Wind down",
+      "state": "evening",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed",
+        "planned-rest"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "focus-mode",
+      "title": "Focus mode",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "evening",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "last-spark",
+      "title": "Last spark",
+      "state": "late-incomplete",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion",
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "look-at-you",
+      "title": "Look at you!",
+      "state": "completed",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "sleepy-ember",
+      "title": "Sleepy ember",
+      "state": "zero-progress-early",
+      "eligibleStates": [
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "curious-peek",
+      "title": "Curious peek",
+      "state": "zero-progress",
+      "eligibleStates": [
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "first-spark",
+      "title": "First spark",
+      "state": "first-progress",
+      "eligibleStates": [
+        "partial-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "fresh-start",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "sprint",
+      "title": "Sprint",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "reach-star",
+      "title": "Reach for the star",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "golden-burst",
+      "title": "Golden burst",
+      "state": "completed",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "planned-rest",
+      "title": "Planned rest",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "streak-restart",
+      "title": "Streak restart",
+      "state": "streak-restart",
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "fresh-start",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "milestone",
+      "title": "Milestone",
+      "state": "milestone",
+      "eligibleStates": [
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "data-unavailable",
+      "title": "Data unavailable",
+      "state": "unknown-data",
+      "eligibleStates": [
+        "unknown-data"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "off-day-hammock",
+      "title": "Off day",
+      "state": "no-tasks-scheduled",
+      "eligibleStates": [
+        "no-tasks-scheduled"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "late-incomplete",
+      "title": "Late incomplete",
+      "state": "late-incomplete",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion",
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "frosted-lantern",
+      "title": "Frosted lantern",
+      "state": "zero-progress",
+      "eligibleStates": [
+        "zero-progress"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "mountain-lift",
+      "title": "Mountain lift",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "melting-puddle",
+      "title": "Melting puddle",
+      "state": "low-energy",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "superhero",
+      "title": "Superhero",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "fireworks",
+      "title": "Fireworks",
+      "state": "completed",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "moon-reading",
+      "title": "Moon reading",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B01",
+      "title": "Track momentum",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B02",
+      "title": "Cliff climb",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B03",
+      "title": "Juggling stars",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B04",
+      "title": "Under the lamp",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B05",
+      "title": "Pencil trail",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "B06",
+      "title": "Headphone groove",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B07",
+      "title": "Tree pose",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "B08",
+      "title": "Tiny rowing boat",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B09",
+      "title": "Library stack",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B10",
+      "title": "Laptop focus",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B11",
+      "title": "Garden tending",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "B12",
+      "title": "Jump rope",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B13",
+      "title": "Salad toss",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "B14",
+      "title": "Cycling wind",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B15",
+      "title": "Tunnel determination",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "B16",
+      "title": "Gathering sparks",
+      "state": "partial-progress",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C01",
+      "title": "Wind Runner",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C02",
+      "title": "Final Ridge",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C03",
+      "title": "Golden Reach",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C04",
+      "title": "Canyon Balance",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C05",
+      "title": "Rain Runner",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C06",
+      "title": "Crater Resolve",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C07",
+      "title": "Sparks Reunited",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C08",
+      "title": "Blank Ribbon",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C09",
+      "title": "Rocket Ascent",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C10",
+      "title": "Canyon Lantern",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C11",
+      "title": "Dawn Shutters",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C12",
+      "title": "Last Boulder",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "C13",
+      "title": "Shadow Boxing",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C14",
+      "title": "Summit Pennant",
+      "state": "near-completion",
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C15",
+      "title": "Comet Sweep",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "C16",
+      "title": "Cave Resolve",
+      "state": "focus",
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D01",
+      "title": "Spin with joy",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D02",
+      "title": "Confetti pop",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D03",
+      "title": "Spark parade",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D04",
+      "title": "Lift off",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D05",
+      "title": "Earned it",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D06",
+      "title": "Little treasure",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D07",
+      "title": "Over the rainbow",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D08",
+      "title": "At the top",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D09",
+      "title": "Fireworks!",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D10",
+      "title": "Piece by piece",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D11",
+      "title": "Victory dance",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D12",
+      "title": "High five!",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D13",
+      "title": "Sweet glow",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D14",
+      "title": "Onward!",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D15",
+      "title": "Wrapped in joy",
+      "state": "completed",
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "D16",
+      "title": "A star today",
+      "state": "milestone",
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e01-seed-ember",
+      "title": "Seed ember",
+      "state": "streak-restart",
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "fresh-start",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e02-cloud-hammock",
+      "title": "Cloud hammock",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e03-rainy-veranda-reading",
+      "title": "Rainy veranda reading",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "dusk",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e04-quilt-cocoon",
+      "title": "Quilt cocoon",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "winter",
+      "timeOfDay": "night",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e05-zen-pond",
+      "title": "Zen pond",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e06-moonlit-rooftop",
+      "title": "Moonlit rooftop",
+      "state": "evening",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed",
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e07-candle-rekindle",
+      "title": "Candle rekindle",
+      "state": "streak-restart",
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "any",
+      "timeOfDay": "dusk",
+      "occasion": "streak-restart",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e08-tea-embrace",
+      "title": "Tea embrace",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "autumn",
+      "timeOfDay": "any",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e09-observatory",
+      "title": "Observatory",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e10-rested-sunbeam",
+      "title": "Rested sunbeam",
+      "state": "morning",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e11-rainy-window",
+      "title": "Rainy window",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e12-pillow-squish",
+      "title": "Pillow squish",
+      "state": "evening",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed",
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e13-fogged-window",
+      "title": "Fogged window",
+      "state": "unknown-data",
+      "eligibleStates": [
+        "unknown-data"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e14-radio-signal",
+      "title": "Radio signal",
+      "state": "unknown-data",
+      "eligibleStates": [
+        "unknown-data"
+      ],
+      "season": "any",
+      "timeOfDay": "any",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e15-recovering-spark",
+      "title": "Recovering spark",
+      "state": "planned-rest",
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "any",
+      "occasion": "recovery",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "e16-sunrise-rebirth",
+      "title": "Sunrise rebirth",
+      "state": "streak-restart",
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "spring",
+      "timeOfDay": "dawn",
+      "occasion": "fresh-start",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F01",
+      "title": "New Year fireworks",
+      "state": "occasion",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "night",
+      "occasion": "new-year",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F02",
+      "title": "Winter scarf",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F03",
+      "title": "Snowflake",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F04",
+      "title": "Ice skating",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F05",
+      "title": "Cherry blossoms",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F06",
+      "title": "Spring umbrella",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F07",
+      "title": "Flower meadow",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F08",
+      "title": "Summer beach",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F09",
+      "title": "Popsicle",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F10",
+      "title": "Sunset picnic",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "dusk",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F11",
+      "title": "Surf wave",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F12",
+      "title": "Autumn leaves",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F13",
+      "title": "Pumpkin",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F14",
+      "title": "Rainy autumn books",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "white"
+    },
+    {
+      "id": "F15",
+      "title": "Golden harvest",
+      "state": "seasonal",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none",
+      "recommendedForeground": "dark"
+    },
+    {
+      "id": "F16",
+      "title": "Birthday cake",
+      "state": "occasion",
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "any",
+      "timeOfDay": "any",
+      "occasion": "birthday",
+      "recommendedForeground": "white"
+    }
+  ]
+}

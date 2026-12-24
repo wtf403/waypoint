@@ -7,28 +7,30 @@ import WidgetKit
 struct WaypointHome:View {
     @Environment(\.openURL) private var openURL
     @State private var preview=false
-    @State private var previewMood="keep-moving"
-    private let moods=["keep-moving","first-light","wind-down","focus-mode","last-spark","look-at-you","sleepy-ember","curious-peek","first-spark","sprint","reach-star","golden-burst","planned-rest","streak-restart","milestone","data-unavailable","off-day-hammock","late-incomplete"]
+    @State private var moodPreference=MoodStore.read()
     @State private var snapshot=WidgetStore.read()
     @State private var launchInput=WaypointLinks.chatGPT?.absoluteString ?? ""
     @State private var storedLaunch=WaypointLinks.chatGPT
     @State private var launchMessage=""
     var body:some View {
-        ScrollView {
+        NavigationStack { ScrollView {
             VStack(alignment:.leading,spacing:20) {
                 Text("Waypoint").font(.largeTitle.weight(.bold))
                 Text("Your day and streak.").foregroundStyle(.secondary)
                 Toggle("Show fictional design preview",isOn:$preview)
-                if preview {
-                    Text("Fictional preview • \(WidgetStats.preview(for:previewMood).streakText) days · \(WidgetStats.preview(for:previewMood).progressText)").font(.caption).foregroundStyle(.secondary)
-                    Picker("Illustrative mood",selection:$previewMood) {
-                        ForEach(moods,id:\.self) { mood in Text(mood.replacingOccurrences(of:"-",with:" ").capitalized).tag(mood) }
-                    }
-                }
-                FlameWidgetCard(stats:preview ? WidgetStats.preview(for:previewMood) : snapshot.stats, previewAssetID:preview ? previewMood : nil)
+                let selectedID=MoodCatalog.resolve(snapshot.stats,preference:moodPreference)
+                let shownStats=preview ? (MoodCatalog.scene(selectedID).map(MoodCatalog.preview(for:)) ?? .sample) : snapshot.stats
+                if preview {Text("Fictional preview • \(shownStats.streakText) days · \(shownStats.progressText)").font(.caption).foregroundStyle(.secondary)}
+                FlameWidgetCard(stats:shownStats,artworkID:selectedID)
                     .frame(width:180,height:180)
                     .clipShape(RoundedRectangle(cornerRadius:40,style:.continuous))
                     .frame(maxWidth:.infinity)
+                NavigationLink {
+                    MoodGallery(stats:snapshot.stats,preference:$moodPreference)
+                } label: {
+                    HStack {Text("Choose widget artwork");Spacer();Text("\(MoodCatalog.scenes.count) scenes").foregroundStyle(.secondary);Image(systemName:"chevron.right").font(.caption.weight(.semibold))}
+                }.buttonStyle(.bordered)
+                Text(moodPreference.sceneID.flatMap{MoodCatalog.scene($0)?.title} ?? "Automatic artwork").font(.caption).foregroundStyle(.secondary)
                 Text("Home Screen widget").font(.headline)
                 Text("After installing with your Apple account, add Waypoint using the iPhone widget gallery. The actual widget shows only a verified fresh local snapshot; preview values are never saved.").font(.subheadline).foregroundStyle(.secondary)
                 Button("Refresh local snapshot"){snapshot=WidgetStore.read();WidgetCenter.shared.reloadTimelines(ofKind:"WaypointStreak")}
@@ -54,7 +56,7 @@ struct WaypointHome:View {
                     }
                 }
             }.padding(22)
-        }.onOpenURL { url in
+        }}.onOpenURL { url in
             if url == WaypointLinks.companion { snapshot=WidgetStore.read() }
             else if let saved=WaypointLinks.chatGPT, url==saved {
                 // WidgetKit may deliver the configured link to the companion.

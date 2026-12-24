@@ -24,8 +24,13 @@ struct SmoothFlame: Shape {
 
 struct FlameWidgetCard: View {
     let stats:WidgetStats
-    // Only the explicitly labeled companion preview may select an illustrative pose.
-    var previewAssetID:String? = nil
+    // Owner-selected visual only; the stats are independent and unmodified.
+    var artworkID:String? = nil
+    private var resolvedID:String {
+        if let id=artworkID,MoodCatalog.scene(id) != nil {return id}
+        return stats.assetID
+    }
+    private var ink:Color { MoodCatalog.scene(resolvedID)?.recommendedForeground=="dark" ? Color(red:0.15,green:0.12,blue:0.18) : .white }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
     private var connected:Bool { stats.availability=="ready" }
@@ -49,8 +54,8 @@ struct FlameWidgetCard: View {
                     .accessibilityHidden(true)
                 let layout=numeralLayout(width:w)
                 HStack(spacing:w*0.0385) {
-                    SmoothFlame().fill(.white)
-                        .frame(width:w*0.1361,height:layout.visibleHeight/0.95)
+                    SmoothFlame().fill(ink)
+                        .frame(width:(layout.visibleHeight/0.95)*0.82,height:layout.visibleHeight/0.95)
                     Text(stats.streakText)
                         .font(layout.isCustom ? .custom("WaypointDigits-Regular",fixedSize:layout.size) : .system(size:layout.size,weight:.heavy,design:.rounded))
                         .tracking(layout.isCustom ? 0 : w*0.005)
@@ -58,12 +63,12 @@ struct FlameWidgetCard: View {
                         .offset(y:layout.verticalCorrection)
                         .contentTransition(.numericText(value:Double(stats.streak_days ?? 0)))
                         .animation(motion,value:stats.streak_days)
-                }.foregroundStyle(.white)
+                }.foregroundStyle(ink)
                     .frame(width:w*0.92,height:w*0.167)
                     .position(x:w*0.5,y:w*(0.12+0.167/2))
                 Text(stats.phrase)
                     .font(captionFont(size:w*0.082))
-                    .foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.65)
+                    .foregroundStyle(ink).lineLimit(1).minimumScaleFactor(0.65)
                     .frame(width:w*0.90,height:w*0.075)
                     .position(x:w*0.5,y:w*(0.303+0.075/2))
                 progress(width:w)
@@ -145,8 +150,7 @@ struct FlameWidgetCard: View {
         return NumeralLayout(size:size,visibleHeight:actual.height,verticalCorrection:correction,isCustom:custom)
     }
     @ViewBuilder private func artwork(width w:CGFloat)->some View {
-        let id=stats.synthetic ? (previewAssetID ?? stats.assetID) : stats.assetID
-        if let image=UIImage(named:id) {
+        if let image=UIImage(named:resolvedID) {
             Image(uiImage:image).resizable().scaledToFill().frame(width:w,height:w).clipped()
         } else {
             ZStack(alignment:.bottom){
@@ -162,13 +166,13 @@ struct FlameWidgetCard: View {
         HStack(spacing:w*0.033) {
             GeometryReader { proxy in
                 ZStack(alignment:.leading) {
-                    Capsule().fill(.white.opacity(0.34))
-                    Capsule().fill(.white).frame(width:proxy.size.width*stats.fraction)
+                    Capsule().fill(ink.opacity(0.34))
+                    Capsule().fill(ink).frame(width:proxy.size.width*stats.fraction)
                 }.animation(motion,value:stats.fraction)
             }.frame(height:w*0.026)
             Text(stats.progressText)
                 .font(.system(size:w*0.047,weight:.heavy,design:.rounded))
-                .monospacedDigit().foregroundStyle(.white)
+                .monospacedDigit().foregroundStyle(ink)
                 .lineLimit(1).fixedSize()
         }.padding(.horizontal,w*0.0285)
     }
