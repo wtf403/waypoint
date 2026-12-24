@@ -47,7 +47,14 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
     },
     {
       "id": "first-light",
@@ -78,7 +85,16 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "unknown"
     },
     {
       "id": "wind-down",
@@ -109,7 +125,17 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed",
+        "planned-rest"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
     },
     {
       "id": "focus-mode",
@@ -140,7 +166,14 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "evening",
+      "occasion": "unknown"
     },
     {
       "id": "last-spark",
@@ -171,7 +204,15 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion",
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
     },
     {
       "id": "look-at-you",
@@ -202,7 +243,14 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
     },
     {
       "id": "sleepy-ember",
@@ -233,7 +281,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "unknown"
     },
     {
       "id": "curious-peek",
@@ -264,7 +318,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
     },
     {
       "id": "first-spark",
@@ -295,7 +355,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "partial-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "fresh-start"
     },
     {
       "id": "sprint",
@@ -326,7 +392,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "partial-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
     },
     {
       "id": "reach-star",
@@ -357,7 +429,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
     },
     {
       "id": "golden-burst",
@@ -388,7 +466,14 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 0.6.11"
         }
-      }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
     },
     {
       "id": "planned-rest",
@@ -419,7 +504,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 1.0.0"
         }
-      }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
     },
     {
       "id": "streak-restart",
@@ -450,7 +541,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 1.0.0"
         }
-      }
+      },
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "fresh-start"
     },
     {
       "id": "milestone",
@@ -481,7 +578,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 1.0.0"
         }
-      }
+      },
+      "eligibleStates": [
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
     },
     {
       "id": "data-unavailable",
@@ -512,7 +615,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 1.0.0"
         }
-      }
+      },
+      "eligibleStates": [
+        "unknown-data"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
     },
     {
       "id": "off-day-hammock",
@@ -543,7 +652,13 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 1.0.0"
         }
-      }
+      },
+      "eligibleStates": [
+        "no-tasks-scheduled"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
     },
     {
       "id": "late-incomplete",
@@ -574,7 +689,3200 @@
           "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
           "traceTool": "VTracer 1.0.0"
         }
-      }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion",
+        "zero-progress"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
+    },
+    {
+      "id": "frosted-lantern",
+      "title": "Frosted lantern",
+      "trigger": "Verified scheduled day, zero completed habits; a calm dormant mood. Do not select when current data is unknown.",
+      "state": "zero-progress",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "fresh-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/19-frosted-lantern.png",
+          "bytes": 245298,
+          "sha256": "0874e29fc1bf6bf76a2d6b1ed751918e536c390d64be67dff3d1019bf5f8a1a8"
+        },
+        "svg": {
+          "path": "widget-art/19-frosted-lantern.svg",
+          "bytes": 157612,
+          "sha256": "58edb540f4ea2b377b3e7508527365ea0ae115e360ef51f3942091096d8babf6",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "zero-progress"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "mountain-lift",
+      "title": "Mountain lift",
+      "trigger": "Verified active working/focus habit or a user-selected effort mood. Do not infer activity from time of day alone.",
+      "state": "focus",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "fresh-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/20-mountain-lift.png",
+          "bytes": 221612,
+          "sha256": "3100ace2112352bc002d3f3c7f23808231f1e762844048120b2f91e51365ce5b"
+        },
+        "svg": {
+          "path": "widget-art/20-mountain-lift.svg",
+          "bytes": 45495,
+          "sha256": "b0a221525076cea29004d551ac91fb90f35018440586e7c619d531437471d4c5",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "melting-puddle",
+      "title": "Melting puddle",
+      "trigger": "Optional midday low-energy mood, user-selected only unless verified energy or current habit context supports it. Not a judgment of missed tasks.",
+      "state": "low-energy",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "fresh-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/21-melting-puddle.png",
+          "bytes": 208351,
+          "sha256": "ceaa6eed94638a17a44d41cde71ce76247fd0155102b620595ea970663da97ca"
+        },
+        "svg": {
+          "path": "widget-art/21-melting-puddle.svg",
+          "bytes": 44395,
+          "sha256": "1acbc2775d473f02694f5840d4ef45840bacc507ed3cda570ba038d6a80742a0",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "superhero",
+      "title": "Superhero",
+      "trigger": "Verified substantial but incomplete progress, roughly 75% or higher.",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "fresh-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/22-superhero.png",
+          "bytes": 252250,
+          "sha256": "5d8561ec8392a9b29d2a918202ad679e7b67111e5802cb0a6641eb0f95748bbc"
+        },
+        "svg": {
+          "path": "widget-art/22-superhero.svg",
+          "bytes": 118464,
+          "sha256": "87f27fc373ea3a7a2714d07eb6dc31d41890915e83f2f5f41b64f704a25ef0e3",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "fireworks",
+      "title": "Fireworks",
+      "trigger": "Verified complete scheduled day or actual milestone. Never fabricate completion.",
+      "state": "completed",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "fresh-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/23-fireworks.png",
+          "bytes": 259745,
+          "sha256": "08f5b21ffde0d49911b4a8ee99a75b9036b59396c84ea7a0f63cdaf2d8ae0096"
+        },
+        "svg": {
+          "path": "widget-art/23-fireworks.svg",
+          "bytes": 63793,
+          "sha256": "1889b5056ee3d0d74cd5890b2223c54f291a34892cef81aa479b9dd8d5a69f4b",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "milestone"
+    },
+    {
+      "id": "moon-reading",
+      "title": "Moon reading",
+      "trigger": "Verified planned rest or a quiet confirmed reading/rest habit. Not a missed or completed day by default.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "fresh-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/24-moon-reading.png",
+          "bytes": 243789,
+          "sha256": "524f86a44aaded201375cc863be9b19414c4ef0475db9986c2ec6dbe6835ceeb"
+        },
+        "svg": {
+          "path": "widget-art/24-moon-reading.svg",
+          "bytes": 86352,
+          "sha256": "19e69d9a145d8deea3103c2ce3750ac59d87fc31db7c45b015a4f27b0c4ff3c3",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B01",
+      "title": "Track momentum",
+      "trigger": "After beginning an energetic habit or short exercise.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B01.png",
+          "bytes": 186477,
+          "sha256": "3022371805fa7ed76067252364cb7fa582bd5368502000ca927cda21d75e2718"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B02",
+      "title": "Cliff climb",
+      "trigger": "After a difficult task takes a meaningful first step.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B02.png",
+          "bytes": 194174,
+          "sha256": "f517f9165a9ece0d5c813f180215a515cbd0b3364732c7eac23b00d1354f14ba"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B03",
+      "title": "Juggling stars",
+      "trigger": "When several small habits are advancing.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B03.png",
+          "bytes": 180580,
+          "sha256": "542f0c9fffa132dddcc2e7938d3eff38f4b421039608dc6280182d09c9141e0c"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B04",
+      "title": "Under the lamp",
+      "trigger": "During a concentrated study or reading session.",
+      "state": "focus",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B04.png",
+          "bytes": 186633,
+          "sha256": "0dea5f0d1de13d08bee55c3dd81844d194a4afb31d45e531748a43486921db46"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B05",
+      "title": "Pencil trail",
+      "trigger": "When journaling, planning, or creative practice is underway.",
+      "state": "focus",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B05.png",
+          "bytes": 188694,
+          "sha256": "28f633aad6a74ab705065a388ddb685953a690eb0d5e4a32b4afa417396484e2"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B06",
+      "title": "Headphone groove",
+      "trigger": "During a focused music or movement session.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B06.png",
+          "bytes": 188474,
+          "sha256": "8bd73eaf2bee6b5fb5410e91b71d12689800ef48aae3ba63c872323583b0fac4"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B07",
+      "title": "Tree pose",
+      "trigger": "While working through a calm mindful movement habit.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B07.png",
+          "bytes": 205553,
+          "sha256": "e250d262d934b6d2c84836950688615838a43157473e94cf3b095f8f46f23e3d"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B08",
+      "title": "Tiny rowing boat",
+      "trigger": "When progress feels steady and deliberate.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B08.png",
+          "bytes": 198201,
+          "sha256": "eb878ef263739997b8fecb71b512010849e71f974f8bbfde68c4e3e9cd80d7aa"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B09",
+      "title": "Library stack",
+      "trigger": "After starting a reading or learning habit.",
+      "state": "focus",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B09.png",
+          "bytes": 190454,
+          "sha256": "bcfaed2016d9afc4f4fb20fe5fb978a17708fd81c4709d6eeda9acb6f2a501ef"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B10",
+      "title": "Laptop focus",
+      "trigger": "During a coding or desk-focus habit.",
+      "state": "focus",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B10.png",
+          "bytes": 184697,
+          "sha256": "58fbd4bad35b246143fdab00a3d135f5a49f1bf0cf789b7fc167906bbbe1aafa"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B11",
+      "title": "Garden tending",
+      "trigger": "When a small routine is taking root.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B11.png",
+          "bytes": 191666,
+          "sha256": "08791a779b95ff868d932e63dbccb08fe323285cde5903d49685c9c0951f13be"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B12",
+      "title": "Jump rope",
+      "trigger": "During a playful active habit.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 440,
+        "height": 440
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B12.png",
+          "bytes": 192358,
+          "sha256": "96abddcca5f4a618dcde269ff7e0293f0282a59df4269eef4dcba3ad2b7ef39f"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B13",
+      "title": "Salad toss",
+      "trigger": "When preparing a nourishing meal.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 424,
+        "height": 424
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B13.png",
+          "bytes": 198257,
+          "sha256": "c1ba3e1e7366d9d2c3ea80d3593342bb451ee3c4262f111e4a06c5d2c08ad886"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B14",
+      "title": "Cycling wind",
+      "trigger": "After starting an outdoor movement habit.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 424,
+        "height": 424
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B14.png",
+          "bytes": 208301,
+          "sha256": "581e496e2f2e930d54393116bf022601a1530fa789ae9867faadd993c19c6456"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B15",
+      "title": "Tunnel determination",
+      "trigger": "While persisting through a challenging task.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 424,
+        "height": 424
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B15.png",
+          "bytes": 198812,
+          "sha256": "ff7e0853d525f796e6964bc699aa4c4c6ac56a93253362ba3926ef91fb2983a9"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "B16",
+      "title": "Gathering sparks",
+      "trigger": "When completed small actions are building momentum.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 424,
+        "height": 424
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "B-focus-momentum",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/B16.png",
+          "bytes": 177742,
+          "sha256": "0569d676f0a7d15ebf523a78953228b9d172e4c5394bf9fc08821425837b298c"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C01",
+      "title": "Wind Runner",
+      "trigger": "Confirmed progress; user chooses determined mode, not timed.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C01.png",
+          "bytes": 117643,
+          "sha256": "918082615263eb8c16a309392896eab33851ca5aea28c7432f0c512c29323c61"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C02",
+      "title": "Final Ridge",
+      "trigger": "Confirmed near-complete day, remaining step optional.",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C02.png",
+          "bytes": 114243,
+          "sha256": "388b8d15e565a7b7533351a215b828ab3f45e78c43b94a6b925d81c3610decf2"
+        }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C03",
+      "title": "Golden Reach",
+      "trigger": "Confirmed near-complete day with an optional final habit.",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C03.png",
+          "bytes": 106988,
+          "sha256": "981ff8732764a9ecf7290ee53cf49641046d7b5e6507ddbf9c7893ee8a8e0219"
+        }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C04",
+      "title": "Canyon Balance",
+      "trigger": "Confirmed partial progress; user chooses steady effort.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C04.png",
+          "bytes": 109361,
+          "sha256": "05ad71a9611a635f1604b4da77b9bcdd8edbf46eadf4dd584fcd57e46782d9d4"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C05",
+      "title": "Rain Runner",
+      "trigger": "User chooses persistence despite a difficult day; weather symbolic.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C05.png",
+          "bytes": 127417,
+          "sha256": "d677805e2b7844fe361a30a7662f447eaa3eec08e9a4dd708ad76d1a51cc1eb2"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C06",
+      "title": "Crater Resolve",
+      "trigger": "User chooses determined motivation with confirmed remaining habits.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C06.png",
+          "bytes": 113754,
+          "sha256": "e3388f4f99eab82ef7bf62fabd5cc1c0e16e14f1f26457d62bb9b79e1b526b64"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C07",
+      "title": "Sparks Reunited",
+      "trigger": "Confirmed resumption after a voluntary pause.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C07.png",
+          "bytes": 114151,
+          "sha256": "d93c61169fda8198dd7c08b052cc7bcce09a23fffdf31b68cdc46dc8efc4fe28"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C08",
+      "title": "Blank Ribbon",
+      "trigger": "Confirmed near-complete day, no deadline or timer implied.",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C08.png",
+          "bytes": 111901,
+          "sha256": "34dc9e70dbc6893eadd60175ec7daf3bfd25f7585b707d60394107c806ea84f2"
+        }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C09",
+      "title": "Rocket Ascent",
+      "trigger": "User chooses renewed momentum after confirmed progress.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C09.png",
+          "bytes": 123553,
+          "sha256": "65c8fdd6be5a12c2e87c8a6d2884640a42475e252686b360a90bf27b5110dbd6"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C10",
+      "title": "Canyon Lantern",
+      "trigger": "User chooses evening focus with no countdown or deadline.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C10.png",
+          "bytes": 118191,
+          "sha256": "c8d828bfae65bac9418481fa8053d4bdecdb288ca3c8f19b2bc7d884433da0f6"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C11",
+      "title": "Dawn Shutters",
+      "trigger": "User chooses renewed determination after a break.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C11.png",
+          "bytes": 125319,
+          "sha256": "b3fa3c5237e1bb8f00ab986b1ccd6ece1106af1f6ff86a4b2262df4c49fb96e0"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C12",
+      "title": "Last Boulder",
+      "trigger": "One confirmed remaining habit, if user wants to finish.",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C12.png",
+          "bytes": 122206,
+          "sha256": "a9f13c07df27accc127f55887dd19c28dcceb28e39cfe135b41b388ee7f020ef"
+        }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "day",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C13",
+      "title": "Shadow Boxing",
+      "trigger": "User chooses energetic effort, without comparison or shame.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C13.png",
+          "bytes": 118395,
+          "sha256": "a4d779f79d7bb580dd9ce101a0e9f8b49553972ec2b1e4104a8a41f09c376c4e"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C14",
+      "title": "Summit Pennant",
+      "trigger": "Confirmed near-complete progress with a symbolic summit.",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C14.png",
+          "bytes": 119603,
+          "sha256": "add1f0f19145292ef15736f265ed35fa7a3df0a300200b853330ade0430a0d8c"
+        }
+      },
+      "eligibleStates": [
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C15",
+      "title": "Comet Sweep",
+      "trigger": "User chooses a burst of motivation, not an inferred score.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C15.png",
+          "bytes": 121269,
+          "sha256": "41d4386cade9f919fa4d5c46a6dcb8962e73f5c58edfad3bbd4f007b5efeeea3"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "unknown"
+    },
+    {
+      "id": "C16",
+      "title": "Cave Resolve",
+      "trigger": "User chooses renewed resolve on a difficult day; no time pressure.",
+      "state": "focus",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "C-determined",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/C16.png",
+          "bytes": 129741,
+          "sha256": "c48da9d69bbc368127c011123d5c58af71c6bf3228feb0a2b5479f4c85ee5b81"
+        }
+      },
+      "eligibleStates": [
+        "partial-progress",
+        "near-completion"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "unknown"
+    },
+    {
+      "id": "D01",
+      "title": "Spin with joy",
+      "trigger": "All scheduled daily habits are confirmed complete; celebratory spin.",
+      "state": "completed",
+      "dimensions": {
+        "width": 314,
+        "height": 314
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D01.png",
+          "bytes": 100347,
+          "sha256": "5cf459f83f662b684bfa85011568e83dc07ccca1d9c31021c04454ef82ef1aec"
+        },
+        "svg": {
+          "path": "widget-art/D01.svg",
+          "bytes": 28918,
+          "sha256": "9293121b9c5cae62edf0924a415243b914e47ca71bd929fd45eba552cd69e5d6",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 46
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D02",
+      "title": "Confetti pop",
+      "trigger": "Final daily habit confirmed complete; celebrate with confetti.",
+      "state": "completed",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D02.png",
+          "bytes": 97110,
+          "sha256": "008aa8efa61058119d716907aef02064f4764929fb49865a9e09f98cd0aa71ad"
+        },
+        "svg": {
+          "path": "widget-art/D02.svg",
+          "bytes": 31939,
+          "sha256": "8c677ddaaee82ff1528f41694e028412f6df951bb33a25598b0b5f11d744ca2a",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 51
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D03",
+      "title": "Spark parade",
+      "trigger": "A fully completed day sustains a verified streak.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D03.png",
+          "bytes": 99593,
+          "sha256": "cd87d939ca6035085bf23417da91ed44b49fd537f4bfde57a66708149614d3ac"
+        },
+        "svg": {
+          "path": "widget-art/D03.svg",
+          "bytes": 40837,
+          "sha256": "09d77e338f2580e80023acacb655be6430978b1e37fba365395898e574d4c505",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 64
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D04",
+      "title": "Lift off",
+      "trigger": "All planned habits confirmed complete and weekly personal goal reached.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 314,
+        "height": 314
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D04.png",
+          "bytes": 109208,
+          "sha256": "2c803ede053e57804dc80eb4cb928ee668735ad8ddf3f29ea7a2e836bc3cf8a0"
+        },
+        "svg": {
+          "path": "widget-art/D04.svg",
+          "bytes": 48991,
+          "sha256": "1f9c3b14e3c22de420bdd7fd219cb2f70424992e62299cd0542475397774417d",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 63
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D05",
+      "title": "Earned it",
+      "trigger": "Full completion reaches a verified 7-day milestone.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D05.png",
+          "bytes": 103526,
+          "sha256": "9e3f4b57230e7a977fba65189a682d486d06d1ebfcff853eafb34bd08c7f1039"
+        },
+        "svg": {
+          "path": "widget-art/D05.svg",
+          "bytes": 39870,
+          "sha256": "7613e908aa3c9087cc1584512836dfd91dcd8f90a81b670938b2843d5639f103",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 66
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D06",
+      "title": "Little treasure",
+      "trigger": "All habits confirmed complete after a challenging week.",
+      "state": "completed",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D06.png",
+          "bytes": 106582,
+          "sha256": "e2dfe25fd8422512001957a3c7b7ac0d5425d3485dd000ea32adef423b25743e"
+        },
+        "svg": {
+          "path": "widget-art/D06.svg",
+          "bytes": 85664,
+          "sha256": "1ae1f3b9b8a071c98da184129681d2a3cf8cc74e8ad1469df927a1d648a71098",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 110
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D07",
+      "title": "Over the rainbow",
+      "trigger": "Full completion on a previously missed day of the week.",
+      "state": "completed",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D07.png",
+          "bytes": 100366,
+          "sha256": "b4b40e8b05483a3f57bba0df6b1eddbc7f9fecee3f3f009b93a8d9115d9e0f4e"
+        },
+        "svg": {
+          "path": "widget-art/D07.svg",
+          "bytes": 34817,
+          "sha256": "c4ff1103fad5be2f951234f0e3d1a0826d40de46f4c65ceb78e061fdfc84e450",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 54
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D08",
+      "title": "At the top",
+      "trigger": "Confirmed full completion reaches a personal best.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D08.png",
+          "bytes": 91055,
+          "sha256": "367fd464718d67e0f254380a249f0f4cf1c74ceb72b75994c2dfd8a26fe9378f"
+        },
+        "svg": {
+          "path": "widget-art/D08.svg",
+          "bytes": 21608,
+          "sha256": "d82c8e00a35d44b7eef7551f8562c405227f82fc311f514c9c3d5814c8ee2bb3",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 29
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dawn",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D09",
+      "title": "Fireworks!",
+      "trigger": "Confirmed 30-day full-completion streak milestone.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D09.png",
+          "bytes": 117710,
+          "sha256": "2edd65691a1a7fc9fb1bf07096130d40ec82c78d5aef5bdade3449e9f5caef06"
+        },
+        "svg": {
+          "path": "widget-art/D09.svg",
+          "bytes": 49464,
+          "sha256": "8dd850d29eb518337b8e89f74e2814d32b3cb612da8b05bd9a4c34f6065c3572",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 95
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D10",
+      "title": "Piece by piece",
+      "trigger": "Every planned habit in today’s checklist is confirmed complete.",
+      "state": "completed",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D10.png",
+          "bytes": 93824,
+          "sha256": "267a5bdec1460236514c014a32d2d5e7254d2826004c69c9b3c587461901e991"
+        },
+        "svg": {
+          "path": "widget-art/D10.svg",
+          "bytes": 40449,
+          "sha256": "25372548ef01af106997f2c8749f27553493d08bf39f0872e37194eaee41a07b",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 52
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D11",
+      "title": "Victory dance",
+      "trigger": "Today reaches full completion; the last habit was a scheduled evening activity.",
+      "state": "completed",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D11.png",
+          "bytes": 111092,
+          "sha256": "379d04193306d4e81d97184f96949838d7852c72a26c132094906cb91b849114"
+        },
+        "svg": {
+          "path": "widget-art/D11.svg",
+          "bytes": 99866,
+          "sha256": "4cfa78dffd873e475d90fbc7a956e8e91f219b852a518fe7c6816269962094d4",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 148
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D12",
+      "title": "High five!",
+      "trigger": "Verified streak milestone shared in the personal progress view.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D12.png",
+          "bytes": 99433,
+          "sha256": "1cbd9c2fed2100b85922cc43f36174dc4cbfc7bc2f2de77de610e2254ace98fe"
+        },
+        "svg": {
+          "path": "widget-art/D12.svg",
+          "bytes": 21988,
+          "sha256": "8c7b5beeca2d258ec7d1aa1f4addc1bd77797da5a2b6e405b63da57ebd2447bf",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 37
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D13",
+      "title": "Sweet glow",
+      "trigger": "A verified fully completed day winds down peacefully.",
+      "state": "completed",
+      "dimensions": {
+        "width": 314,
+        "height": 314
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D13.png",
+          "bytes": 95899,
+          "sha256": "bbd28f03fa9eb212a269ad77521791292631100f31bf0c2dd475d50a4fad0a14"
+        },
+        "svg": {
+          "path": "widget-art/D13.svg",
+          "bytes": 23983,
+          "sha256": "c1328bc21f5b7f1ce6c9f2ff64694f9827ff37d24386b1b447c2c7c67c4d7a2c",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 36
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "dusk",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D14",
+      "title": "Onward!",
+      "trigger": "Verified all-complete day reaches a 365-day milestone.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D14.png",
+          "bytes": 109363,
+          "sha256": "58abda22a5252f5b5bdd48087eaf8aef3e933b806b6aa5df877878a07a541fbb"
+        },
+        "svg": {
+          "path": "widget-art/D14.svg",
+          "bytes": 61721,
+          "sha256": "220b4ce4133f3fa4bf229276edc9a3cfd8f812715db05ceff9ffc68b2c4b55ed",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 75
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "night",
+      "occasion": "milestone"
+    },
+    {
+      "id": "D15",
+      "title": "Wrapped in joy",
+      "trigger": "Every scheduled habit is checked off and the person chooses celebratory view.",
+      "state": "completed",
+      "dimensions": {
+        "width": 313,
+        "height": 313
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D15.png",
+          "bytes": 103228,
+          "sha256": "d9e212e0bc6a0ffcdde618051c2fac93c8b0d2aea6ee32112d644f72e78cbce3"
+        },
+        "svg": {
+          "path": "widget-art/D15.svg",
+          "bytes": 47483,
+          "sha256": "ee93a37fa65b4785b4b062f3b7fca26b5cc9ea346765d57bb08e3d35d559c55e",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 71
+        }
+      },
+      "eligibleStates": [
+        "completed"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "celebration"
+    },
+    {
+      "id": "D16",
+      "title": "A star today",
+      "trigger": "Verified full completion reaches a significant personal streak record.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 314,
+        "height": 314
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "D-completed-celebration",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/D16.png",
+          "bytes": 104166,
+          "sha256": "236fac06276ff69716cb69d948f690bea39339f2be08f1cbb8fa788729ccb14a"
+        },
+        "svg": {
+          "path": "widget-art/D16.svg",
+          "bytes": 73892,
+          "sha256": "861fcb52a1849ac3ca8302f6fd3e2431c90e8f892e11e1c2b73d4a6916390cdc",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 84
+        }
+      },
+      "eligibleStates": [
+        "completed",
+        "milestone"
+      ],
+      "season": "unknown",
+      "timeOfDay": "unknown",
+      "occasion": "milestone"
+    },
+    {
+      "id": "e01-seed-ember",
+      "title": "Seed ember",
+      "trigger": "Confirmed streak restart or first habit on a new planned routine. Never infer a missed day from unavailable data.",
+      "state": "streak-restart",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "spring",
+        "timeOfDay": "day",
+        "occasion": "fresh-start"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e01-seed-ember.png",
+          "bytes": 237090,
+          "sha256": "0c871c616bbee7152ba054af64a0c71446ed13c5fcfb2e50c1c63b750700e150"
+        },
+        "svg": {
+          "path": "widget-art/e01-seed-ember.svg",
+          "bytes": 66757,
+          "sha256": "c3d2741f310437fd3ab75ff5bd434ebd4d8da728e680a511bae66bcde9786e6b",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "fresh-start"
+    },
+    {
+      "id": "e02-cloud-hammock",
+      "title": "Cloud hammock",
+      "trigger": "Confirmed planned rest, or hand-selected calm evening mood.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "night",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e02-cloud-hammock.png",
+          "bytes": 233699,
+          "sha256": "33d5bdbe016113166c1462aca78015289a61538915b39b05d0a7c047a828235c"
+        },
+        "svg": {
+          "path": "widget-art/e02-cloud-hammock.svg",
+          "bytes": 74875,
+          "sha256": "b88e0e758c089680579a2cff2cbda933b3334bb36d3385be96a9349e291dbd12",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none"
+    },
+    {
+      "id": "e03-rainy-veranda-reading",
+      "title": "Rainy veranda reading",
+      "trigger": "Verified reading/quiet rest habit or user-selected reading scene.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "dusk",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e03-rainy-veranda-reading.png",
+          "bytes": 247475,
+          "sha256": "bf97a381deaadd8dd5a1a1ec9985b5860063152dbc8860bd29558025209dda71"
+        },
+        "svg": {
+          "path": "widget-art/e03-rainy-veranda-reading.svg",
+          "bytes": 78521,
+          "sha256": "aba750a285e4eed91cc67c2846d9eb19a05220a2a84c18593954e6be6a8e0af1",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "dusk",
+      "occasion": "none"
+    },
+    {
+      "id": "e04-quilt-cocoon",
+      "title": "Quilt cocoon",
+      "trigger": "Confirmed planned rest or personal evening wind-down; not a missed day.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "winter",
+        "timeOfDay": "night",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e04-quilt-cocoon.png",
+          "bytes": 211453,
+          "sha256": "e7578763ef8b3557c9303b03f49829eca6e8aee876be7c6308291986b06630c1"
+        },
+        "svg": {
+          "path": "widget-art/e04-quilt-cocoon.svg",
+          "bytes": 48822,
+          "sha256": "ac2b4e6839cf001ff2e727b75dde2d264bf23f82523229bbe5e097e405180ab9",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "winter",
+      "timeOfDay": "night",
+      "occasion": "none"
+    },
+    {
+      "id": "e05-zen-pond",
+      "title": "Zen pond",
+      "trigger": "Verified meditation or deliberate rest session; manually selected quiet mood if no activity known.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "spring",
+        "timeOfDay": "day",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e05-zen-pond.png",
+          "bytes": 246371,
+          "sha256": "d9b5332464cde949b1b12ed15f90cd5d452345af95a87f4b2d8ada08d51ad416"
+        },
+        "svg": {
+          "path": "widget-art/e05-zen-pond.svg",
+          "bytes": 86281,
+          "sha256": "740f40fcac3e536ed33c33ecb83964c722f86beb2422b56209b99f67b3737758",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "e06-moonlit-rooftop",
+      "title": "Moonlit rooftop",
+      "trigger": "Late evening rest/reflective mood; no assumption about completion.",
+      "state": "evening",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "night",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e06-moonlit-rooftop.png",
+          "bytes": 224261,
+          "sha256": "bd59805c458795db4cbb767c2c5c7b5e3f10e6669d555ab40b352d439456e088"
+        },
+        "svg": {
+          "path": "widget-art/e06-moonlit-rooftop.svg",
+          "bytes": 134969,
+          "sha256": "2c5008cbee631cecdecd0fbcd6bfbf1ef3b23a03ac6db90d2c76326f26140542",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed",
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none"
+    },
+    {
+      "id": "e07-candle-rekindle",
+      "title": "Candle rekindle",
+      "trigger": "Only after a verified previous missed scheduled day or user-selected restart; gentle encouragement.",
+      "state": "streak-restart",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "dusk",
+        "occasion": "streak-restart"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e07-candle-rekindle.png",
+          "bytes": 228773,
+          "sha256": "6fd2b9f8117bb896f33ff47bee9e371644687bd771bb200caf2aa0c522ba3d66"
+        },
+        "svg": {
+          "path": "widget-art/e07-candle-rekindle.svg",
+          "bytes": 114599,
+          "sha256": "1ffdeaf46cf430f7e62e3befcf3694a67df7f3c1d74a52389c18001d6bf75ed9",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "any",
+      "timeOfDay": "dusk",
+      "occasion": "streak-restart"
+    },
+    {
+      "id": "e08-tea-embrace",
+      "title": "Tea embrace",
+      "trigger": "Verified deliberate tea break/quiet rest, or hand-selected.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "autumn",
+        "timeOfDay": "any",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e08-tea-embrace.png",
+          "bytes": 231074,
+          "sha256": "911db8f6f31b5388be3fbe886ca3c6c27c4e491e98c2045b4b6d572de609bcba"
+        },
+        "svg": {
+          "path": "widget-art/e08-tea-embrace.svg",
+          "bytes": 61774,
+          "sha256": "a8dce206ff0778d770640b4e06a3c08703bf09212220cc64fe3d833dbccd44dc",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "autumn",
+      "timeOfDay": "any",
+      "occasion": "none"
+    },
+    {
+      "id": "e09-observatory",
+      "title": "Observatory",
+      "trigger": "Confirmed off-hours rest or user-selected stargazing mood.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "night",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e09-observatory.png",
+          "bytes": 255176,
+          "sha256": "fa75e22763dedde0435d704bb8c22a3d5ab6a7acd876d6ea2ead770992fbe9c0"
+        },
+        "svg": {
+          "path": "widget-art/e09-observatory.svg",
+          "bytes": 92424,
+          "sha256": "f68d647612076575ac18c3528b2fdaa4cf96252c29013cdec3409dbc7dc4cd40",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none"
+    },
+    {
+      "id": "e10-rested-sunbeam",
+      "title": "Rested sunbeam",
+      "trigger": "Confirmed morning context or recovery/rest preference; no score implied.",
+      "state": "morning",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "spring",
+        "timeOfDay": "day",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e10-rested-sunbeam.png",
+          "bytes": 239339,
+          "sha256": "dc97ca5817ae2de897ae6070e6b6e7e6c73c392c1e1390512da7335b2ce88e76"
+        },
+        "svg": {
+          "path": "widget-art/e10-rested-sunbeam.svg",
+          "bytes": 110119,
+          "sha256": "15342c14fdaa47095878a885554cdac99f288830bfe96ace2b4e53cf4e0cadc8",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "e11-rainy-window",
+      "title": "Rainy window",
+      "trigger": "Calm off-day/rest option, optionally confirmed rainy context if connected; no claim about weather without data.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "autumn",
+        "timeOfDay": "day",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e11-rainy-window.png",
+          "bytes": 268110,
+          "sha256": "7a018b15e2f0844007cdc34dfe4805cd7b1ccb7bba849429c9838fa675d40f77"
+        },
+        "svg": {
+          "path": "widget-art/e11-rainy-window.svg",
+          "bytes": 102039,
+          "sha256": "619f468089a4d8e5f368546c291dc1f07ed1670eb4a579ba848ef949d970b8eb",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "e12-pillow-squish",
+      "title": "Pillow squish",
+      "trigger": "Confirmed wind-down or planned rest; never implies missed or abandoned habits.",
+      "state": "evening",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "night",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e12-pillow-squish.png",
+          "bytes": 237609,
+          "sha256": "7b8878ab13d9c0feb63d78297194ce161ba6e53494307d986e6c3c7e9587cee9"
+        },
+        "svg": {
+          "path": "widget-art/e12-pillow-squish.svg",
+          "bytes": 83921,
+          "sha256": "c2deb4adf2d088977d6b3aaa0dfc637b15612dc08cad72df2385b96e5279b24e",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed",
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "night",
+      "occasion": "none"
+    },
+    {
+      "id": "e13-fogged-window",
+      "title": "Fogged window",
+      "trigger": "Verified missing/stale/unknown schedule or habit data. Show unknown, not zero.",
+      "state": "unknown-data",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "winter",
+        "timeOfDay": "day",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e13-fogged-window.png",
+          "bytes": 352255,
+          "sha256": "ef2aa8ef4069331c22c7b2c26638e6d4809add2fdc6a1653910ee86eeac66b6c"
+        },
+        "svg": {
+          "path": "widget-art/e13-fogged-window.svg",
+          "bytes": 253007,
+          "sha256": "e14e112f4b7280c6e65eca100e858fb3e303accb3ed750221651b5b0f15a1d8a",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "unknown-data"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "e14-radio-signal",
+      "title": "Radio signal",
+      "trigger": "Verified connection/data unavailable, with unknown indicators; do not fabricate outages or stats.",
+      "state": "unknown-data",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "any",
+        "occasion": "none"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e14-radio-signal.png",
+          "bytes": 243662,
+          "sha256": "b350385b1b9cceae6e2df6a66b22fa22421d7c569456336f720970ec49c6c319"
+        },
+        "svg": {
+          "path": "widget-art/e14-radio-signal.svg",
+          "bytes": 55716,
+          "sha256": "baa194bde73893c228fedfccafd5a8f5a1e2a6a457cbf54d11f20cf83460bb44",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "unknown-data"
+      ],
+      "season": "any",
+      "timeOfDay": "any",
+      "occasion": "none"
+    },
+    {
+      "id": "e15-recovering-spark",
+      "title": "Recovering spark",
+      "trigger": "Self-selected recovery or verified planned rest only; no medical inference.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "any",
+        "timeOfDay": "any",
+        "occasion": "recovery"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e15-recovering-spark.png",
+          "bytes": 225594,
+          "sha256": "4c4db0096d3b678624ab1cf772a96fe1e2f4898af1d9f0889d874d5c9b169576"
+        },
+        "svg": {
+          "path": "widget-art/e15-recovering-spark.svg",
+          "bytes": 29473,
+          "sha256": "3ad6cc812d34947dbd25768a283953a58bf8cc0fb9929dee152dfac89f859034",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "planned-rest"
+      ],
+      "season": "any",
+      "timeOfDay": "any",
+      "occasion": "recovery"
+    },
+    {
+      "id": "e16-sunrise-rebirth",
+      "title": "Sunrise rebirth",
+      "trigger": "Confirmed first scheduled day or previous verified missed scheduled day, or user-selected fresh-start mood.",
+      "state": "streak-restart",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "tags": {
+        "season": "spring",
+        "timeOfDay": "dawn",
+        "occasion": "fresh-start"
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated brand-consistent illustration based on approved Waypoint art derived from user-supplied reference; original reference file and third-party font/art not included.",
+        "batch": "E-rest-recovery-restart-unknown",
+        "use": "Private personal-use implementation; reuse/publication rights not verified.",
+        "sourceCrop": "Original 1774×887 generated sheet, cropped 440×440 with a seam-safe inset and normalized to 512×512; original sheet bytes included."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/e16-sunrise-rebirth.png",
+          "bytes": 275707,
+          "sha256": "45a7153eace3e60d22d30832b8d1d626e11d27e7c5099481a68c112c3b2fc77f"
+        },
+        "svg": {
+          "path": "widget-art/e16-sunrise-rebirth.svg",
+          "bytes": 293822,
+          "sha256": "165506e670ffdbff32d9d074fc10ab7f3223af6e800e75ea119f2affea84c474",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      },
+      "eligibleStates": [
+        "streak-restart"
+      ],
+      "season": "spring",
+      "timeOfDay": "dawn",
+      "occasion": "fresh-start"
+    },
+    {
+      "id": "F01",
+      "title": "New Year fireworks",
+      "trigger": "Explicit user-set New Year occasion; no device/calendar lookup.",
+      "state": "occasion",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F01.png",
+          "bytes": 109951,
+          "sha256": "ad6f578cc6c472120c0e6a0621a53127206d3c66e245fd3ae2cbb2161cd16d6e"
+        },
+        "svg": {
+          "path": "widget-art/F01.svg",
+          "bytes": 14927,
+          "sha256": "47824b066b7acf2a3445c0561bd4a47676cfb877fc1e026d670843b9a5b02b01",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 90
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "night",
+      "occasion": "new-year"
+    },
+    {
+      "id": "F02",
+      "title": "Winter scarf",
+      "trigger": "Configured winter scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F02.png",
+          "bytes": 107563,
+          "sha256": "cb7b405f533bf5d01a786e24902245c890dc10171fd31136e9fd92f670396d23"
+        },
+        "svg": {
+          "path": "widget-art/F02.svg",
+          "bytes": 14049,
+          "sha256": "ae1a2ea50ea3438559b51f3e8bef4a0a58ba8c9886bf310ad1f8ff9ee9c728bd",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 69
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F03",
+      "title": "Snowflake",
+      "trigger": "Configured winter scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F03.png",
+          "bytes": 105997,
+          "sha256": "96851eaceaa6ca1570c700043418fdae0cbc205a4fb2cab36e3bdf9e87e5b54c"
+        },
+        "svg": {
+          "path": "widget-art/F03.svg",
+          "bytes": 10598,
+          "sha256": "2acca4ec86ffb68a86114dda0a5c231b735307ef2e0df58d203023a32f296e84",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 42
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F04",
+      "title": "Ice skating",
+      "trigger": "Configured winter scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F04.png",
+          "bytes": 98863,
+          "sha256": "2a25bfd917cf7844ce1704a3e400430fe23a8e5f17347d842ac2446d517cada3"
+        },
+        "svg": {
+          "path": "widget-art/F04.svg",
+          "bytes": 13280,
+          "sha256": "3687a67f33a890f138221067fe6aa329c7cf945ee7c449e5170034b8d0e4391c",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 62
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "winter",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F05",
+      "title": "Cherry blossoms",
+      "trigger": "Configured spring scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F05.png",
+          "bytes": 117648,
+          "sha256": "e3dac7e24df048b5482b3551b301f423ed39e590bb1b6cac939a2e9c37eb9e57"
+        },
+        "svg": {
+          "path": "widget-art/F05.svg",
+          "bytes": 18382,
+          "sha256": "c18dd2d2938c510468be8e079c11631b3452f0f779cab8aaf890be9b142873e7",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 81
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F06",
+      "title": "Spring umbrella",
+      "trigger": "Configured spring scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F06.png",
+          "bytes": 111236,
+          "sha256": "dc87dee423df227175bc776c54b09744e7b5c832ab578df9da573680f0783369"
+        },
+        "svg": {
+          "path": "widget-art/F06.svg",
+          "bytes": 13734,
+          "sha256": "58aa5fd54d75a33c0251ba73e6e9ecfdd9af74bcb8b944414a7a3a2d17ef98fb",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 77
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F07",
+      "title": "Flower meadow",
+      "trigger": "Configured spring scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F07.png",
+          "bytes": 116005,
+          "sha256": "ff4bcc7ed5ec823f39512932cb72c46628070781c80b88f3314332bd82b38d38"
+        },
+        "svg": {
+          "path": "widget-art/F07.svg",
+          "bytes": 26836,
+          "sha256": "b94bb7b2ef703b5833f1af8da299893574254d28f9c2964bac0120f678dd657f",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 124
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "spring",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F08",
+      "title": "Summer beach",
+      "trigger": "Configured summer scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F08.png",
+          "bytes": 114106,
+          "sha256": "1db387326db7c40dbfc4d2b642852347dd5f317dcd4952f0cb486d465e189237"
+        },
+        "svg": {
+          "path": "widget-art/F08.svg",
+          "bytes": 19759,
+          "sha256": "42b7198d328a5a2fa0ace561fc18fe807feecff42e6702440b16fdcc96df60fa",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 89
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F09",
+      "title": "Popsicle",
+      "trigger": "Configured summer scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F09.png",
+          "bytes": 105491,
+          "sha256": "8258e00fc99bb6b44b2d9f6221f6088926be28da7c3782ac1f2d437400ae39cc"
+        },
+        "svg": {
+          "path": "widget-art/F09.svg",
+          "bytes": 12358,
+          "sha256": "5c138b94a804bc607373dc79f1861541bee5a0260bfd0c3b4a1e8e15068cc425",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 58
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F10",
+      "title": "Sunset picnic",
+      "trigger": "Configured summer scene and compatible dusk daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F10.png",
+          "bytes": 117344,
+          "sha256": "85e6ca5befc2774600dc068df7601ab7aa2d260617ad0d9c831c90f639fa9f84"
+        },
+        "svg": {
+          "path": "widget-art/F10.svg",
+          "bytes": 38513,
+          "sha256": "75924ae747c36c454a3bb9738caa1d1ca3f88ddc628e164ef7a1983fff3719bf",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 195
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "dusk",
+      "occasion": "none"
+    },
+    {
+      "id": "F11",
+      "title": "Surf wave",
+      "trigger": "Configured summer scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F11.png",
+          "bytes": 116807,
+          "sha256": "f836ac65ba9b484a98e3a3fa4e6cbab2500a861bc4813a8c4847859a4e035cd7"
+        },
+        "svg": {
+          "path": "widget-art/F11.svg",
+          "bytes": 16291,
+          "sha256": "6589ccc06e45e04a5b0581229759560d07d01414961b7abe339375590cf4810d",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 81
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "summer",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F12",
+      "title": "Autumn leaves",
+      "trigger": "Configured autumn scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F12.png",
+          "bytes": 112732,
+          "sha256": "448b4a13b7d6ddacd7113293e56f3f969a14ff89f2ea8f457b27a6198fcaf28a"
+        },
+        "svg": {
+          "path": "widget-art/F12.svg",
+          "bytes": 13662,
+          "sha256": "e49aa16d67a423ac26849ed4acbf8a3fb6507792cc73714706b351517f6b4cf1",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 59
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F13",
+      "title": "Pumpkin",
+      "trigger": "Configured autumn scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F13.png",
+          "bytes": 112673,
+          "sha256": "c4fab68bdac82a8c874c755e4d94ce29dfdaf4524a70327f64bf962696b5f3dd"
+        },
+        "svg": {
+          "path": "widget-art/F13.svg",
+          "bytes": 16730,
+          "sha256": "e7b831d02982e2423e847d58185542bf9ccf02aad3b9e5facc23b9c4c5124b01",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 57
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F14",
+      "title": "Rainy autumn books",
+      "trigger": "Configured autumn scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F14.png",
+          "bytes": 119542,
+          "sha256": "f65891d8b8e7f10974ede303d12681fc85c81d1b6efd0246d5b3d668125f4838"
+        },
+        "svg": {
+          "path": "widget-art/F14.svg",
+          "bytes": 23776,
+          "sha256": "4702b1d2add3421903b612bcd793c3f4dd7995caded6d1d43315f2f8932d5f29",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 109
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F15",
+      "title": "Golden harvest",
+      "trigger": "Configured autumn scene and compatible day daypart; eligible verified neutral/partial/complete/low mood, never overrides unavailable statistics.",
+      "state": "seasonal",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F15.png",
+          "bytes": 120239,
+          "sha256": "f1d41d510ac833c428ddb0dacf8379b3c829ab7ac840c411fe078d3d994d2f6e"
+        },
+        "svg": {
+          "path": "widget-art/F15.svg",
+          "bytes": 30641,
+          "sha256": "3bd3ae6677896fe025784328a62ba45df73bf808fa5276114eabdce8956b499e",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 157
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "autumn",
+      "timeOfDay": "day",
+      "occasion": "none"
+    },
+    {
+      "id": "F16",
+      "title": "Birthday cake",
+      "trigger": "Explicit user-set birthday occasion, no personal calendar read.",
+      "state": "occasion",
+      "dimensions": {
+        "width": 312,
+        "height": 312
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Actual image-generated illustration based on approved Waypoint flame art derived from user-provided reference; original reference file not included.",
+        "batch": "F-seasonal-occasion",
+        "use": "Private personal-use implementation; public reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/F16.png",
+          "bytes": 114318,
+          "sha256": "c4d593bd0ac5e3db0bbfd5ad56b99fee312e75c3edd76c259f9e64bd57115ef9"
+        },
+        "svg": {
+          "path": "widget-art/F16.svg",
+          "bytes": 19509,
+          "sha256": "52605f00a5a97fc9a5aad3a7c3fe1b14e9b2ac745abfb8a84b6dfe37a353baae",
+          "method": "color-path trace of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer",
+          "pathCount": 104
+        }
+      },
+      "eligibleStates": [
+        "zero-progress",
+        "partial-progress",
+        "near-completion",
+        "completed"
+      ],
+      "season": "any",
+      "timeOfDay": "any",
+      "occasion": "birthday"
     }
   ],
   "optionalDraftAssets": [
@@ -598,6 +3906,35 @@
         "digit-8",
         "digit-9"
       ]
+    }
+  ],
+  "sceneCount": 104,
+  "vectorAlternativeCount": 72,
+  "groupingNote": "state and eligibleStates are illustrative art metadata, not a progress engine. Season and daypart describe the art or explicit pack tags; unknown means absent, any means explicitly unrestricted. Occasion tags imply no actual personal event. Never infer individual occasions, activity, weather, or statistics from art; require independently confirmed metadata or explicit user choice. Render unknown values as unavailable, never zero. Foreground recommendation is advisory; add contrast scrim as needed.",
+  "sourceManifestReceipts": [
+    {
+      "pack": "fresh-mood-expansion",
+      "sourceManifestSha256": "59478e7358cd6941da3c12ac8815d1a150f02b5ec1e95f7f03f8e4aa3e252a3d"
+    },
+    {
+      "pack": "B",
+      "sourceManifestSha256": "2bf3170b1afc7d29ef6d69af8b634b0f5463405aa32c6157db31cad34bcfc7ec"
+    },
+    {
+      "pack": "C",
+      "sourceManifestSha256": "4f90131507c3543e0ac5beadf79f79841c11059ec68f0c1b6bc18f13f29ebb83"
+    },
+    {
+      "pack": "D",
+      "sourceManifestSha256": "ec658617a96f8c9d0226be96bb886a122eae4506bb40736684009ba22796c9bb"
+    },
+    {
+      "pack": "E",
+      "sourceManifestSha256": "11513dbf752d86e68fc026e83ced2541174bac9ceb0f92f6d0166e2a83f7e881"
+    },
+    {
+      "pack": "F",
+      "sourceManifestSha256": "0afa269710fa8cb680998f4cfc3fca3fdc5e452e7cb0409ac2a8e433f951e00a"
     }
   ]
 }
