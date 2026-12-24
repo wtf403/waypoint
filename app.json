@@ -3,6 +3,6 @@
   "server_name": "life-os-preview",
   "title": "Waypoint",
   "tool_name": "life_os.open",
-  "resource_uri": "ui://life-os-preview/today-v0.1.7",
-  "html_sha256": "9f4e4916d82a8160eccee991587eebd70b62700e8d95e5ca7fdaa83cff7cfa74"
+  "resource_uri": "ui://life-os-preview/today-v0.1.8",
+  "html_sha256": "db343f410b79ecdaf9283b3826f75470fc293cb1760a529faf8afc5b252916ef"
 }

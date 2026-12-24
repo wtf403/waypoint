@@ -35,9 +35,17 @@
 .clear-draft{padding:5px 0;margin-top:10px;font-size:12px;color:var(--muted);border:0}
 @media(max-width:480px){.viz-card{padding:14px}.viz-heat{gap:5px;grid-template-columns:minmax(76px,1.35fr) repeat(7,minmax(13px,1fr))}.viz-label{font-size:11px}.viz-cell{height:22px}.viz-wheel{grid-template-columns:1fr;justify-items:center;gap:0}.wheel-info{width:100%}.wheel-info strong{font-size:20px}.rating-grid{gap:8px}.rating-row{font-size:11px}}
 
+/* Dashboard only: private data is never inferred or persisted. */
+.dash-board{--dash-bg:#111315;--dash-card:#191b1e;--dash-line:#2b2e32;--dash-text:#f4f5f7;--dash-muted:#a0a5ae;--dash-accent:#8dc9a0;background:var(--dash-bg);color:var(--dash-text);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;color-scheme:dark}
+.dash-board h2,.dash-board h3{margin:0;color:var(--dash-text);font-weight:620;letter-spacing:-.025em}.dash-board h2{font-size:21px}.dash-board h3{font-size:15px}.dash-board p,.dash-board small{color:var(--dash-muted);margin:0}.dash-head,.dash-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dash-head small,.dash-card-head small{font-size:11px;display:block;margin-top:3px}.dash-toggle{border:1px solid var(--dash-line);border-radius:8px;padding:6px 9px;color:var(--dash-text);font-size:11px}.dash-demo{font-size:11px;color:#f1ca83!important}
+.dash-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-stat,.dash-card{border:1px solid var(--dash-line);background:var(--dash-card);border-radius:12px;padding:14px;margin:0}.dash-stat strong{display:block;font-size:25px;font-weight:640;letter-spacing:-.045em;margin:4px 0}.dash-stat small{font-size:11px;display:block}.dash-card{min-width:0}.dash-card-head{margin-bottom:16px}
+.dash-rank{display:grid;gap:11px}.dash-row{display:grid;grid-template-columns:26px minmax(80px,1fr) minmax(45px,.75fr) 42px;align-items:center;gap:9px}.dash-symbol{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;border:1px solid var(--dash-line);color:var(--dash-accent);font-size:15px}.dash-name{font-size:12px;overflow-wrap:anywhere}.dash-track{height:6px;border-radius:5px;background:#34383c;overflow:hidden}.dash-fill{height:100%;border-radius:5px;background:var(--dash-accent)}.dash-rate{text-align:right;font-size:11px;color:var(--dash-muted);font-variant-numeric:tabular-nums}
+.dash-chart{width:100%;aspect-ratio:340/128;display:block}.dash-chart text{fill:var(--dash-muted);font:9px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}.dash-chart .grid{stroke:var(--dash-line);stroke-width:1}.dash-chart .area{fill:var(--dash-accent);opacity:.16}.dash-chart .trace{fill:none;stroke:var(--dash-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dash-calendar-scroll{overflow-x:auto;padding-bottom:4px}.dash-calendar{display:grid;grid-template-columns:repeat(53,minmax(7px,1fr));grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;min-width:530px}.dash-day{aspect-ratio:1;border-radius:2px;background:#2c3034;border:1px solid transparent;box-sizing:border-box}.dash-day.l0{background:#34393c}.dash-day.l1{background:#345746}.dash-day.l2{background:#487e58}.dash-day.l3{background:#659e70}.dash-day.l4{background:var(--dash-accent)}.dash-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:10px;color:var(--dash-muted);font-size:10px}.dash-legend .dash-day{width:10px;height:10px}.dash-hint{font-size:11px;margin-top:10px!important}
+@media(max-width:420px){.dash-board{padding:12px;gap:12px}.dash-card,.dash-stat{padding:12px}.dash-row{grid-template-columns:22px minmax(76px,1fr) minmax(30px,.6fr) 35px;gap:6px}.dash-symbol{width:21px;height:21px}.dash-stat strong{font-size:22px}}
+
 </style></head><body><main>
 <header><div><h1>Waypoint</h1><small id="date">Read-only dashboard</small></div><button id="refresh" disabled>Refresh</button></header>
-<nav role="tablist" aria-label="Waypoint views"><button role="tab" aria-selected="true" data-view="today">Today</button><button role="tab" aria-selected="false" data-view="goals">Goals</button><button role="tab" aria-selected="false" data-view="tasks">Tasks</button><button role="tab" aria-selected="false" data-view="calendar">Calendar</button><button role="tab" aria-selected="false" data-view="memory">Memory</button></nav>
+<nav role="tablist" aria-label="Waypoint views"><button role="tab" aria-selected="true" data-view="today">Dashboard</button><button role="tab" aria-selected="false" data-view="goals">Goals</button><button role="tab" aria-selected="false" data-view="tasks">Tasks</button><button role="tab" aria-selected="false" data-view="calendar">Calendar</button><button role="tab" aria-selected="false" data-view="memory">Memory</button></nav>
 <div id="design-panel" aria-label="Design draft visualizations"></div>
 <div id="content" role="tabpanel" aria-live="polite" aria-busy="false"><p class="empty">No authorized Waypoint connection. Your data will appear here after you connect your owner store.</p></div>
 </main><script>
@@ -79,20 +87,23 @@ const el=(name,value)=>{const n=document.createElement(name);if(value!==undefine
   toggle.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;sample=!sample;renderDesign()});
   head.append(text,toggle);return head
  }
- function renderHeat(){
-  const card=el('section');card.className='viz-card';
-  card.append(panelHead('Habits','Last 7 days · '+(sample?'example only':'not connected')));
-  const grid=el('div');grid.className='viz-heat';grid.setAttribute('aria-label','Weekly habit visualization');
-  grid.append(el('span'));for(const day of ['M','T','W','T','F','S','S']){const n=el('span',day);n.className='viz-day';grid.append(n)}
-  labels.forEach((label,i)=>{const n=el('span',label);n.className='viz-label';grid.append(n);
-   for(let j=0;j<7;j++){const cell=el('span');let v=sample?sampleHabits[i][j]:null;cell.className='viz-cell'+(v===2?' complete':v===1?' partial':v===0?' planned':'');cell.setAttribute('role','img');cell.setAttribute('aria-label',label+', day '+(j+1)+': '+(v===2?'sample complete':v===1?'sample partial':v===0?'sample planned':'no data'));grid.append(cell)}
-  });
-  card.append(grid);
-  const legend=el('div');legend.className='viz-legend';
-  for(const [cls,label] of [['complete','Complete'],['partial','Partial'],['planned','Planned'],['','No data']]){const span=el('span'),i=el('i');i.className=cls;span.append(i,document.createTextNode(label));legend.append(span)}
-  card.append(legend);
-  const note=el('p',sample?'Illustrative categories and marks only. Nothing has been recorded.':'Starter category labels only; all seven days are blank until an authorized habit source exists.');note.className='viz-caption';card.append(note);
-  return card
+ let dashboardDemo=false;
+ const dashHabits=[['◉','Movement'],['☾','Sleep rhythm'],['⌁','Learning'],['◇','Reflection'],['☕','Hydration'],['✦','Reading'],['⊙','Meditation'],['↗','Walk'],['▤','Planning'],['⏱','Focus'],['♫','Practice'],['✳','Stretch'],['✎','Journal'],['⌂','Tidy'],['♡','Connection'],['✓','Review']];
+ function dashSection(title,sub){const card=el('section');card.className='dash-card';const head=el('div');head.className='dash-card-head';const group=el('div');group.append(el('h3',title),el('small',sub));head.append(group);card.append(head);return card}
+ // Fixed simulated history; no owner data or current date/time is consulted.
+ function demoDays(){return Array.from({length:365},(_,d)=>dashHabits.map((_,h)=>((d*31+h*17+d%11*7)%100)<(42+((h*13)%45))))}
+ function renderDashboard(){
+  const board=el('div');board.className='dash-board';const header=el('div');header.className='dash-head';const title=el('div');title.append(el('h2','Habits'),el('small',dashboardDemo?'Example dashboard · fictional data':'Your habit dashboard · not connected'));const toggle=el('button',dashboardDemo?'Hide example':'Preview example');toggle.className='dash-toggle';toggle.type='button';toggle.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;dashboardDemo=!dashboardDemo;renderDesign()});header.append(title,toggle);board.append(header);
+  const days=dashboardDemo?demoDays():null, counts=days?days.map(day=>day.filter(Boolean).length):null, rows=counts?counts.map(n=>n/dashHabits.length):null;
+  if(dashboardDemo){const notice=el('p','Example only — all habits, counts and scores are fictional.');notice.className='dash-demo';board.append(notice)}
+  const summary=el('div');summary.className='dash-summary';let streak=0;if(counts)for(let i=counts.length-1;i>=0&&counts[i]===dashHabits.length;i--)streak++;
+  for(const [label,value,caption] of [['Current streak',counts?streak+' days':'—','Consecutive fully completed days'],['Today',counts?counts.at(-1)+' / '+dashHabits.length:'— / —','Habits completed / planned']]){const card=el('div');card.className='dash-stat';card.append(el('small',label),el('strong',value),el('small',caption));summary.append(card)}board.append(summary);
+  const habits=dashSection('Ranked habits','Completion over the last 365 days');const list=el('div');list.className='dash-rank';
+  if(days){const ranked=dashHabits.map(([symbol,name],h)=>({symbol,name,pct:Math.round(100*days.filter(day=>day[h]).length/days.length)})).sort((a,b)=>b.pct-a.pct);for(const h of ranked){const row=el('div');row.className='dash-row';const icon=el('span',h.symbol);icon.className='dash-symbol';icon.setAttribute('aria-hidden','true');const name=el('span',h.name);name.className='dash-name';const track=el('div');track.className='dash-track';track.setAttribute('aria-hidden','true');const fill=el('div');fill.className='dash-fill';fill.style.width=h.pct+'%';track.append(fill);const rate=el('span',h.pct+'%');rate.className='dash-rate';row.append(icon,name,track,rate);list.append(row)}}
+  else {const empty=el('p','No habit source connected. Connect an authorized habit store to see rankings.');empty.className='dash-hint';list.append(empty)}
+  habits.append(list);board.append(habits);
+  const consistency=dashSection('Consistency','Last 365 days · daily completion');const graph=svgNode('svg',{viewBox:'0 0 340 128',class:'dash-chart',role:'img','aria-label':rows?'Fictional yearly daily completion chart':'No yearly consistency records'});for(const val of [0,.25,.5,.75,1]){const y=108-val*88;graph.append(svgNode('line',{x1:30,x2:330,y1:y,y2:y,class:'grid'}));const label=svgNode('text',{x:1,y:y+3});label.textContent=Math.round(val*100)+'%';graph.append(label)}if(rows){const points=rows.map((r,i)=>[30+i*300/(rows.length-1),108-r*88]),path=points.map(p=>p.map(n=>n.toFixed(2)).join(' ')).join(' L ');graph.append(svgNode('path',{d:'M 30 108 L '+path+' L 330 108 Z',class:'area'}),svgNode('path',{d:'M '+path,class:'trace'}))}else{const label=svgNode('text',{x:180,y:64,'text-anchor':'middle'});label.textContent='No records available';graph.append(label)}for(const [x,t,a] of [[30,'365 days ago','start'],[330,'Today','end']]){const label=svgNode('text',{x,y:124,'text-anchor':a});label.textContent=t;graph.append(label)}consistency.append(graph);board.append(consistency);
+  const history=dashSection('Yearly calendar','365 days · each cell is a day');const scroll=el('div');scroll.className='dash-calendar-scroll';const grid=el('div');grid.className='dash-calendar';grid.setAttribute('role','img');grid.setAttribute('aria-label',rows?'Fictional history of 365 days':'365 date cells, no records available');for(let i=0;i<365;i++){const cell=el('span');const level=rows?Math.min(4,Math.floor(rows[i]*5)):null;cell.className='dash-day'+(level===null?'':' l'+level);cell.title='Day '+(i+1)+': '+(counts?counts[i]+' of '+dashHabits.length+' completed (example)':'no record');grid.append(cell)}scroll.append(grid);history.append(scroll);const legend=el('div');legend.className='dash-legend';legend.append(el('span','Less'));for(let i=0;i<=4;i++){const n=el('span');n.className='dash-day l'+i;legend.append(n)}legend.append(el('span','More'));history.append(legend);const hint=el('p',rows?'Example only. Scroll horizontally on narrow screens.':'Empty cells mean unknown, not zero. Scroll to see the full year.');hint.className='dash-hint';history.append(hint);board.append(history);return board
  }
  function renderGoals(){
   const card=el('section');card.className='viz-card';
@@ -111,7 +122,7 @@ const el=(name,value)=>{const n=document.createElement(name);if(value!==undefine
   const clear=el('button','Clear draft');clear.className='clear-draft';clear.type='button';clear.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;selfRatings.fill(null);sample=false;renderDesign()});edit.append(clear);card.append(edit);
   return card
  }
- function renderDesign(){design.replaceChildren();design.hidden=view!=='today'&&view!=='goals';if(view==='today')design.append(renderHeat());else if(view==='goals')design.append(renderGoals())}
+ function renderDesign(){design.replaceChildren();design.hidden=view!=='today'&&view!=='goals';if(view==='today')design.append(renderDashboard());else if(view==='goals')design.append(renderGoals())}
  renderDesign();
 
 function state(message,busy=false){root.replaceChildren(el('p',message));root.setAttribute('aria-busy',String(busy))}
@@ -183,6 +194,6 @@ if(window.parent!==window){
   if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){send({id:m.id,result:{}});disposed=true;ready=false;selfRatings.fill(null);design.replaceChildren();design.hidden=true;clearData();refresh.disabled=true;for(const tab of tabs)tab.disabled=true;state('Waypoint closed.');return}
   if(m.method==='ping'&&Object.hasOwn(m,'id'))send({id:m.id,result:{}})
  });
- send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.1.7'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
+ send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.1.8'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
 }
 })();</script></body></html>
