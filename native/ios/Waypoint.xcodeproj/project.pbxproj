@@ -8,14 +8,21 @@
 
 /* Begin PBXBuildFile section */
 		3085355D20F1E8F410041E96 /* MoodArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */; };
+		30BAE9E1B75B35304976F794 /* Dosis-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */; };
+		690E30B91ACB38B163ADC08F /* Dosis-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */; };
+		7BE4EF27F5E0C04C478E517C /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87B8B34FA80C6A200C2320EE /* AppIcon.xcassets */; };
+		859A1645E21F4B841CEEF14D /* WaypointDigits-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 53C6369024980271DFD85750 /* WaypointDigits-Regular.ttf */; };
 		91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */; };
 		93EFEE4D8B1229F4F1106B96 /* WaypointWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A5E9C0AD4EA0DDB54586C1B8 /* MoodArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */; };
 		C0A6BFB2779441E9B359E0A0 /* WidgetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275704EC17427AC5596D4ACE /* WidgetStats.swift */; };
+		C36930DFBBE024C8AA3C1582 /* Dosis-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */; };
 		C7A04CC3D225B66E2FBCE30F /* WidgetStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275704EC17427AC5596D4ACE /* WidgetStats.swift */; };
 		EB1BAD26D6D1B3B7B8E383E5 /* WaypointApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4806246D0F1AC28DE90C507A /* WaypointApp.swift */; };
 		F6EBDFF4B66FFE149CAC7F1B /* FlameWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */; };
 		FB6E5FD2B773E503B6409EAE /* FlameWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */; };
+		FF9E3549C3656115E54689C4 /* Dosis-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */; };
+		FFC0D8B5E909A080FCC5F7E4 /* WaypointDigits-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 53C6369024980271DFD85750 /* WaypointDigits-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,14 +50,18 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Dosis-OFL.txt"; sourceTree = "<group>"; };
 		0F1591AC145603A3AA4032E1 /* WaypointWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WaypointWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MoodArt.xcassets; sourceTree = "<group>"; };
 		275704EC17427AC5596D4ACE /* WidgetStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStats.swift; sourceTree = "<group>"; };
 		4806246D0F1AC28DE90C507A /* WaypointApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointApp.swift; sourceTree = "<group>"; };
+		53C6369024980271DFD85750 /* WaypointDigits-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WaypointDigits-Regular.ttf"; sourceTree = "<group>"; };
 		5714B9F6E46459E0580D6773 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		758BB0A98505BF2010307F35 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		87B8B34FA80C6A200C2320EE /* AppIcon.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AppIcon.xcassets; sourceTree = "<group>"; };
 		B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlameWidgetCard.swift; sourceTree = "<group>"; };
 		BA0E993CFF4FC1F5EB46A65E /* Waypoint.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Waypoint.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Dosis-Variable.ttf"; sourceTree = "<group>"; };
 		D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointWidget.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -67,6 +78,7 @@
 		4E35DD7639881259D9DC5B12 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				87B8B34FA80C6A200C2320EE /* AppIcon.xcassets */,
 				5714B9F6E46459E0580D6773 /* Info.plist */,
 				4806246D0F1AC28DE90C507A /* WaypointApp.swift */,
 			);
@@ -79,6 +91,7 @@
 				B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */,
 				0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */,
 				275704EC17427AC5596D4ACE /* WidgetStats.swift */,
+				D85BDF40D7E057C6E02A6C8C /* Fonts */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -90,6 +103,16 @@
 				D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */,
 			);
 			path = Widget;
+			sourceTree = "<group>";
+		};
+		D85BDF40D7E057C6E02A6C8C /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */,
+				C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */,
+				53C6369024980271DFD85750 /* WaypointDigits-Regular.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		E6D07D279A9539D3CB3AC7C2 = {
@@ -185,7 +208,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30BAE9E1B75B35304976F794 /* Dosis-OFL.txt in Resources */,
+				C36930DFBBE024C8AA3C1582 /* Dosis-Variable.ttf in Resources */,
 				3085355D20F1E8F410041E96 /* MoodArt.xcassets in Resources */,
+				859A1645E21F4B841CEEF14D /* WaypointDigits-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -193,7 +219,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7BE4EF27F5E0C04C478E517C /* AppIcon.xcassets in Resources */,
+				FF9E3549C3656115E54689C4 /* Dosis-OFL.txt in Resources */,
+				690E30B91ACB38B163ADC08F /* Dosis-Variable.ttf in Resources */,
 				A5E9C0AD4EA0DDB54586C1B8 /* MoodArt.xcassets in Resources */,
+				FFC0D8B5E909A080FCC5F7E4 /* WaypointDigits-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -234,7 +264,7 @@
 		05F475883A011F7622EF250E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
@@ -420,7 +450,7 @@
 		6F9A13B39241EEE5657B338E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;

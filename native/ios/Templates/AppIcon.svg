@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+   <stop stop-color="#164C97"/><stop offset="1" stop-color="#132447"/>
+  </linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#FFDF6A"/><stop offset=".47" stop-color="#FF9531"/><stop offset="1" stop-color="#E7461D"/>
+  </linearGradient>
+ </defs>
+ <rect width="1024" height="1024" fill="url(#bg)"/>
+ <path transform="translate(217 155) scale(590 710)" d="M.53 .03 C.78 .24 .67 .30 .72 .39 C.79 .43 .85 .35 .86 .28 C.99 .44 .98 .57 .92 .68 C.84 .86 .67 .98 .50 .98 C.28 .98 .12 .85 .08 .69 C.02 .50 .14 .42 .20 .31 C.21 .41 .25 .46 .30 .47 C.42 .35 .54 .20 .53 .03 Z" fill="url(#body)"/>
+ <path transform="translate(362 475) scale(300 340)" d="M.53 .03 C.78 .24 .67 .30 .72 .39 C.79 .43 .85 .35 .86 .28 C.99 .44 .98 .57 .92 .68 C.84 .86 .67 .98 .50 .98 C.28 .98 .12 .85 .08 .69 C.02 .50 .14 .42 .20 .31 C.21 .41 .25 .46 .30 .47 C.42 .35 .54 .20 .53 .03 Z" fill="#FFE38D"/>
+</svg>

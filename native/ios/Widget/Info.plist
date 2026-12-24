@@ -10,6 +10,7 @@
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
 <key>NSExtension</key><dict><key>NSExtensionPointIdentifier</key><string>com.apple.widgetkit-extension</string></dict>
+<key>UIAppFonts</key><array><string>WaypointDigits-Regular.ttf</string><string>Dosis-Variable.ttf</string></array>
 <key>WaypointAppGroup</key><string>$(WAYPOINT_APP_GROUP)</string>
 <key>WaypointChatGPTPluginID</key><string>$(WAYPOINT_CHATGPT_PLUGIN_ID)</string>
 </dict></plist>

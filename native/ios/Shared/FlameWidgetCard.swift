@@ -47,20 +47,22 @@ struct FlameWidgetCard: View {
                 LinearGradient(colors:[themeTop,themeBottom],startPoint:.top,endPoint:.bottom)
                 artwork(width:w)
                     .accessibilityHidden(true)
+                let layout=numeralLayout(width:w)
                 HStack(spacing:w*0.0385) {
                     SmoothFlame().fill(.white)
-                        .frame(width:w*0.1361,height:visibleNumeralHeight(width:w)/0.95)
+                        .frame(width:w*0.1361,height:layout.visibleHeight/0.95)
                     Text(stats.streakText)
-                        .font(.system(size:numeralSize(width:w),weight:.heavy,design:.rounded))
-                        .monospacedDigit().tracking(w*0.005)
-                        .lineLimit(1).minimumScaleFactor(0.55)
+                        .font(layout.isCustom ? .custom("WaypointDigits-Regular",fixedSize:layout.size) : .system(size:layout.size,weight:.heavy,design:.rounded))
+                        .tracking(layout.isCustom ? 0 : w*0.005)
+                        .lineLimit(1).fixedSize()
+                        .offset(y:layout.verticalCorrection)
                         .contentTransition(.numericText(value:Double(stats.streak_days ?? 0)))
                         .animation(motion,value:stats.streak_days)
                 }.foregroundStyle(.white)
                     .frame(width:w*0.92,height:w*0.167)
                     .position(x:w*0.5,y:w*(0.12+0.167/2))
                 Text(stats.phrase)
-                    .font(.system(size:w*0.068,weight:.heavy,design:.rounded))
+                    .font(captionFont(size:w*0.082))
                     .foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.65)
                     .frame(width:w*0.90,height:w*0.075)
                     .position(x:w*0.5,y:w*(0.303+0.075/2))
@@ -74,28 +76,73 @@ struct FlameWidgetCard: View {
         .accessibilityLabel(stats.accessibilityValue)
         .transaction { if reduceMotion { $0.animation=nil } }
     }
-    private func numeralSize(width w:CGFloat)->CGFloat {
-        let count=max(1,stats.streakText.count)
-        return w*(count>=4 ? 0.202*0.91 : 0.202)*min(1,4/CGFloat(count))
+    private struct NumeralLayout {
+        let size:CGFloat
+        let visibleHeight:CGFloat
+        let verticalCorrection:CGFloat
+        let isCustom:Bool
     }
-    /// Measure the actual heavy rounded system-font outline at the rendered size.
-    /// SmoothFlame's visible vertical bounds are y=.03... .98, so its frame
-    /// compensates for the 5% non-ink area to match the visible digit height.
-    private func visibleNumeralHeight(width w:CGFloat)->CGFloat {
-        let size=numeralSize(width:w)
+    private static let digitsAvailable:Bool = {
+        // UIAppFonts is declared in both bundles; process-only registration is
+        // a fallback if the extension has not registered the bundled font yet.
+        if UIFont(name:"WaypointDigits-Regular",size:12) != nil { return true }
+        if let url=Bundle.main.url(forResource:"WaypointDigits-Regular",withExtension:"ttf") {
+            CTFontManagerRegisterFontsForURL(url as CFURL,.process,nil)
+        }
+        return UIFont(name:"WaypointDigits-Regular",size:12) != nil
+    }()
+    private static let dosisAvailable:Bool = {
+        if UIFont(name:"Dosis-Regular",size:12) != nil { return true }
+        if let url=Bundle.main.url(forResource:"Dosis-Variable",withExtension:"ttf") {
+            CTFontManagerRegisterFontsForURL(url as CFURL,.process,nil)
+        }
+        return UIFont(name:"Dosis-Regular",size:12) != nil
+    }()
+    private func captionFont(size:CGFloat)->Font {
+        guard Self.dosisAvailable else { return .system(size:size,weight:.medium,design:.rounded) }
+        if UIFont(name:"Dosis-Medium",size:size) != nil { return .custom("Dosis-Medium",fixedSize:size) }
+        let base=CTFontCreateWithName("Dosis-Regular" as CFString,size,nil)
+        let variation:[NSNumber:Double]=[NSNumber(value:0x77676874):500]
+        let descriptor=CTFontDescriptorCreateCopyWithAttributes(CTFontCopyFontDescriptor(base),
+            [kCTFontVariationAttribute:variation] as CFDictionary)
+        let medium=CTFontCreateWithFontDescriptor(descriptor,size,nil)
+        return Font(medium)
+    }
+    private func fontMetrics(size:CGFloat,custom:Bool,value:String)->(UIFont,CGRect,CGFloat) {
         let base=UIFont.systemFont(ofSize:size,weight:.heavy)
-        let font=UIFont(descriptor:base.fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor,size:size)
+        let system=UIFont(descriptor:base.fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor,size:size)
+        let font=(custom ? UIFont(name:"WaypointDigits-Regular",size:size) : nil) ?? system
         let ct=CTFontCreateWithName(font.fontName as CFString,size,nil)
-        // Unknown value shows the normal numeral cap-height flame, not an em-dash-sized icon.
-        let value=stats.streakText=="—" ? "8" : stats.streakText
         let chars=Array(value.utf16)
         var glyphs=[CGGlyph](repeating:0,count:chars.count)
-        guard !chars.isEmpty,CTFontGetGlyphsForCharacters(ct,chars,&glyphs,chars.count) else { return font.capHeight }
+        guard !chars.isEmpty,CTFontGetGlyphsForCharacters(ct,chars,&glyphs,chars.count) else {
+            return (font,CGRect(x:0,y:0,width:0,height:font.capHeight),size*CGFloat(chars.count))
+        }
         var bounds=[CGRect](repeating:.zero,count:chars.count)
         _=CTFontGetBoundingRectsForGlyphs(ct,.default,glyphs,&bounds,chars.count)
         let high=bounds.map(\.maxY).max() ?? font.capHeight
         let low=bounds.map(\.minY).min() ?? 0
-        return max(1,high-low)
+        let advance=CTFontGetAdvancesForGlyphs(ct,.default,glyphs,nil,chars.count)
+        return (font,CGRect(x:0,y:low,width:advance,height:max(1,high-low)),advance)
+    }
+    /// Measure visible glyphs, not the font's em box. Fit the existing score row
+    /// height and available width, keeping flame's visible 95% equal to numeral ink.
+    private func numeralLayout(width w:CGFloat)->NumeralLayout {
+        let value=stats.streakText
+        let custom=Self.digitsAvailable && !value.isEmpty && value.utf8.allSatisfy { $0>=48 && $0<=57 }
+        let count=max(1,value.count)
+        let nominal=w*(count>=4 ? 0.202*0.91 : 0.202)
+        let measuredValue=value=="—" ? "8" : value
+        let (_,bounds,advance)=fontMetrics(size:nominal,custom:custom,value:measuredValue)
+        let tracking=custom ? 0 : w*0.005*CGFloat(count)
+        let maxWidth=w*(0.92-0.1361-0.0385)-tracking
+        let factor=min(1,w*0.134/bounds.height,max(1,maxWidth)/max(1,advance))
+        let size=nominal*factor
+        let (font,actual,_)=fontMetrics(size:size,custom:custom,value:measuredValue)
+        // SwiftUI line box is centered; place the actual glyph ink vertically
+        // centered with the flame. For unknown dash keep normal system alignment.
+        let correction=custom ? actual.midY-(font.ascender+font.descender)/2 : 0
+        return NumeralLayout(size:size,visibleHeight:actual.height,verticalCorrection:correction,isCustom:custom)
     }
     @ViewBuilder private func artwork(width w:CGFloat)->some View {
         let id=stats.synthetic ? (previewAssetID ?? stats.assetID) : stats.assetID
