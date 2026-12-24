@@ -44,6 +44,34 @@
 .dash-rank{display:grid;gap:9px}.dash-row{display:grid;grid-template-columns:24px minmax(80px,1fr) minmax(45px,.75fr) 42px;align-items:center;gap:8px}.dash-symbol{width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:var(--dash-card);color:var(--dash-accent);font-size:15px}.dash-name{font-size:12px;overflow-wrap:anywhere}.dash-track{height:5px;border-radius:5px;background:var(--dash-line);overflow:hidden}.dash-fill{height:100%;border-radius:5px;background:var(--dash-accent)}.dash-rate{text-align:right;font-size:11px;color:var(--dash-muted);font-variant-numeric:tabular-nums}
 .dash-chart{width:100%;max-height:150px;display:block}.dash-chart text{fill:var(--dash-muted);font:9px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}.dash-chart .grid{stroke:var(--dash-line);stroke-width:1}.dash-chart .area{fill:var(--dash-accent);opacity:.12}.dash-chart .trace{fill:none;stroke:var(--dash-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dash-calendar-scroll{overflow-x:auto;padding-bottom:4px}.dash-calendar{display:grid;grid-template-columns:repeat(53,minmax(6px,1fr));grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:2px;min-width:422px;max-width:650px}.dash-day{aspect-ratio:1;border-radius:2px;background:var(--dash-line);box-sizing:border-box}.dash-day.l0{background:var(--dash-line)}.dash-day.l1{background:color-mix(in srgb,var(--dash-accent) 25%,var(--dash-card))}.dash-day.l2{background:color-mix(in srgb,var(--dash-accent) 50%,var(--dash-card))}.dash-day.l3{background:color-mix(in srgb,var(--dash-accent) 75%,var(--dash-card))}.dash-day.l4{background:var(--dash-accent)}.dash-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:8px;color:var(--dash-muted);font-size:10px}.dash-legend .dash-day{width:9px;height:9px}.dash-hint{font-size:12px;line-height:1.5}.dash-empty{margin:0;border:1px solid var(--dash-line);border-radius:10px;padding:14px 12px}.dash-empty h3{margin-bottom:4px}.dash-empty p{font-size:12px}.dash-board .dash-demo{color:var(--dash-muted)}
 @media(max-width:420px){.dash-board{padding:8px;gap:12px}.dash-stat{padding:9px}.dash-row{grid-template-columns:22px minmax(76px,1fr) minmax(30px,.6fr) 35px;gap:6px}}
+/* Impeccable Operate typography: one native type family, open rows, no card stack. */
+:root{font-size:15px;line-height:1.45;font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,system-ui,sans-serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+nav{padding:0 16px;gap:20px;margin:0;border-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+nav button{font-size:.875rem;line-height:1.4;padding:10px 0 9px;border-radius:0;color:var(--muted);font-weight:500}
+nav button[aria-selected=true]{color:var(--ink);font-weight:640;border-bottom:2px solid currentColor}
+nav button:hover{color:var(--ink)}button:focus-visible,select:focus-visible{outline:2px solid Highlight;outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+#content{padding:0 16px}#content p{max-width:65ch;font-size:.9375rem}
+.dash-board{padding:18px 16px 20px;gap:20px;--dash-accent:#327648;--dash-line:var(--color-border-primary,color-mix(in srgb,CanvasText 13%,Canvas))}
+@media(prefers-color-scheme:dark){.dash-board{--dash-accent:#83c695}}
+:root[data-theme="light"] .dash-board{--dash-accent:#327648}:root[data-theme="dark"] .dash-board{--dash-accent:#83c695}
+.dash-board h3{font-size:1rem;font-weight:640;letter-spacing:-.015em;line-height:1.3}
+.dash-head small,.dash-card-head small{font-size:.8125rem;line-height:1.4}
+.dash-toggle{font-size:.8125rem;font-weight:500;line-height:1.3;padding:6px 10px}.dash-toggle:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.dash-summary{gap:20px;border-bottom:1px solid var(--dash-line);padding-bottom:20px}
+.dash-stat{border:0;border-radius:0;background:transparent;padding:0;min-width:0}
+.dash-stat+.dash-stat{padding-left:20px;border-left:1px solid var(--dash-line)}
+.dash-stat strong{font-size:1.75rem;line-height:1.15;font-weight:610;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:6px 0 5px}
+.dash-stat small{font-size:.8125rem;line-height:1.4}.dash-stat small:first-child{color:var(--ink);font-weight:520}
+.dash-empty{border:0;border-radius:0;background:transparent;padding:0;max-width:65ch}.dash-empty h3{margin-bottom:5px}.dash-empty p{font-size:.875rem;line-height:1.5}
+.dash-card{padding-top:18px}.dash-card-head{margin-bottom:13px}.dash-card-head small{margin-top:3px}
+.dash-rank{gap:0}.dash-row{grid-template-columns:22px minmax(80px,1fr) minmax(45px,.75fr) 44px;gap:10px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--dash-line) 65%,transparent)}.dash-row:last-child{border-bottom:0}
+.dash-symbol{width:20px;height:20px;background:transparent;border-radius:0}.dash-symbol svg{display:block;width:19px;height:19px}
+.dash-name{font-size:.875rem}.dash-rate{font-size:.8125rem;color:var(--ink);font-variant-numeric:tabular-nums}.dash-track{height:5px}
+.dash-chart{max-height:180px}.dash-chart text{font-family:inherit;font-size:10px;font-variant-numeric:tabular-nums}.dash-chart .grid{stroke-width:.75}.dash-chart .area{opacity:.09}.dash-chart .trace{stroke-width:1.4;vector-effect:non-scaling-stroke}
+.dash-calendar{min-width:422px;max-width:750px}.dash-calendar-scroll{scrollbar-color:var(--dash-line) transparent}.dash-legend{font-size:.75rem}.dash-hint{font-size:.8125rem;line-height:1.5}
+@media(max-width:420px){nav{gap:14px;padding:0 10px}nav button{font-size:.8125rem}.dash-board{padding:14px 12px 18px;gap:18px}.dash-stat+.dash-stat{padding-left:12px}.dash-summary{gap:12px}.dash-row{grid-template-columns:20px minmax(76px,1fr) minmax(30px,.6fr) 38px;gap:6px}}
+
 </style></head><body><main>
 <nav role="tablist" aria-label="Waypoint views"><button role="tab" aria-selected="true" data-view="today">Habits</button><button role="tab" aria-selected="false" data-view="goals">Goals</button><button role="tab" aria-selected="false" data-view="tasks">Reminders</button><button role="tab" aria-selected="false" data-view="calendar">Calendar</button><button role="tab" aria-selected="false" data-view="memory">Memory</button></nav>
 <div id="design-panel" aria-label="Design draft visualizations"></div>
@@ -59,6 +87,7 @@ function applyHostTheme(context){
  const style=document.documentElement.style;
  if(context.theme==='dark'||context.theme==='light'){document.documentElement.dataset.theme=context.theme;style.colorScheme=context.theme}
  const vars=context.styles?.variables;if(!vars||typeof vars!=='object')return;
+ if(Object.hasOwn(vars,'--font-sans')){const value=vars['--font-sans'];if(typeof value==='string'&&value.length<=192&&CSS.supports('font-family',value)&&!/[;{}()]/.test(value))style.setProperty('--font-sans',value);else style.removeProperty('--font-sans')}
  for(const key of themeColors){if(!Object.hasOwn(vars,key))continue;const value=vars[key];if(typeof value==='string'&&value.length<=128&&CSS.supports('color',value)&&!/[;{}]|url\s*\(/i.test(value))style.setProperty(key,value);else style.removeProperty(key)}
 }
 const el=(name,value)=>{const n=document.createElement(name);if(value!==undefined)n.textContent=String(value);return n};
@@ -96,7 +125,8 @@ const el=(name,value)=>{const n=document.createElement(name);if(value!==undefine
   head.append(text,toggle);return head
  }
  let dashboardDemo=false;
- const dashHabits=[['◉','Movement'],['☾','Sleep rhythm'],['⌁','Learning'],['◇','Reflection'],['☕','Hydration'],['✦','Reading'],['⊙','Meditation'],['↗','Walk'],['▤','Planning'],['⏱','Focus'],['♫','Practice'],['✳','Stretch'],['✎','Journal'],['⌂','Tidy'],['♡','Connection'],['✓','Review']];
+ const dashHabits=[['M3 12h3l3-6 3 12 3-6h6','Movement'],['M20 15a9 9 0 0 1-11-11 8 8 0 1 0 11 11Z','Sleep rhythm'],['M4 5h16v14H4z M12 5v14','Learning'],['M12 3l9 9-9 9-9-9z','Reflection'],['M12 3 6 11a6 6 0 1 0 12 0Z','Hydration'],['M4 5h7v14H4z M13 5h7v14h-7z','Reading'],['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 8v4h4','Meditation'],['M4 18 19 3 M10 3h9v9','Walk'],['M5 4h14v16H5z M5 9h14 M9 13h6 M9 16h4','Planning'],['M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M9 2h6 M12 9v4l3 2','Focus'],['M9 17V5l10-2v12 M9 17a3 2 0 1 1-3-2 3 2 0 0 1 3 2 M19 15a3 2 0 1 1-3-2 3 2 0 0 1 3 2','Practice'],['M12 3v18 M3 12h18 M5 5l14 14 M19 5 5 19','Stretch'],['M4 20l3-7L17 3l4 4L11 17z M15 5l4 4','Journal'],['M3 11 12 3l9 8 M5 10v10h14V10','Tidy'],['M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z','Connection'],['M4 12l5 5L20 6','Review']];
+ function habitIcon(path){const icon=svgNode('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.55,'stroke-linecap':'round','stroke-linejoin':'round'});icon.append(svgNode('path',{d:path}));return icon}
  function dashSection(title,sub){const card=el('section');card.className='dash-card';const head=el('div');head.className='dash-card-head';const group=el('div');group.append(el('h3',title),el('small',sub));head.append(group);card.append(head);return card}
  // Fixed simulated history; no owner data or current date/time is consulted.
  function demoDays(){return Array.from({length:365},(_,d)=>dashHabits.map((_,h)=>((d*31+h*17+d%11*7)%100)<(42+((h*13)%45))))}
@@ -108,7 +138,7 @@ const el=(name,value)=>{const n=document.createElement(name);if(value!==undefine
   for(const [label,value,caption] of [['Current streak',counts?streak+' days':'—','Consecutive fully completed days'],['Today',counts?counts.at(-1)+' / '+dashHabits.length:'— / —','Habits completed / planned']]){const card=el('div');card.className='dash-stat';card.append(el('small',label),el('strong',value),el('small',caption));summary.append(card)}board.append(summary);
   if(!days){const empty=el('section');empty.className='dash-empty';empty.append(el('h3','No habit records'),el('p','Rankings, yearly consistency and calendar appear when an authorized habit source is connected.'));board.append(empty);return board}
   const habits=dashSection('Ranked habits','Completion over the last 365 days');const list=el('div');list.className='dash-rank';
-  if(days){const ranked=dashHabits.map(([symbol,name],h)=>({symbol,name,pct:Math.round(100*days.filter(day=>day[h]).length/days.length)})).sort((a,b)=>b.pct-a.pct);for(const h of ranked){const row=el('div');row.className='dash-row';const icon=el('span',h.symbol);icon.className='dash-symbol';icon.setAttribute('aria-hidden','true');const name=el('span',h.name);name.className='dash-name';const track=el('div');track.className='dash-track';track.setAttribute('aria-hidden','true');const fill=el('div');fill.className='dash-fill';fill.style.width=h.pct+'%';track.append(fill);const rate=el('span',h.pct+'%');rate.className='dash-rate';row.append(icon,name,track,rate);list.append(row)}}
+  if(days){const ranked=dashHabits.map(([symbol,name],h)=>({symbol,name,pct:Math.round(100*days.filter(day=>day[h]).length/days.length)})).sort((a,b)=>b.pct-a.pct);for(const h of ranked){const row=el('div');row.className='dash-row';const icon=el('span');icon.append(habitIcon(h.symbol));icon.className='dash-symbol';icon.setAttribute('aria-hidden','true');const name=el('span',h.name);name.className='dash-name';const track=el('div');track.className='dash-track';track.setAttribute('aria-hidden','true');const fill=el('div');fill.className='dash-fill';fill.style.width=h.pct+'%';track.append(fill);const rate=el('span',h.pct+'%');rate.className='dash-rate';row.append(icon,name,track,rate);list.append(row)}}
   else {const empty=el('p','No habit source connected. Connect an authorized habit store to see rankings.');empty.className='dash-hint';list.append(empty)}
   habits.append(list);board.append(habits);
   const consistency=dashSection('Consistency','Last 365 days · daily completion');const graph=svgNode('svg',{viewBox:'0 0 340 128',class:'dash-chart',role:'img','aria-label':rows?'Fictional yearly daily completion chart':'No yearly consistency records'});for(const val of [0,.25,.5,.75,1]){const y=108-val*88;graph.append(svgNode('line',{x1:30,x2:330,y1:y,y2:y,class:'grid'}));const label=svgNode('text',{x:1,y:y+3});label.textContent=Math.round(val*100)+'%';graph.append(label)}if(rows){const points=rows.map((r,i)=>[30+i*300/(rows.length-1),108-r*88]),path=points.map(p=>p.map(n=>n.toFixed(2)).join(' ')).join(' L ');graph.append(svgNode('path',{d:'M 30 108 L '+path+' L 330 108 Z',class:'area'}),svgNode('path',{d:'M '+path,class:'trace'}))}else{const label=svgNode('text',{x:180,y:64,'text-anchor':'middle'});label.textContent='No records available';graph.append(label)}for(const [x,t,a] of [[30,'365 days ago','start'],[330,'Today','end']]){const label=svgNode('text',{x,y:124,'text-anchor':a});label.textContent=t;graph.append(label)}consistency.append(graph);board.append(consistency);
@@ -203,6 +233,6 @@ if(window.parent!==window){
   if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){send({id:m.id,result:{}});disposed=true;ready=false;selfRatings.fill(null);design.replaceChildren();design.hidden=true;clearData();for(const tab of tabs)tab.disabled=true;state('Waypoint closed.');return}
   if(m.method==='ping'&&Object.hasOwn(m,'id'))send({id:m.id,result:{}})
  });
- send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.2.0'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
+ send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.2.1'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
 }
 })();</script></body></html>
