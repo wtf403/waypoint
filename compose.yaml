@@ -1,0 +1,28 @@
+# Isolated synthetic candidate only; no public or cross-container transport.
+services:
+  waypoint:
+    profiles: [synthetic]
+    build:
+      context: .
+      args:
+        PYTHON_BASE: ${APPROVED_PYTHON_BASE_DIGEST:?set reviewed Linux amd64 CPython 3.12 digest}
+    network_mode: none
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    pids_limit: 32
+    tmpfs: [/tmp:rw,noexec,nosuid,size=16m]
+    volumes:
+      - type: bind
+        source: ${SYNTHETIC_INTERNAL_TOKEN_FILE:?set dedicated 0400 uid10001 synthetic token file}
+        target: /run/secrets/waypoint-internal-token
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request,urllib.error; request=urllib.request.Request('http://127.0.0.1:31121/life-os/mcp'); exec('try:\\n urllib.request.urlopen(request,timeout=2)\\nexcept urllib.error.HTTPError as e:\\n assert e.code==401; exit(0)'); exit(1)"]
+      interval: 30s
+      timeout: 4s
+      retries: 3

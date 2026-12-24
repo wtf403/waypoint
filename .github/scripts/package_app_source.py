@@ -3,15 +3,13 @@
 import hashlib,json,re,stat,subprocess,sys,zipfile
 from pathlib import Path
 
-APPS={
- "wtf403/waypoint":("life-os","life-os-preview","Waypoint","life_os.open",r"ui://life-os-preview/today-v(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})"),
- "wtf403/remote-plugin":("remote","remote","Remote","open_remote",r"ui://remote/view(?:-v(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5}))?\.html"),
- "wtf403/wtfactory-plugin":("wtfactory","wtfactory-status-preview","WTFactory","open_preview",r"ui://wtfactory-status-preview/(?:board(?:-v(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5}))?\.html|board-v0\.3\.0-hosted\.html)")
-}
+APPS={"wtf403/waypoint":("life-os","life-os-preview","Waypoint","life_os.open",r"ui://life-os-preview/today-v(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})")}
 TAG=re.compile(r"v(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})")
 SHA=re.compile(r"[0-9a-f]{40}")
 FILES=("app.json","app/index.html","app/icon.svg")
 MANIFEST="SHA256SUMS"
+RUNTIME_FILES=('Dockerfile', 'compose.yaml', 'runtime/server.py', 'runtime/requirements-linux-cp312.sha256.lock', 'runtime/DEPENDENCY-PROVENANCE.md', 'runtime/README.md')
+RUNTIME_MANIFEST="RUNTIME-SHA256SUMS"
 FIELDS={"route","server_name","title","tool_name","resource_uri","html_sha256"}
 MAX_SIZE=262144
 
@@ -21,7 +19,7 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 def git(*args):
  return subprocess.run(["git",*args],check=True,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=20).stdout
 def blob(commit,path):
- require(path in (*FILES,MANIFEST),"unexpected member")
+ require(path in (*FILES,MANIFEST,*RUNTIME_FILES,RUNTIME_MANIFEST),"unexpected member")
  rows=git("ls-tree","-z",commit,"--",path)
  require(rows.count(b"\0")==1 and rows.endswith(b"\0"),"missing or duplicate member")
  header,actual=rows[:-1].split(b"\t",1);mode,kind,oid=header.split(b" ")
@@ -39,12 +37,18 @@ def strict_json(raw):
 def package(repo,tag,commit,target):
  require(repo in APPS and TAG.fullmatch(tag) and SHA.fullmatch(commit),"invalid identity")
  require(git("rev-parse","--verify",f"refs/tags/{tag}^{{commit}}").decode().strip()==commit,"tag/commit mismatch")
- blobs={p:blob(commit,p) for p in (*FILES,MANIFEST)}
+ blobs={p:blob(commit,p) for p in (*FILES,MANIFEST,*RUNTIME_FILES,RUNTIME_MANIFEST)}
  entries={}
  for line in blobs[MANIFEST].decode("ascii").splitlines():
   match=re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9_./-]+)",line);require(match is not None,"bad manifest")
   digest,p=match.groups();require(p in FILES and p not in entries,"bad/duplicate path");entries[p]=digest
  require(set(entries)==set(FILES) and all(sha(blobs[p])==entries[p] for p in FILES),"bad source manifest")
+ runtime_entries={}
+ for line in blobs[RUNTIME_MANIFEST].decode("ascii").splitlines():
+  match=re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9_./-]+)",line);require(match is not None,"bad runtime manifest")
+  digest,p=match.groups();require(p in RUNTIME_FILES and p not in runtime_entries,"unexpected runtime path");runtime_entries[p]=digest
+ require(set(runtime_entries)==set(RUNTIME_FILES) and all(sha(blobs[p])==runtime_entries[p] for p in RUNTIME_FILES),"bad runtime source manifest")
+
  descriptor=strict_json(blobs["app.json"]);route,server,title,tool,uri_pattern=APPS[repo]
  require(type(descriptor) is dict and set(descriptor)==FIELDS and all(type(v) is str and 0<len(v)<=256 for v in descriptor.values()),"bad descriptor")
  require((descriptor["route"],descriptor["server_name"],descriptor["title"],descriptor["tool_name"])==(route,server,title,tool) and re.fullmatch(uri_pattern,descriptor["resource_uri"]) and sha(blobs["app/index.html"])==descriptor["html_sha256"],"wrong app identity, URI or digest")
