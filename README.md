@@ -1,21 +1,21 @@
 # Waypoint
 
-Private app source for Waypoint, including the integrated Memory tab. This local review branch proposes the graphical Today/Goals design on top of the exact reviewed UI and SVG icon. It is not yet selected, published, deployed, or connected to a new data source.
+Private app source for Waypoint, including the integrated Memory tab. The v0.1.9 app source contains a compact, full-width Habits dashboard and Goals design on top of the exact reviewed UI and SVG icon. Source changes do not deploy the hosted app or connect a new data source.
 
 ## Provenance
 
 Imported from the private shared-host release [sidebar-apps v0.1.5](https://github.com/wtf403/sidebar-apps/releases/tag/v0.1.5), commit `8bdec7645d58aa0084a188955e9355521ab4ea14`.
 
-- `app/index.html` is derived from upstream `apps/life-os/index.html` (base SHA256 `85218b9ad0c8cc2458754fb2cdc12eb2791a938c92e05924e35b9d7cd8d36ce6`); candidate SHA256 `9f4e4916d82a8160eccee991587eebd70b62700e8d95e5ca7fdaa83cff7cfa74`. The 12-area design is inspired by the public [Blanc.Note post of 6 January 2026](https://t.me/callmeblanc/233). No author image or personal rating is copied.
+- `app/index.html` is derived from upstream `apps/life-os/index.html` (base SHA256 `85218b9ad0c8cc2458754fb2cdc12eb2791a938c92e05924e35b9d7cd8d36ce6`); current SHA256 `6cf4b41506158d5a48ccc3bac317c752cc99a1d0c9d6409848db15a8ebc96874`. The 12-area design is inspired by the public [Blanc.Note post of 6 January 2026](https://t.me/callmeblanc/233). No author image or personal rating is copied.
 - `app/icon.svg` matches upstream `apps/life-os/icon.svg` (SHA256 `73c8e44f9c722bf913ecb63e7ebbafb5f5273c5c6926c98d2665bded284f50a7`).
-- `app.json` keeps the exact app identity but updates the resource URI and HTML hash for this unselected review candidate. The former standalone Mem0 UI is not included.
+- `app.json` keeps the exact app identity but updates the resource URI and HTML hash for this source version. The former standalone Mem0 UI is not included.
 
 ## Shared hosting contract
 
 The existing shared host is responsible for private owner authentication, fixed route registration, HTML digest verification, MCP resource serving, and the reviewed pinned Python SDK/runtime. This repo is app-only: it does not run a new HTTP/SSH service, hold credentials, supply an account, expose an endpoint, or deploy itself.
 
-- Route: `/life-os/mcp`; server identity `life-os-preview`, current shared-host version `0.1.6`; proposed `0.1.7` only after independent integration approval.
-- Global app tool: `life_os.open`, title Waypoint, resource `ui://life-os-preview/today-v0.1.7` (proposed cache-busting key; shared host mapping not updated by this branch). Its global entrypoint and read-only annotation are defined by the shared host.
+- Route: `/life-os/mcp`; server identity `life-os-preview`, current shared-host version `0.1.6`; source `0.1.9` only after separate hosted integration.
+- Global app tool: `life_os.open`, title Waypoint, resource `ui://life-os-preview/today-v0.1.9` (cache-busting key; shared host mapping not updated by this source change). Its global entrypoint and read-only annotation are defined by the shared host.
 - App-only `life_os.read`: exact view parameter in today/goals/tasks/calendar, returns disconnected state for that view. No owner store is connected.
 - App-only `memory.metadata_list`: no parameters, returns `{"state":"disconnected"}`. There is no observer credential, transport, actual memory content, or mutation capability.
 - Resource MIME `text/html;profile=mcp-app`, no external connect/resource/frame domains. Preserve the global tool and server identity. A breaking UI change requires a newly versioned resource URI and matching host registry update.
@@ -25,9 +25,9 @@ The actual private Mem0 gateway, direct MCP, observer candidate, stored data and
 
 ## Package source
 
-`SHA256SUMS` covers the three exact app source/descriptor files. The review branch proposes the shared private tag-release recipe: a fresh owner-created, non-forced exact version tag on approved main triggers deterministic packaging of four exact committed members, including the checksum manifest. The package receipt binds the source version, commit and member/archive digests. The workflow verifies the private repository and exact tag, creates a private draft once, validates its two uploaded assets by exact ID and digest, and then publishes only that release. No tag or publication is created by merging source. An ambiguous or failed release leaves the draft for owner review. No app execution, dependency install, external publication or US2 deployment occurs.
+`SHA256SUMS` covers the three exact app source/descriptor files. The shared private tag-release recipe: a fresh owner-created, non-forced exact version tag on approved main triggers deterministic packaging of four exact committed members, including the checksum manifest. The package receipt binds the source version, commit and member/archive digests. The workflow verifies the private repository and exact tag, creates a private draft once, validates its two uploaded assets by exact ID and digest, and then publishes only that release. No tag or publication is created by merging source. An ambiguous or failed release leaves the draft for owner review. No app execution, dependency install, external publication or US2 deployment occurs.
 
-The former manual packaging workflow is retired in this review branch. `package.py` is retained solely as a local historical source-package helper; the release workflow instead uses `.github/scripts/package_app_source.py` and its separate exact-ID publication helper. The shared host must separately review, pin and import the verified source release before any deployment.
+The former manual packaging workflow is retired. `package.py` is retained solely as a local historical source-package helper; the release workflow instead uses `.github/scripts/package_app_source.py` and its separate exact-ID publication helper. The shared host must separately review, pin and import the verified source release before any deployment.
 
-## Visual review candidate
-Today adds a blank seven-day habit heatmap with optional clearly labelled illustrative examples; Goals adds a twelve-domain radial wheel. Personal self-ratings begin unfilled, can be edited only in the current UI view, are never saved or sent to any backend, and clear on teardown. Existing Memory, Goals, Tasks, and Calendar read-only tool contracts are unchanged. The visual proposal is not a live data source or an authorization; no user data was used.
+## Visual design
+Habits shows a read-only daily summary, ranked habits, yearly consistency chart and 365-day heatmap with optional clearly labelled fictional examples; Goals includes a twelve-domain radial wheel. The top-level tab bar is compact and full-width; Reminders retains the existing tasks view key and explicitly indicates when Apple Reminders is disconnected. Personal self-ratings begin unfilled, can be edited only in the current UI view, are never saved or sent to any backend, and clear on teardown. Existing Memory, Goals, tasks, and Calendar read-only tool contracts are unchanged. The visual proposal is not a live data source or an authorization; no user data was used.
