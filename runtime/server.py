@@ -6,6 +6,11 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 import uvicorn
 
+if __package__:
+    from .widget_stats import get_widget_stats
+else:
+    from widget_stats import get_widget_stats
+
 ROOT=Path(__file__).resolve().parent.parent
 MIME='text/html;profile=mcp-app'
 TOKEN_FILE=Path('/run/secrets/waypoint-internal-token')
@@ -77,7 +82,7 @@ class InternalOnly:
             await send({'type':'http.response.body','body':b''});return
         await self.app(scope,receive,send)
 
-def build(token):
+def build(token, snapshot_path: str | None = None):
     uri,version,html=descriptor()
     server=MCPServer('life-os-preview',version=version,log_level='CRITICAL')
     @server.tool(name='life_os.open',title='Waypoint',description='Open Waypoint read-only dashboard with Memory tab.',annotations=READ_ONLY,meta={'ui':{'resourceUri':uri,'visibility':['app']},'openai/ui':{'entrypoints':[{'type':'global'}]}})
@@ -86,6 +91,8 @@ def build(token):
     def life_read(view:Literal['today','goals','tasks','calendar'])->dict:return {'status':'disconnected','view':view}
     @server.tool(name='memory.metadata_list',title='Read Memory metadata',description='Report disconnected Memory observer.',annotations=READ_ONLY,meta={'ui':{'visibility':['app']}})
     def memory_metadata()->dict:return {'state':'disconnected'}
+    @server.tool(name='waypoint.widget_stats',title='Read Waypoint widget stats',description='Read bounded owner-scoped widget totals from configured local snapshot, or explicit unavailable/stale status.',annotations=READ_ONLY,meta={'ui':{'visibility':['app']}},structured_output=True)
+    def widget_stats()->dict:return get_widget_stats(snapshot_path)
     @server.resource(uri,name='Waypoint',title='Waypoint',description='Read-only dashboard; no owner store connected',mime_type=MIME,meta={'ui':{'csp':{'connectDomains':[],'resourceDomains':[],'frameDomains':[]}},'openai/ui':{'availableDisplayModes':['fullscreen'],'preferredDisplayMode':'fullscreen'}})
     def resource()->str:return html
     return InternalOnly(server.streamable_http_app(streamable_http_path=ROUTE,json_response=True,stateless_http=True,max_request_body_size=16384),token)
@@ -93,4 +100,4 @@ def build(token):
 if __name__=='__main__':
     # Loopback-only: never accept arbitrary listener config or run behind an
     # unreviewed proxy. Production owner OAuth integration is a separate gate.
-    uvicorn.run(build(read_internal_token()),host='127.0.0.1',port=31121,proxy_headers=False,access_log=False,log_level='critical')
+    uvicorn.run(build(read_internal_token(),os.environ.get('WAYPOINT_WIDGET_STATS_FILE')),host='127.0.0.1',port=31121,proxy_headers=False,access_log=False,log_level='critical')
