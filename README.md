@@ -31,3 +31,7 @@ The former manual packaging workflow is retired. `package.py` is retained solely
 
 ## Visual design
 Habits shows a read-only daily summary, ranked habits, yearly consistency chart and 365-day heatmap with optional clearly labelled fictional examples; Goals includes a twelve-domain radial wheel. The dashboard follows host theme and falls back to system color scheme; disconnected state omits unavailable charts. The top-level tab bar is compact and full-width; Reminders retains the existing tasks view key and explicitly indicates when Apple Reminders is disconnected. Personal self-ratings begin unfilled, can be edited only in the current UI view, are never saved or sent to any backend, and clear on teardown. Existing Memory, Goals, tasks, and Calendar read-only tool contracts are unchanged. The visual proposal is not a live data source or an authorization; no user data was used.
+
+## Native iOS companion
+
+The separately reviewed source-only SwiftUI and WidgetKit companion is in [native/ios](native/ios/README.md). It is not part of the web app source-release ZIP or hosted runtime. Signing, App Group enrollment, permissions, real-data validation and device installation remain separate owner-approved steps. See its build receipt and inclusion notes.
