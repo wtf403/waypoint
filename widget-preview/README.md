@@ -1,11 +1,19 @@
-# Waypoint flame widget preview
+# Waypoint flame gallery
 
-Open [index.html](index.html) locally in a browser. The preview is self-contained and works offline; it contains the 18 selectable scenes, a smooth adjustable flame, typography controls, and sample streak and daily completion values. Selecting a scene loads its example state, and the controls below the large preview adjust the displayed count and progress. A dash denotes an unavailable sample, not a measured zero.
+From the repository root, start the private browser preview:
 
-This is a design preview, not a native widget, background service, or live Reminders integration. No timer or live account data is included.
+```sh
+python3 widget-preview/serve.py --port 57220
+```
+
+Open [http://127.0.0.1:57220/](http://127.0.0.1:57220/). The gallery loads the actual scene files in [widget-art/manifest.json](../widget-art/manifest.json). Select a scene to see its large square widget. Group by habit state, time of day, season or celebration/occasion; filter within a group or search for a scene. Streak, daily completion, numeral font and flame size/height remain adjustable below the large preview.
+
+The catalog and sample counts are illustrative, not live Reminders data. A dash means unknown or unscheduled sample progress rather than a measured zero. There is no timer, app backend connection or automatic real-world mood assignment.
+
+The local server binds exclusively to `127.0.0.1`, verifies each preferred asset's path, size and SHA-256 against the manifest, and serves only its normalized presentation manifest, the preview HTML and the exact whitelisted scene bytes. It does not expose a repo directory listing, unrelated files, secrets or a public route. Restart the preview server after catalog or source changes.
 
 ## Artwork and fonts
 
-The six original approved generated designs are embedded as WebP artwork. The twelve additional generated mood designs are embedded as standalone SVG paths, with simplified color/gradient details. All artwork is private project material; this commit does not grant public redistribution or deployment rights.
+Artwork and vector alternatives are described in [widget-art/manifest.json](../widget-art/manifest.json). The gallery uses the catalog's preferred actual art format, preserving the original illustration when SVG tracing reduces fidelity. All art is private project material; no public redistribution or deployment rights are granted here.
 
-The default streak numerals use the original [Waypoint Digits TrueType font](../widget-font/WaypointDigits-Regular.ttf), built from the 0–9 vector paths in [widget-art/digits.svg](../widget-art/digits.svg), with measured visible glyph bounds and aligned flame height. Original SVG paths remain a selectable fallback. The numeral design is an original approximation, not the proprietary reference font. Mood captions use Dosis Medium. The embedded Dosis, Fredoka, Nunito, and Baloo 2 typefaces are licensed under the SIL Open Font License 1.1. Their complete license and copyright notices are included in the HTML's **Font licenses** section. The proprietary reference font and source screenshots are not included.
+The default streak numerals use the original [Waypoint Digits TrueType font](../widget-font/WaypointDigits-Regular.ttf), built from the [0–9 vector paths](../widget-art/digits.svg). Measured visible glyph bounds align the default flame height; original SVG digits remain selectable. Mood captions use Dosis Medium. Dosis, Fredoka, Nunito and Baloo 2 are SIL Open Font License 1.1 fonts; full license and attribution texts are in the preview's **Font licenses** section. The proprietary reference font and source screenshots are not included.
