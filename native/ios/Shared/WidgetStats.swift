@@ -121,14 +121,3 @@ enum WidgetStore {
         try data.write(to:directory.appendingPathComponent(filename),options:[.atomic,.completeFileProtection])
     }
 }
-
-enum WaypointLinks {
-    static let companion = URL(string:"waypoint-preview://widget")!
-    // Official OpenAI MCP Extensions plugin entrypoint URL; never fabricate plugin IDs.
-    static var chatGPT: URL? {
-        guard let raw=Bundle.main.object(forInfoDictionaryKey:"WaypointChatGPTPluginID") as? String,
-              raw.range(of:"^plugin_[A-Za-z0-9_]{1,120}$",options:.regularExpression) != nil else { return nil }
-        return URL(string:"chatgpt://plugins/\(raw)/app/life_os.open")
-    }
-    static var widgetDestination: URL { chatGPT ?? companion }
-}

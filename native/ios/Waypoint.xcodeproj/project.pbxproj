@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		3085355D20F1E8F410041E96 /* MoodArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */; };
 		30BAE9E1B75B35304976F794 /* Dosis-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0A78A7588F15006DCA4F17D6 /* Dosis-OFL.txt */; };
+		30D2518EDB6BF0805484D014 /* WaypointLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F23F0350F1C492590D2397 /* WaypointLinks.swift */; };
 		690E30B91ACB38B163ADC08F /* Dosis-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */; };
+		6F1B2B6A16BC2E7EDBED651D /* WaypointLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F23F0350F1C492590D2397 /* WaypointLinks.swift */; };
 		7BE4EF27F5E0C04C478E517C /* AppIcon.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87B8B34FA80C6A200C2320EE /* AppIcon.xcassets */; };
 		859A1645E21F4B841CEEF14D /* WaypointDigits-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 53C6369024980271DFD85750 /* WaypointDigits-Regular.ttf */; };
 		91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */; };
@@ -63,6 +65,7 @@
 		BA0E993CFF4FC1F5EB46A65E /* Waypoint.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Waypoint.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6C9B77A5F2E25927AC82715 /* Dosis-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Dosis-Variable.ttf"; sourceTree = "<group>"; };
 		D0051A77B50EAA03A4CAF2E5 /* WaypointWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointWidget.swift; sourceTree = "<group>"; };
+		E5F23F0350F1C492590D2397 /* WaypointLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaypointLinks.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -90,6 +93,7 @@
 			children = (
 				B969B54089DF1D4D6F5A8CCD /* FlameWidgetCard.swift */,
 				0FD7C47D433B2B698B81B28E /* MoodArt.xcassets */,
+				E5F23F0350F1C492590D2397 /* WaypointLinks.swift */,
 				275704EC17427AC5596D4ACE /* WidgetStats.swift */,
 				D85BDF40D7E057C6E02A6C8C /* Fonts */,
 			);
@@ -235,6 +239,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FB6E5FD2B773E503B6409EAE /* FlameWidgetCard.swift in Sources */,
+				6F1B2B6A16BC2E7EDBED651D /* WaypointLinks.swift in Sources */,
 				91C449CD709D32A7A1AB11F6 /* WaypointWidget.swift in Sources */,
 				C0A6BFB2779441E9B359E0A0 /* WidgetStats.swift in Sources */,
 			);
@@ -246,6 +251,7 @@
 			files = (
 				F6EBDFF4B66FFE149CAC7F1B /* FlameWidgetCard.swift in Sources */,
 				EB1BAD26D6D1B3B7B8E383E5 /* WaypointApp.swift in Sources */,
+				30D2518EDB6BF0805484D014 /* WaypointLinks.swift in Sources */,
 				C7A04CC3D225B66E2FBCE30F /* WidgetStats.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -314,7 +320,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -338,7 +344,6 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				WAYPOINT_APP_GROUP = "";
-				WAYPOINT_CHATGPT_PLUGIN_ID = "";
 			};
 			name = Release;
 		};
@@ -412,7 +417,7 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGNING_REQUIRED = NO;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -443,7 +448,6 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				WAYPOINT_APP_GROUP = "";
-				WAYPOINT_CHATGPT_PLUGIN_ID = "";
 			};
 			name = Debug;
 		};

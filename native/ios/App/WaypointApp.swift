@@ -10,6 +10,9 @@ struct WaypointHome:View {
     @State private var previewMood="keep-moving"
     private let moods=["keep-moving","first-light","wind-down","focus-mode","last-spark","look-at-you","sleepy-ember","curious-peek","first-spark","sprint","reach-star","golden-burst","planned-rest","streak-restart","milestone","data-unavailable","off-day-hammock","late-incomplete"]
     @State private var snapshot=WidgetStore.read()
+    @State private var launchInput=WaypointLinks.chatGPT?.absoluteString ?? ""
+    @State private var storedLaunch=WaypointLinks.chatGPT
+    @State private var launchMessage=""
     var body:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:20) {
@@ -30,16 +33,57 @@ struct WaypointHome:View {
                 Text("After installing with your Apple account, add Waypoint using the iPhone widget gallery. The actual widget shows only a verified fresh local snapshot; preview values are never saved.").font(.subheadline).foregroundStyle(.secondary)
                 Button("Refresh local snapshot"){snapshot=WidgetStore.read();WidgetCenter.shared.reloadTimelines(ofKind:"WaypointStreak")}
                     .buttonStyle(.bordered)
-                if let url=WaypointLinks.chatGPT {
-                    Button("Open Waypoint in ChatGPT"){openURL(url)}.buttonStyle(.borderedProminent)
-                } else {
-                    Text("ChatGPT plugin connection not configured. No live data or Apple permissions requested.").font(.subheadline).foregroundStyle(.secondary)
+                Divider()
+                VStack(alignment:.leading,spacing:10) {
+                    Text("Open in ChatGPT").font(.headline)
+                    Text("Choose what opens when you tap the widget. Paste the full ChatGPT plugin deep link. No account token or private query data.").font(.subheadline).foregroundStyle(.secondary)
+                    TextField("chatgpt://plugins/…/app/…",text:$launchInput,axis:.vertical)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .keyboardType(.URL).textFieldStyle(.roundedBorder)
+                        .accessibilityLabel("ChatGPT plugin deep link")
+                    HStack {
+                        Button("Save link") { saveLaunch() }.buttonStyle(.borderedProminent)
+                        Button("Clear",role:.destructive) { clearLaunch() }.buttonStyle(.bordered)
+                    }
+                    if !launchMessage.isEmpty { Text(launchMessage).font(.caption).foregroundStyle(.secondary) }
+                    if let url=storedLaunch {
+                        Text("Widget destination saved.").font(.caption).foregroundStyle(.secondary)
+                        Button("Open in ChatGPT now") { openURL(url) }.buttonStyle(.bordered)
+                    } else {
+                        Text("Default: opens this Waypoint app.").font(.subheadline).foregroundStyle(.secondary)
+                    }
                 }
             }.padding(22)
         }.onOpenURL { url in
             if url == WaypointLinks.companion { snapshot=WidgetStore.read() }
-            // WidgetKit may hand an external candidate URL to this app rather
-            // than opening ChatGPT directly. Explicit button remains the fallback.
+            else if let saved=WaypointLinks.chatGPT, url==saved {
+                // WidgetKit may deliver the configured link to the companion.
+                // Forward only that exact explicitly saved target, never other incoming URLs.
+                openURL(saved) { accepted in
+                    if !accepted { launchMessage="ChatGPT could not open this saved link." }
+                }
+            }
+        }
+    }
+    private func saveLaunch() {
+        do {
+            let url=try WaypointLinks.save(launchInput)
+            storedLaunch=url;launchInput=url.absoluteString
+            launchMessage="Saved. The Home Screen widget will refresh."
+            WidgetCenter.shared.reloadTimelines(ofKind:"WaypointStreak")
+        } catch WaypointLinks.LinkError.invalid {
+            launchMessage="Use a ChatGPT plugin deep link. Only an optional safe app-relative path is allowed; no other query parameters."
+        } catch {
+            launchMessage="Could not save the link in the shared App Group."
+        }
+    }
+    private func clearLaunch() {
+        do {
+            try WaypointLinks.clear();storedLaunch=nil;launchInput=""
+            launchMessage="Cleared. Widget opens Waypoint."
+            WidgetCenter.shared.reloadTimelines(ofKind:"WaypointStreak")
+        } catch {
+            launchMessage="Could not clear the shared setting."
         }
     }
 }
