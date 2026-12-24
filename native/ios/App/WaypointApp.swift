@@ -7,6 +7,8 @@ import WidgetKit
 struct WaypointHome:View {
     @Environment(\.openURL) private var openURL
     @State private var preview=false
+    @State private var previewMood="keep-moving"
+    private let moods=["keep-moving","first-light","wind-down","focus-mode","last-spark","look-at-you","sleepy-ember","curious-peek","first-spark","sprint","reach-star","golden-burst","planned-rest","streak-restart","milestone","data-unavailable","off-day-hammock","late-incomplete"]
     @State private var snapshot=WidgetStore.read()
     var body:some View {
         ScrollView {
@@ -14,8 +16,13 @@ struct WaypointHome:View {
                 Text("Waypoint").font(.largeTitle.weight(.bold))
                 Text("Your day and streak.").foregroundStyle(.secondary)
                 Toggle("Show fictional design preview",isOn:$preview)
-                if preview { Text("Fictional preview • 372 days · 10/16").font(.caption).foregroundStyle(.secondary) }
-                FlameWidgetCard(stats:preview ? .sample : snapshot.stats)
+                if preview {
+                    Text("Fictional preview • \(WidgetStats.preview(for:previewMood).streakText) days · \(WidgetStats.preview(for:previewMood).progressText)").font(.caption).foregroundStyle(.secondary)
+                    Picker("Illustrative mood",selection:$previewMood) {
+                        ForEach(moods,id:\.self) { mood in Text(mood.replacingOccurrences(of:"-",with:" ").capitalized).tag(mood) }
+                    }
+                }
+                FlameWidgetCard(stats:preview ? WidgetStats.preview(for:previewMood) : snapshot.stats, previewAssetID:preview ? previewMood : nil)
                     .frame(width:180,height:180)
                     .clipShape(RoundedRectangle(cornerRadius:40,style:.continuous))
                     .frame(maxWidth:.infinity)

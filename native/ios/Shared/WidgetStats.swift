@@ -15,7 +15,26 @@ struct WidgetStats: Codable, Equatable, Sendable {
     let synthetic: Bool
 
     static let unavailable = WidgetStats(schemaVersion: 1, kind: "waypoint.widget-stats", availability: "unavailable", observed_at: nil, date: nil, timezone: nil, scheduled_total: nil, done: nil, streak_days: nil, state: "unknown", synthetic: false)
-    static let sample = WidgetStats(schemaVersion: 1, kind: "waypoint.widget-stats", availability: "ready", observed_at: nil, date: nil, timezone: nil, scheduled_total: 16, done: 10, streak_days: 372, state: "in_progress", synthetic: true)
+    static let sample = preview(for:"keep-moving")
+    /// Fictional companion-only state, coherent with its selected illustration.
+    static func preview(for mood:String)->WidgetStats {
+        let done:Int?
+        let total:Int?
+        let streak:Int?
+        let state:String
+        let availability:String
+        switch mood {
+        case "data-unavailable": done=nil;total=nil;streak=nil;state="unknown";availability="unavailable"
+        case "planned-rest","off-day-hammock": done=0;total=0;streak=372;state="unknown";availability="ready"
+        case "first-light","sleepy-ember","curious-peek": done=0;total=16;streak=372;state="not_started";availability="ready"
+        case "streak-restart": done=1;total=16;streak=0;state="in_progress";availability="ready"
+        case "first-spark": done=1;total=16;streak=372;state="in_progress";availability="ready"
+        case "look-at-you","golden-burst","milestone": done=16;total=16;streak=372;state="complete";availability="ready"
+        case "reach-star","last-spark","late-incomplete": done=15;total=16;streak=372;state="in_progress";availability="ready"
+        default: done=10;total=16;streak=372;state="in_progress";availability="ready"
+        }
+        return WidgetStats(schemaVersion:1,kind:"waypoint.widget-stats",availability:availability,observed_at:nil,date:nil,timezone:nil,scheduled_total:total,done:done,streak_days:streak,state:state,synthetic:true)
+    }
 
     var countKnown: Bool { availability == "ready" && (scheduled_total ?? 0) > 0 && done != nil }
     var streakText: String { availability == "ready" ? (streak_days.map(String.init) ?? "—") : "—" }
@@ -36,8 +55,13 @@ struct WidgetStats: Codable, Equatable, Sendable {
         if scheduled_total == 0 { return "planned-rest" }
         switch state {
         case "complete": return "golden-burst"
-        case "in_progress": return "keep-moving"
-        case "not_started": return "first-light"
+        case "in_progress":
+            if done == 1 { return "first-spark" }
+            if fraction >= 0.80 { return "reach-star" }
+            return "sprint"
+        case "not_started":
+            // Use only the verified zero-progress state, not an imagined activity.
+            return "curious-peek"
         default: return "data-unavailable"
         }
     }

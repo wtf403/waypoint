@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "193fc61d5615b043dddb1b2d5dbfa45bd3007875",
+  "sourceManifestSha256": "9a2a7c7ea04292463bb432446832d6652d1e64b9b96f20d19f61463759344d63",
+  "assets": [
+    {
+      "id": "keep-moving",
+      "state": "activity",
+      "format": "png",
+      "sourcePath": "widget-art/01-keep-moving.png",
+      "sha256": "8106db6b124f4e0860fbeb6aab4d6546de86cb4ecaa9ffa535435b8e101ced0b",
+      "asset": "Shared/MoodArt.xcassets/keep-moving.imageset/art.png"
+    },
+    {
+      "id": "first-light",
+      "state": "morning",
+      "format": "png",
+      "sourcePath": "widget-art/02-first-light.png",
+      "sha256": "9175ae59f3a374d79748b87eb5fabb4433c8feb70219e5b64000ab462a4b755b",
+      "asset": "Shared/MoodArt.xcassets/first-light.imageset/art.png"
+    },
+    {
+      "id": "wind-down",
+      "state": "evening",
+      "format": "png",
+      "sourcePath": "widget-art/03-wind-down.png",
+      "sha256": "784f54c8341e8dc5bc8c035cbe33935d27c74d07df2f371daa9a00bde204119f",
+      "asset": "Shared/MoodArt.xcassets/wind-down.imageset/art.png"
+    },
+    {
+      "id": "focus-mode",
+      "state": "focus",
+      "format": "png",
+      "sourcePath": "widget-art/04-focus-mode.png",
+      "sha256": "839b8eb83b13b0eeec51a9ec22fba9df22de6588e0a053b56314e185cd6b58ab",
+      "asset": "Shared/MoodArt.xcassets/focus-mode.imageset/art.png"
+    },
+    {
+      "id": "last-spark",
+      "state": "late-incomplete",
+      "format": "png",
+      "sourcePath": "widget-art/05-last-spark.png",
+      "sha256": "8d365704b65317bc2f4c37ceda0eb414b4e83beed71955b4e07fd167c0c66de7",
+      "asset": "Shared/MoodArt.xcassets/last-spark.imageset/art.png"
+    },
+    {
+      "id": "look-at-you",
+      "state": "completed",
+      "format": "png",
+      "sourcePath": "widget-art/06-look-at-you.png",
+      "sha256": "a7b4f5c63ae9311d134e86ac755f465659d3653d18bc6e1564c3df309beb29d8",
+      "asset": "Shared/MoodArt.xcassets/look-at-you.imageset/art.png"
+    },
+    {
+      "id": "sleepy-ember",
+      "state": "zero-progress-early",
+      "format": "png",
+      "sourcePath": "widget-art/07-sleepy-ember.png",
+      "sha256": "a4fca083c8ff1c804c0a20c8534cd2a60bc849e5c3c3098b2d21ee7e297732c8",
+      "asset": "Shared/MoodArt.xcassets/sleepy-ember.imageset/art.png"
+    },
+    {
+      "id": "curious-peek",
+      "state": "zero-progress",
+      "format": "svg",
+      "sourcePath": "widget-art/08-curious-peek.svg",
+      "sha256": "52e033898657e22c8e6beaeb4c838f94d3aa0c51cb0e7911ab15ce851e387a25",
+      "asset": "Shared/MoodArt.xcassets/curious-peek.imageset/art.svg"
+    },
+    {
+      "id": "first-spark",
+      "state": "first-progress",
+      "format": "svg",
+      "sourcePath": "widget-art/09-first-spark.svg",
+      "sha256": "37715dbe782c363ca81d801877bfda913408f82db2e335ef065d2b60194e354f",
+      "asset": "Shared/MoodArt.xcassets/first-spark.imageset/art.svg"
+    },
+    {
+      "id": "sprint",
+      "state": "partial-progress",
+      "format": "png",
+      "sourcePath": "widget-art/10-sprint.png",
+      "sha256": "0923972e3e320e6d521612fafe8f35a1891ec07563021e9c0efeea10186ad81a",
+      "asset": "Shared/MoodArt.xcassets/sprint.imageset/art.png"
+    },
+    {
+      "id": "reach-star",
+      "state": "near-completion",
+      "format": "svg",
+      "sourcePath": "widget-art/11-reach-star.svg",
+      "sha256": "ef53e772885d856d04982acad7f1acd206c5d9a35f8590fceddc04264f53340a",
+      "asset": "Shared/MoodArt.xcassets/reach-star.imageset/art.svg"
+    },
+    {
+      "id": "golden-burst",
+      "state": "completed",
+      "format": "svg",
+      "sourcePath": "widget-art/12-golden-burst.svg",
+      "sha256": "9840e12ab755cc45e4ce06581a37c0226f2fa93d809c1c18cc7cd2c636e9f6c4",
+      "asset": "Shared/MoodArt.xcassets/golden-burst.imageset/art.svg"
+    },
+    {
+      "id": "planned-rest",
+      "state": "planned-rest",
+      "format": "png",
+      "sourcePath": "widget-art/13-planned-rest.png",
+      "sha256": "369302c45c6c8895e179e8eda6c1ae356024a964fdd0cc3504aab8d65eb35b0f",
+      "asset": "Shared/MoodArt.xcassets/planned-rest.imageset/art.png"
+    },
+    {
+      "id": "streak-restart",
+      "state": "streak-restart",
+      "format": "png",
+      "sourcePath": "widget-art/14-streak-restart.png",
+      "sha256": "076653702d6770f5ebdd1466a54b0cb0938a534e9aaeb7d3de7d4cc5eb33996c",
+      "asset": "Shared/MoodArt.xcassets/streak-restart.imageset/art.png"
+    },
+    {
+      "id": "milestone",
+      "state": "milestone",
+      "format": "png",
+      "sourcePath": "widget-art/15-milestone.png",
+      "sha256": "5a5a972ccf0abbbf1bd744fc0b260e571189c53192802437ffa4403c7c0d4674",
+      "asset": "Shared/MoodArt.xcassets/milestone.imageset/art.png"
+    },
+    {
+      "id": "data-unavailable",
+      "state": "unknown-data",
+      "format": "png",
+      "sourcePath": "widget-art/16-data-unavailable.png",
+      "sha256": "3e230986a7e7b2d06334cb33f71cffd83da429f7aed2e4ff17bf74c1d3afe951",
+      "asset": "Shared/MoodArt.xcassets/data-unavailable.imageset/art.png"
+    },
+    {
+      "id": "off-day-hammock",
+      "state": "no-tasks-scheduled",
+      "format": "png",
+      "sourcePath": "widget-art/17-off-day-hammock.png",
+      "sha256": "85963c489c1cd45ae893707781faafd833ddd343caffe37886b835b3a9195a03",
+      "asset": "Shared/MoodArt.xcassets/off-day-hammock.imageset/art.png"
+    },
+    {
+      "id": "late-incomplete",
+      "state": "late-incomplete",
+      "format": "png",
+      "sourcePath": "widget-art/18-late-incomplete.png",
+      "sha256": "63614050ae95be6fd0e6ee493385be988227628539144add68fb53836a60fc78",
+      "asset": "Shared/MoodArt.xcassets/late-incomplete.imageset/art.png"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import SwiftUI
 import UIKit
+import CoreText
 
-/// One layout matching approved proportions. The artwork is a temporary original
-/// SwiftUI vector fallback until the independent authorized asset pipeline is integrated.
+/// One layout matching approved proportions; verified private mood assets are
+/// compiled into both targets with an original vector fallback if absent.
 struct SmoothFlame: Shape {
     func path(in r: CGRect) -> Path {
         let w=r.width,h=r.height
@@ -23,6 +24,8 @@ struct SmoothFlame: Shape {
 
 struct FlameWidgetCard: View {
     let stats:WidgetStats
+    // Only the explicitly labeled companion preview may select an illustrative pose.
+    var previewAssetID:String? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
     private var connected:Bool { stats.availability=="ready" }
@@ -46,9 +49,9 @@ struct FlameWidgetCard: View {
                     .accessibilityHidden(true)
                 HStack(spacing:w*0.0385) {
                     SmoothFlame().fill(.white)
-                        .frame(width:w*0.1361,height:w*0.1503)
+                        .frame(width:w*0.1361,height:visibleNumeralHeight(width:w)/0.95)
                     Text(stats.streakText)
-                        .font(.system(size:w*(stats.streakText.count>=4 ? 0.202*0.91 : 0.202),weight:.heavy,design:.rounded))
+                        .font(.system(size:numeralSize(width:w),weight:.heavy,design:.rounded))
                         .monospacedDigit().tracking(w*0.005)
                         .lineLimit(1).minimumScaleFactor(0.55)
                         .contentTransition(.numericText(value:Double(stats.streak_days ?? 0)))
@@ -71,12 +74,33 @@ struct FlameWidgetCard: View {
         .accessibilityLabel(stats.accessibilityValue)
         .transaction { if reduceMotion { $0.animation=nil } }
     }
+    private func numeralSize(width w:CGFloat)->CGFloat {
+        let count=max(1,stats.streakText.count)
+        return w*(count>=4 ? 0.202*0.91 : 0.202)*min(1,4/CGFloat(count))
+    }
+    /// Measure the actual heavy rounded system-font outline at the rendered size.
+    /// SmoothFlame's visible vertical bounds are y=.03... .98, so its frame
+    /// compensates for the 5% non-ink area to match the visible digit height.
+    private func visibleNumeralHeight(width w:CGFloat)->CGFloat {
+        let size=numeralSize(width:w)
+        let base=UIFont.systemFont(ofSize:size,weight:.heavy)
+        let font=UIFont(descriptor:base.fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor,size:size)
+        let ct=CTFontCreateWithName(font.fontName as CFString,size,nil)
+        // Unknown value shows the normal numeral cap-height flame, not an em-dash-sized icon.
+        let value=stats.streakText=="—" ? "8" : stats.streakText
+        let chars=Array(value.utf16)
+        var glyphs=[CGGlyph](repeating:0,count:chars.count)
+        guard !chars.isEmpty,CTFontGetGlyphsForCharacters(ct,chars,&glyphs,chars.count) else { return font.capHeight }
+        var bounds=[CGRect](repeating:.zero,count:chars.count)
+        _=CTFontGetBoundingRectsForGlyphs(ct,.default,glyphs,&bounds,chars.count)
+        let high=bounds.map(\.maxY).max() ?? font.capHeight
+        let low=bounds.map(\.minY).min() ?? 0
+        return max(1,high-low)
+    }
     @ViewBuilder private func artwork(width w:CGFloat)->some View {
-        // Verified pipeline can later add named, licensed images to both targets.
-        // No embedded private/reference photo or font is copied into this project.
-        if let url=Bundle.main.url(forResource:stats.assetID,withExtension:"png",subdirectory:"WidgetArt"),
-           let imageData=try? Data(contentsOf:url),let platform=UIImage(data:imageData) {
-            Image(uiImage:platform).resizable().scaledToFill().frame(width:w,height:w).clipped()
+        let id=stats.synthetic ? (previewAssetID ?? stats.assetID) : stats.assetID
+        if let image=UIImage(named:id) {
+            Image(uiImage:image).resizable().scaledToFill().frame(width:w,height:w).clipped()
         } else {
             ZStack(alignment:.bottom){
                 SmoothFlame().fill(LinearGradient(colors:connected ? [.yellow,.orange,Color(red:0.96,green:0.22,blue:0.11)] : [.gray,.gray.opacity(0.50)],startPoint:.top,endPoint:.bottom))
