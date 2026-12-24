@@ -91,7 +91,7 @@ struct FlameWidgetCard: View {
         HStack(spacing:w*0.033) {
             GeometryReader { proxy in
                 ZStack(alignment:.leading) {
-                    Capsule().fill(.white.opacity(0.20))
+                    Capsule().fill(.white.opacity(0.34))
                     Capsule().fill(.white).frame(width:proxy.size.width*stats.fraction)
                 }.animation(motion,value:stats.fraction)
             }.frame(height:w*0.026)
