@@ -4,9 +4,41 @@
 <title>Waypoint</title>
 <style>
 :root{color-scheme:light dark;font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--ink:var(--color-text-primary,CanvasText);--muted:var(--color-text-secondary,GrayText);--line:var(--color-border-primary,GrayText)}body{margin:0;background:var(--color-background-primary,Canvas);color:var(--ink)}main{max-width:680px;margin:auto;padding:24px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:26px;letter-spacing:-.04em;margin:0}small{color:var(--muted)}nav{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:20px 0 16px;overflow-x:auto}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 13px;white-space:nowrap;border-radius:8px 8px 0 0}button[aria-selected=true]{font-weight:600;border-bottom:2px solid currentColor}button:focus-visible{outline:2px solid Highlight}#refresh{border:1px solid var(--line);border-radius:8px;padding:6px 11px}section{margin:20px 0}h2{font-size:15px;margin:0 0 8px}ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);padding:10px 2px}li span{overflow-wrap:anywhere}li small{text-align:right}p{color:var(--muted)}.empty{padding:30px 4px;color:var(--muted)}@media(max-width:360px){main{padding:16px 12px}button{padding:9px}}
+
+/* Draft-only visual panels. Everything here is local, never store-backed. */
+#design-panel{--viz-accent:#64836b;--viz-soft:color-mix(in srgb,var(--viz-accent) 15%,transparent);--viz-line:color-mix(in srgb,currentColor 15%,transparent)}
+#design-panel[hidden]{display:none}
+.viz-card{border:1px solid var(--viz-line);border-radius:13px;padding:17px;margin:0 0 16px}
+.viz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.viz-head h2{font-size:17px;margin:0;font-weight:620;letter-spacing:-.02em}.viz-head small{font-size:11px;display:block;margin-top:3px}
+.viz-toggle{border:1px solid var(--viz-line);border-radius:7px;padding:5px 9px;font-size:11px}
+.viz-caption{font-size:12px;color:var(--muted);margin:10px 0 0}
+.viz-heat{display:grid;grid-template-columns:minmax(85px,1.35fr) repeat(7,minmax(14px,1fr));gap:7px;align-items:center}
+.viz-day{font-size:10px;text-align:center;color:var(--muted)}.viz-label{font-size:12px;overflow-wrap:anywhere}
+.viz-cell{height:23px;border:1px solid var(--viz-line);border-radius:4px;background:color-mix(in srgb,currentColor 3%,transparent)}
+.viz-cell.complete{background:var(--viz-accent);border-color:transparent}.viz-cell.partial{background:color-mix(in srgb,var(--viz-accent) 47%,transparent);border-color:transparent}
+.viz-cell.planned{background:color-mix(in srgb,#baa779 25%,transparent);border-color:transparent}
+.viz-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;color:var(--muted);font-size:11px}
+.viz-legend span{display:flex;align-items:center;gap:5px}.viz-legend i{width:9px;height:9px;border-radius:3px;border:1px solid var(--viz-line)}
+.viz-legend .complete{background:var(--viz-accent)}.viz-legend .partial{background:color-mix(in srgb,var(--viz-accent) 47%,transparent)}.viz-legend .planned{background:color-mix(in srgb,#baa779 25%,transparent)}
+.viz-wheel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(150px,.9fr);align-items:center;gap:12px}
+.wheel-chart{width:100%;max-width:375px;display:block;overflow:visible;aspect-ratio:1}
+.wheel-chart text{font-family:inherit;fill:var(--ink);font-size:10px}.wheel-chart .grid-ring{fill:none;stroke:var(--viz-line);stroke-width:1}.wheel-chart .spoke{stroke:var(--viz-line);stroke-width:.7}
+.wheel-chart .score-sector{fill:var(--viz-accent);fill-opacity:.45;stroke:var(--viz-accent);stroke-width:.6}
+.wheel-chart .center-text{font-size:11px;font-weight:600;fill:var(--muted)}
+.wheel-info p{font-size:12px;margin:5px 0 13px;line-height:1.5}.wheel-info strong{font-size:23px;font-weight:600;letter-spacing:-.04em}
+.wheel-info .viz-note{font-size:11px;line-height:1.4}
+.viz-rating{border-top:1px solid var(--viz-line);padding-top:12px;margin-top:12px}
+.viz-rating summary{cursor:pointer;font-size:13px;font-weight:600}
+.rating-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;margin-top:12px}.rating-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.rating-row select{font:inherit;color:inherit;background:var(--color-background-primary,Canvas);border:1px solid var(--viz-line);border-radius:6px;padding:4px 6px;width:55px}
+.clear-draft{padding:5px 0;margin-top:10px;font-size:12px;color:var(--muted);border:0}
+@media(max-width:480px){.viz-card{padding:14px}.viz-heat{gap:5px;grid-template-columns:minmax(76px,1.35fr) repeat(7,minmax(13px,1fr))}.viz-label{font-size:11px}.viz-cell{height:22px}.viz-wheel{grid-template-columns:1fr;justify-items:center;gap:0}.wheel-info{width:100%}.wheel-info strong{font-size:20px}.rating-grid{gap:8px}.rating-row{font-size:11px}}
+
 </style></head><body><main>
 <header><div><h1>Waypoint</h1><small id="date">Read-only dashboard</small></div><button id="refresh" disabled>Refresh</button></header>
 <nav role="tablist" aria-label="Waypoint views"><button role="tab" aria-selected="true" data-view="today">Today</button><button role="tab" aria-selected="false" data-view="goals">Goals</button><button role="tab" aria-selected="false" data-view="tasks">Tasks</button><button role="tab" aria-selected="false" data-view="calendar">Calendar</button><button role="tab" aria-selected="false" data-view="memory">Memory</button></nav>
+<div id="design-panel" aria-label="Design draft visualizations"></div>
 <div id="content" role="tabpanel" aria-live="polite" aria-busy="false"><p class="empty">No authorized Waypoint connection. Your data will appear here after you connect your owner store.</p></div>
 </main><script>
 (()=>{'use strict';
@@ -14,6 +46,74 @@ const root=document.getElementById('content'),date=document.getElementById('date
 let view='today',origin='*',host=null,ready=false,disposed=false,seq=10,pending=null,timer;
 const send=m=>window.parent.postMessage({jsonrpc:'2.0',...m},origin);
 const el=(name,value)=>{const n=document.createElement(name);if(value!==undefined)n.textContent=String(value);return n};
+
+ const design=document.getElementById('design-panel');
+ const PROTOTYPE_PREVIEW=false; // standalone preview variant only may set true
+ const areas=['Love','Family','Friends','Career','Money','Growth','Spirituality','Rest','Environment','Community','Health','Appearance'];
+ const sampleRatings=[8,7,6,8,5,7,5,6,7,5,8,6];
+ const selfRatings=Array(12).fill(null);let sample=PROTOTYPE_PREVIEW;
+ const labels=['Movement','Sleep rhythm','Learning','Reflection'];
+ const sampleHabits=[[2,2,1,2,0,2,2],[1,2,2,2,1,2,0],[0,1,2,2,2,0,2],[2,0,1,2,2,1,0]];
+ function svgNode(name,attrs={}){const n=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
+ function polar(r,a){const angle=a*Math.PI/180;return [180+r*Math.cos(angle),180+r*Math.sin(angle)]}
+ function point(r,a){return polar(r,a).map(v=>v.toFixed(3)).join(' ')}
+ function wheel(values){
+  const svg=svgNode('svg',{viewBox:'0 0 360 360',class:'wheel-chart',role:'img','aria-label':sample?'Illustrative twelve-area ratings, not personal data':'Draft wheel showing only your entered self-ratings'});
+  for(let ring=2;ring<=10;ring+=2)svg.append(svgNode('circle',{cx:180,cy:180,r:120*ring/10,class:'grid-ring'}));
+  for(let i=0;i<areas.length;i++){
+   const a=-90+i*30,edge=a-15,r=120*(values[i]||0)/10;
+   const [x,y]=polar(120,edge);svg.append(svgNode('line',{x1:180,y1:180,x2:x,y2:y,class:'spoke'}));
+   if(r>0){const path=svgNode('path',{d:'M 180 180 L '+point(r,a-13)+' A '+r+' '+r+' 0 0 1 '+point(r,a+13)+' Z',class:'score-sector'});const t=svgNode('title');t.textContent=areas[i]+': '+values[i]+' / 10';path.append(t);svg.append(path)}
+   const [lx,ly]=polar(148,a);
+   // Center short domain labels around the ring with enough outer whitespace.
+   const label=svgNode('text',{x:lx,y:ly+3,'text-anchor':'middle'});label.textContent=areas[i];svg.append(label);
+  }
+  svg.append(svgNode('circle',{cx:180,cy:180,r:15,fill:'var(--color-background-primary,Canvas)',stroke:'var(--viz-line)'}));
+  const center=svgNode('text',{x:180,y:184,'text-anchor':'middle',class:'center-text'});center.textContent='1–10';svg.append(center);
+  return svg
+ }
+ function panelHead(title,sub){
+  const head=el('div');head.className='viz-head';
+  const text=el('div');text.append(el('h2',title),el('small',sub));
+  const toggle=el('button',sample?'Hide example':'Preview example');toggle.className='viz-toggle';toggle.type='button';
+  toggle.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;sample=!sample;renderDesign()});
+  head.append(text,toggle);return head
+ }
+ function renderHeat(){
+  const card=el('section');card.className='viz-card';
+  card.append(panelHead('Habits','Last 7 days · '+(sample?'example only':'not connected')));
+  const grid=el('div');grid.className='viz-heat';grid.setAttribute('aria-label','Weekly habit visualization');
+  grid.append(el('span'));for(const day of ['M','T','W','T','F','S','S']){const n=el('span',day);n.className='viz-day';grid.append(n)}
+  labels.forEach((label,i)=>{const n=el('span',label);n.className='viz-label';grid.append(n);
+   for(let j=0;j<7;j++){const cell=el('span');let v=sample?sampleHabits[i][j]:null;cell.className='viz-cell'+(v===2?' complete':v===1?' partial':v===0?' planned':'');cell.setAttribute('role','img');cell.setAttribute('aria-label',label+', day '+(j+1)+': '+(v===2?'sample complete':v===1?'sample partial':v===0?'sample planned':'no data'));grid.append(cell)}
+  });
+  card.append(grid);
+  const legend=el('div');legend.className='viz-legend';
+  for(const [cls,label] of [['complete','Complete'],['partial','Partial'],['planned','Planned'],['','No data']]){const span=el('span'),i=el('i');i.className=cls;span.append(i,document.createTextNode(label));legend.append(span)}
+  card.append(legend);
+  const note=el('p',sample?'Illustrative categories and marks only. Nothing has been recorded.':'Starter category labels only; all seven days are blank until an authorized habit source exists.');note.className='viz-caption';card.append(note);
+  return card
+ }
+ function renderGoals(){
+  const card=el('section');card.className='viz-card';
+  card.append(panelHead('Life balance','12 areas · own assessment only'));
+  const chartRow=el('div');chartRow.className='viz-wheel';const values=sample?sampleRatings:selfRatings,chartBox=el('div');chartBox.append(wheel(values));chartRow.append(chartBox);
+  const info=el('div');info.className='wheel-info';const rated=el('strong',(sample?'12 example':selfRatings.filter(v=>v!==null).length+' / 12')+' rated');
+  const note=el('p',sample?'Illustrative ratings, not your life data.':'Choose the areas you want to assess from 1 to 10. Unrated areas remain blank.');const privacy=el('p','Draft values exist in this view only. No saving, inferred ratings, or backend writes.');privacy.className='viz-note';info.append(rated,note,privacy);chartRow.append(info);card.append(chartRow);
+  const edit=el('details');edit.className='viz-rating';const summary=el('summary','Rate your areas');edit.append(summary);
+  const grid=el('div');grid.className='rating-grid';
+  areas.forEach((name,index)=>{const row=el('label');row.className='rating-row';const select=el('select');select.setAttribute('aria-label',name+' self rating');
+    for(let n=0;n<=10;n++){const opt=el('option',n===0?'—':n);opt.value=n===0?'':String(n);select.append(opt)}
+    select.value=selfRatings[index]===null?'':String(selfRatings[index]);
+    select.addEventListener('change',e=>{if(!e.isTrusted||disposed)return;const value=select.value===''?null:Number(select.value);if(value!==null&&(!Number.isInteger(value)||value<1||value>10))return;selfRatings[index]=value;sample=false;chartBox.replaceChildren(wheel(selfRatings));rated.textContent=selfRatings.filter(v=>v!==null).length+' / 12 rated';note.textContent='Self-assessed draft only; unrated areas remain blank.';card.querySelector('.viz-toggle').textContent='Preview example'});
+    row.append(el('span',name),select);grid.append(row);
+  });edit.append(grid);
+  const clear=el('button','Clear draft');clear.className='clear-draft';clear.type='button';clear.addEventListener('click',e=>{if(!e.isTrusted||disposed)return;selfRatings.fill(null);sample=false;renderDesign()});edit.append(clear);card.append(edit);
+  return card
+ }
+ function renderDesign(){design.replaceChildren();design.hidden=view!=='today'&&view!=='goals';if(view==='today')design.append(renderHeat());else if(view==='goals')design.append(renderGoals())}
+ renderDesign();
+
 function state(message,busy=false){root.replaceChildren(el('p',message));root.setAttribute('aria-busy',String(busy))}
 function list(title,group,detail){
  const section=el('section');section.append(el('h2',title));const rows=group&&Array.isArray(group.items)?group.items.slice(0,30):[];
@@ -70,7 +170,7 @@ function load(){
  send({id,method:'tools/call',params:view==='memory'?{name:'memory.metadata_list',arguments:{}}:{name:'life_os.read',arguments:{view}}});
  timer=setTimeout(()=>{if(pending===id){pending=null;timer=undefined;state('No response. Refresh to try again.')}},8000)
 }
-for(const tab of tabs)tab.addEventListener('click',event=>{if(!event.isTrusted||disposed)return;view=tab.dataset.view;for(const t of tabs)t.setAttribute('aria-selected',String(t===tab));if(ready)load();else state(view==='memory'?'No separately authorized memory observer connection.':'No authorized Waypoint connection.')});
+for(const tab of tabs)tab.addEventListener('click',event=>{if(!event.isTrusted||disposed)return;view=tab.dataset.view;for(const t of tabs)t.setAttribute('aria-selected',String(t===tab));renderDesign();if(ready)load();else state(view==='memory'?'No separately authorized memory observer connection.':'No authorized Waypoint connection.')});
 refresh.addEventListener('click',event=>{if(event.isTrusted)load()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')clearData()});
 if(window.parent!==window){
@@ -80,9 +180,9 @@ if(window.parent!==window){
   if(m.id===1&&host===null&&m.result&&typeof m.result.protocolVersion==='string'){host=event.origin;origin=host==='null'?'*':host;ready=true;refresh.disabled=false;send({method:'ui/notifications/initialized'});clearData();return}
   if(host===null)return;
   if(pending!==null&&m.id===pending){clearTimeout(timer);timer=undefined;pending=null;if(document.visibilityState!=='visible')return;if(m.error||!m.result||m.result.isError)state('View unavailable. Refresh to try again.');else render(m.result.structuredContent);return}
-  if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){send({id:m.id,result:{}});disposed=true;ready=false;clearData();refresh.disabled=true;for(const tab of tabs)tab.disabled=true;state('Waypoint closed.');return}
+  if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){send({id:m.id,result:{}});disposed=true;ready=false;selfRatings.fill(null);design.replaceChildren();design.hidden=true;clearData();refresh.disabled=true;for(const tab of tabs)tab.disabled=true;state('Waypoint closed.');return}
   if(m.method==='ping'&&Object.hasOwn(m,'id'))send({id:m.id,result:{}})
  });
- send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.1.6'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
+ send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.1.7'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
 }
 })();</script></body></html>
