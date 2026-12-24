@@ -1,0 +1,28 @@
+# Waypoint
+
+Private app source for Waypoint, including the integrated Memory tab. This repository contains the exact reviewed UI and SVG icon, not a second Mem0 runtime or an independently deployed server.
+
+## Provenance
+
+Imported from the private shared-host release [sidebar-apps v0.1.5](https://github.com/wtf403/sidebar-apps/releases/tag/v0.1.5), commit `8bdec7645d58aa0084a188955e9355521ab4ea14`.
+
+- `app/index.html` matches upstream `apps/life-os/index.html` (SHA256 `85218b9ad0c8cc2458754fb2cdc12eb2791a938c92e05924e35b9d7cd8d36ce6`).
+- `app/icon.svg` matches upstream `apps/life-os/icon.svg` (SHA256 `73c8e44f9c722bf913ecb63e7ebbafb5f5273c5c6926c98d2665bded284f50a7`).
+- `app.json` contains only the exact Waypoint registry entry from that release. The former standalone Mem0 UI is not included.
+
+## Shared hosting contract
+
+The existing shared host is responsible for private owner authentication, fixed route registration, HTML digest verification, MCP resource serving, and the reviewed pinned Python SDK/runtime. This repo is app-only: it does not run a new HTTP/SSH service, hold credentials, supply an account, expose an endpoint, or deploy itself.
+
+- Route: `/life-os/mcp`; server identity `life-os-preview`, version `0.1.6`.
+- Global app tool: `life_os.open`, title Waypoint, resource `ui://life-os-preview/today-v0.1.6`. Its global entrypoint and read-only annotation are defined by the shared host.
+- App-only `life_os.read`: exact view parameter in today/goals/tasks/calendar, returns disconnected state for that view. No owner store is connected.
+- App-only `memory.metadata_list`: no parameters, returns `{"state":"disconnected"}`. There is no observer credential, transport, actual memory content, or mutation capability.
+- Resource MIME `text/html;profile=mcp-app`, no external connect/resource/frame domains. Preserve the global tool and server identity. A breaking UI change requires a newly versioned resource URI and matching host registry update.
+- Shared server.py SHA256 `3778a16a6fd2be4c9c56afe81245dc265da859439b560237fb42ef8817a66a5e`; its Linux CPython 3.12 hashed wheel lock SHA256 `40abd81b23ac3b40625f90b109ecbd1beb52c1b8681f1a21d4296ab7caea6827` at the cited commit. Dependencies stay in the shared hosting project.
+
+The actual private Mem0 gateway, direct MCP, observer candidate, stored data and credentials remain separate and untouched. Integrating an authorized real read-only observer is a distinct future decision. No source here implies account enrollment or data access.
+
+## Package source
+
+`SHA256SUMS` covers the three exact app source/descriptor files. `python3 package.py /path/to/new-waypoint.zip` verifies the fixed allowlist and descriptor and creates a deterministic source ZIP. The manually triggered GitHub Actions workflow uses this same packaging operation and prints its digest; it does not upload artifacts, publish a release, install dependencies, deploy to US2, or run the application. The shared host must separately review and pin the app source commit before incorporating changes.

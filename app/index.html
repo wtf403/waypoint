@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waypoint</title>
+<style>
+:root{color-scheme:light dark;font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--ink:var(--color-text-primary,CanvasText);--muted:var(--color-text-secondary,GrayText);--line:var(--color-border-primary,GrayText)}body{margin:0;background:var(--color-background-primary,Canvas);color:var(--ink)}main{max-width:680px;margin:auto;padding:24px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:26px;letter-spacing:-.04em;margin:0}small{color:var(--muted)}nav{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:20px 0 16px;overflow-x:auto}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 13px;white-space:nowrap;border-radius:8px 8px 0 0}button[aria-selected=true]{font-weight:600;border-bottom:2px solid currentColor}button:focus-visible{outline:2px solid Highlight}#refresh{border:1px solid var(--line);border-radius:8px;padding:6px 11px}section{margin:20px 0}h2{font-size:15px;margin:0 0 8px}ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);padding:10px 2px}li span{overflow-wrap:anywhere}li small{text-align:right}p{color:var(--muted)}.empty{padding:30px 4px;color:var(--muted)}@media(max-width:360px){main{padding:16px 12px}button{padding:9px}}
+</style></head><body><main>
+<header><div><h1>Waypoint</h1><small id="date">Read-only dashboard</small></div><button id="refresh" disabled>Refresh</button></header>
+<nav role="tablist" aria-label="Waypoint views"><button role="tab" aria-selected="true" data-view="today">Today</button><button role="tab" aria-selected="false" data-view="goals">Goals</button><button role="tab" aria-selected="false" data-view="tasks">Tasks</button><button role="tab" aria-selected="false" data-view="calendar">Calendar</button><button role="tab" aria-selected="false" data-view="memory">Memory</button></nav>
+<div id="content" role="tabpanel" aria-live="polite" aria-busy="false"><p class="empty">No authorized Waypoint connection. Your data will appear here after you connect your owner store.</p></div>
+</main><script>
+(()=>{'use strict';
+const root=document.getElementById('content'),date=document.getElementById('date'),refresh=document.getElementById('refresh'),tabs=[...document.querySelectorAll('[data-view]')];
+let view='today',origin='*',host=null,ready=false,disposed=false,seq=10,pending=null,timer;
+const send=m=>window.parent.postMessage({jsonrpc:'2.0',...m},origin);
+const el=(name,value)=>{const n=document.createElement(name);if(value!==undefined)n.textContent=String(value);return n};
+function state(message,busy=false){root.replaceChildren(el('p',message));root.setAttribute('aria-busy',String(busy))}
+function list(title,group,detail){
+ const section=el('section');section.append(el('h2',title));const rows=group&&Array.isArray(group.items)?group.items.slice(0,30):[];
+ if(!rows.length)section.append(el('p','Nothing scheduled.'));
+ else{const ul=el('ul');for(const row of rows){if(!row||typeof row.title!=='string')continue;const li=el('li');li.append(el('span',row.title),el('small',detail(row)));ul.append(li)}section.append(ul)}
+ if(group&&group.truncated)section.append(el('p','Showing the first 30.'));root.append(section)
+}
+const taskDetail=t=>[t.dueDate,t.dueTime].filter(Boolean).join(' ')||'No due date';
+const goalDetail=g=>g.milestones?g.milestones.done+' / '+g.milestones.total+' milestones':'';
+const calDetail=e=>e.allDay?e.startHome+' · All day':(e.startHome||'')+' – '+(e.endHome||'');
+function tasks(data){for(const [key,label] of [['overdue','Overdue'],['today','Today'],['upcoming','Upcoming'],['inbox','Inbox']])list(label,data[key],taskDetail)}
+const memoryIcon='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIHJ4PSIxMiIgZmlsbD0iIzIzMmEzMCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExIDE0aDEwYzMgMCA1IDIgNSA1djE4Yy0xLTMtNC00LTctNGgtOHoiLz48cGF0aCBkPSJNMzcgMTRIMzFjLTMgMC01IDItNSA1Ii8+PHBhdGggZD0iTTM3IDE0djE5aC02Yy0zIDAtNSAxLTUgNCIvPjxwYXRoIGQ9Ik0xNiAyMWg1bS01IDVoNSIvPjwvZz48L3N2Zz4K';
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const exact=(x,keys)=>record(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const str=x=>typeof x==='string'&&x.length<=4096;
+const nullable=x=>x===null||str(x);
+const id=x=>Number.isSafeInteger(x)&&x>0;
+const int=x=>Number.isSafeInteger(x)&&x>=0;
+const taskRow=x=>exact(x,['id','title','dueDate','dueTime','priority'])&&id(x.id)&&str(x.title)&&nullable(x.dueDate)&&nullable(x.dueTime)&&['none','low','medium','high'].includes(x.priority);
+const goalRow=x=>exact(x,['id','title','status','targetDate','milestones'])&&id(x.id)&&str(x.title)&&x.status==='active'&&nullable(x.targetDate)&&exact(x.milestones,['done','total','percent'])&&int(x.milestones.done)&&int(x.milestones.total)&&int(x.milestones.percent)&&x.milestones.done<=x.milestones.total&&x.milestones.percent<=100;
+const calRow=x=>exact(x,['id','kind','recurrenceId','key','title','allDay','start','end','startHome','endHome'])&&id(x.id)&&['event','task'].includes(x.kind)&&(x.kind==='event'?nullable(x.recurrenceId):x.recurrenceId===null)&&str(x.key)&&x.key===JSON.stringify([x.kind,x.id,x.kind==='event'?x.recurrenceId:null])&&str(x.title)&&typeof x.allDay==='boolean'&&['start','end','startHome','endHome'].every(k=>str(x[k]));
+const group=(x,validate)=>exact(x,['items','truncated'])&&Array.isArray(x.items)&&x.items.length<=30&&x.items.every(validate)&&typeof x.truncated==='boolean';
+const taskGroups=x=>exact(x,['overdue','today','upcoming','inbox'])&&Object.values(x).every(g=>group(g,taskRow));
+function validData(data){
+ if(view==='today')return exact(data,['tasks','goals','calendar'])&&taskGroups(data.tasks)&&group(data.goals,goalRow)&&group(data.calendar,calRow);
+ if(view==='tasks')return taskGroups(data);
+ if(view==='goals')return group(data,goalRow);
+ return view==='calendar'&&group(data,calRow)
+}
+function unavailable(){date.textContent='Read-only dashboard';state('This view is unavailable under the current read-only pilot limits.')}
+function renderMemory(x){
+ date.textContent='Read-only memory metadata';root.replaceChildren();root.setAttribute('aria-busy','false');
+ const section=el('section'),heading=el('h2'),mark=el('img');mark.src=memoryIcon;mark.alt='';mark.width=18;mark.height=18;mark.style.verticalAlign='middle';mark.style.marginRight='8px';heading.append(mark,document.createTextNode('Memory · Mem0'));section.append(heading);
+ // Only the exact local disconnected envelope is accepted. No metadata
+ // records or text are rendered until a separate authorized connection is implemented.
+ if(!exact(x,['state'])||x.state!=='disconnected'){section.append(el('p','No verified metadata response.'));root.append(section);return}
+ section.append(el('p','Disconnected'),el('p','No separately authorized observer connection is configured.'),el('small','No snapshot loaded. Read-only metadata: IDs and timestamps only when a private observer is separately authorized. No memory text, search, notes, writes or deletion. No automatic refresh.'));
+ root.append(section)
+}
+function render(x){
+ if(view==='memory'){renderMemory(x);return}
+ if(!record(x)||x.view!==view){unavailable();return}
+ if(x.status==='disconnected'&&exact(x,['status','view'])){date.textContent='Read-only dashboard';state('No authorized Waypoint connection. Connect your owner store to view your data.');return}
+ if(x.status!=='ready'||!exact(x,['status','schemaVersion','view','day','timeZone','data'])||x.schemaVersion!==1||!str(x.day)||!str(x.timeZone)||!validData(x.data)){unavailable();return}
+ date.textContent=x.day+' · '+x.timeZone;root.replaceChildren();root.setAttribute('aria-busy','false');
+ if(view==='today'){list('Calendar',x.data.calendar,calDetail);tasks(x.data.tasks);list('Active goals',x.data.goals,goalDetail)}
+ else if(view==='tasks')tasks(x.data);
+ else if(view==='goals')list('Active goals',x.data,goalDetail);
+ else list('Next 7 days',x.data,calDetail)
+}
+function clearData(){clearTimeout(timer);timer=undefined;pending=null;date.textContent='Read-only dashboard';state('Select a view or Refresh to read your authorized store.')}
+function load(){
+ if(!ready||disposed||document.visibilityState!=='visible')return;clearData();const id=++seq;pending=id;state('Loading…',true);
+ send({id,method:'tools/call',params:view==='memory'?{name:'memory.metadata_list',arguments:{}}:{name:'life_os.read',arguments:{view}}});
+ timer=setTimeout(()=>{if(pending===id){pending=null;timer=undefined;state('No response. Refresh to try again.')}},8000)
+}
+for(const tab of tabs)tab.addEventListener('click',event=>{if(!event.isTrusted||disposed)return;view=tab.dataset.view;for(const t of tabs)t.setAttribute('aria-selected',String(t===tab));if(ready)load();else state(view==='memory'?'No separately authorized memory observer connection.':'No authorized Waypoint connection.')});
+refresh.addEventListener('click',event=>{if(event.isTrusted)load()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')clearData()});
+if(window.parent!==window){
+ window.addEventListener('message',event=>{
+  if(disposed||event.source!==window.parent||!event.data||event.data.jsonrpc!=='2.0'||(host!==null&&event.origin!==host))return;
+  const m=event.data;
+  if(m.id===1&&host===null&&m.result&&typeof m.result.protocolVersion==='string'){host=event.origin;origin=host==='null'?'*':host;ready=true;refresh.disabled=false;send({method:'ui/notifications/initialized'});clearData();return}
+  if(host===null)return;
+  if(pending!==null&&m.id===pending){clearTimeout(timer);timer=undefined;pending=null;if(document.visibilityState!=='visible')return;if(m.error||!m.result||m.result.isError)state('View unavailable. Refresh to try again.');else render(m.result.structuredContent);return}
+  if(m.method==='ui/resource-teardown'&&Object.hasOwn(m,'id')){send({id:m.id,result:{}});disposed=true;ready=false;clearData();refresh.disabled=true;for(const tab of tabs)tab.disabled=true;state('Waypoint closed.');return}
+  if(m.method==='ping'&&Object.hasOwn(m,'id'))send({id:m.id,result:{}})
+ });
+ send({id:1,method:'ui/initialize',params:{protocolVersion:'2026-01-26',appInfo:{name:'Waypoint',version:'0.1.6'},appCapabilities:{availableDisplayModes:['fullscreen','inline']}}})
+}
+})();</script></body></html>
