@@ -576,5 +576,28 @@
         }
       }
     }
+  ],
+  "optionalDraftAssets": [
+    {
+      "id": "rounded-digits",
+      "status": "draft-pending-user-preference",
+      "use": "Original, independently drawn rounded monoline SVG numerals; optional specimen, not installed or selected by default. Local symbol references only. No font files, bitmaps or source reference images.",
+      "path": "widget-art/digits.svg",
+      "bytes": 3504,
+      "sha256": "dd6234f8afa0b31bd0ef47d51d29cf962c81eb5aa66978f9f1a91857d5222ab5",
+      "viewBox": "0 0 900 130",
+      "symbols": [
+        "digit-0",
+        "digit-1",
+        "digit-2",
+        "digit-3",
+        "digit-4",
+        "digit-5",
+        "digit-6",
+        "digit-7",
+        "digit-8",
+        "digit-9"
+      ]
+    }
   ]
 }
