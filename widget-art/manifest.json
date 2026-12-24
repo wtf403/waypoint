@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "description": "Private artwork-only Waypoint widget moods. No baked numbers, labels, progress bars, or timers. Display live verified statistics in the consuming UI, not in this art.",
+  "preferredFormat": "png",
+  "displayLayout": {
+    "titleArea": {
+      "left": 0.16,
+      "right": 0.84,
+      "top": 0.04,
+      "bottom": 0.3
+    },
+    "progressSafeArea": {
+      "left": 0.16,
+      "right": 0.84,
+      "top": 0.78,
+      "bottom": 0.87
+    }
+  },
+  "stateSelectionNote": "Illustrative trigger semantics only; the manifest does not supply or verify habit stats or implement an automated selector. Unknown data is not zero. No native app includes these assets until independently built and installed.",
+  "scenes": [
+    {
+      "id": "keep-moving",
+      "title": "Keep moving",
+      "trigger": "A scheduled movement or exercise habit is active, with verified data.",
+      "state": "activity",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "approved-widget-scenes",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/01-keep-moving.png",
+          "bytes": 243228,
+          "sha256": "8106db6b124f4e0860fbeb6aab4d6546de86cb4ecaa9ffa535435b8e101ced0b"
+        },
+        "svg": {
+          "path": "widget-art/01-keep-moving.svg",
+          "bytes": 72946,
+          "sha256": "15458dada0e77b30b80b6a01c0cc3f69e942d2f51b63d136bf695cddc490ad94",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "first-light",
+      "title": "First light",
+      "trigger": "Morning check-in with verified schedule and habit data.",
+      "state": "morning",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "approved-widget-scenes",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/02-first-light.png",
+          "bytes": 245876,
+          "sha256": "9175ae59f3a374d79748b87eb5fabb4433c8feb70219e5b64000ab462a4b755b"
+        },
+        "svg": {
+          "path": "widget-art/02-first-light.svg",
+          "bytes": 123435,
+          "sha256": "5382934dfd7f5ff5ed9907ada7be55ccb73c4780f382f99955f11777ca7a019a",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "wind-down",
+      "title": "Wind down",
+      "trigger": "Evening wind-down or a verified rest/evening routine.",
+      "state": "evening",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "approved-widget-scenes",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/03-wind-down.png",
+          "bytes": 241492,
+          "sha256": "784f54c8341e8dc5bc8c035cbe33935d27c74d07df2f371daa9a00bde204119f"
+        },
+        "svg": {
+          "path": "widget-art/03-wind-down.svg",
+          "bytes": 70340,
+          "sha256": "a4852b9d09482ed230c90f352b167c381822019070ddff4a325086e0f8e945a2",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "focus-mode",
+      "title": "Focus mode",
+      "trigger": "An authorized current focus block or scheduled deep-work habit is active.",
+      "state": "focus",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "approved-widget-scenes",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/04-focus-mode.png",
+          "bytes": 240312,
+          "sha256": "839b8eb83b13b0eeec51a9ec22fba9df22de6588e0a053b56314e185cd6b58ab"
+        },
+        "svg": {
+          "path": "widget-art/04-focus-mode.svg",
+          "bytes": 73524,
+          "sha256": "6c829467c676019a0e4cf5a3ce5edb6915cc9e403f183681dcaa0c5b724c5ee0",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "last-spark",
+      "title": "Last spark",
+      "trigger": "Verified incomplete scheduled day near its local cutoff; no countdown.",
+      "state": "late-incomplete",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "approved-widget-scenes",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/05-last-spark.png",
+          "bytes": 239479,
+          "sha256": "8d365704b65317bc2f4c37ceda0eb414b4e83beed71955b4e07fd167c0c66de7"
+        },
+        "svg": {
+          "path": "widget-art/05-last-spark.svg",
+          "bytes": 29905,
+          "sha256": "7ced9ab5adb12dfb78941acbe9e502fd5c33039f1f726640083aed7b0941266a",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "look-at-you",
+      "title": "Look at you!",
+      "trigger": "Celebrate confirmed daily completion or a verified milestone.",
+      "state": "completed",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "approved-widget-scenes",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/06-look-at-you.png",
+          "bytes": 242815,
+          "sha256": "a7b4f5c63ae9311d134e86ac755f465659d3653d18bc6e1564c3df309beb29d8"
+        },
+        "svg": {
+          "path": "widget-art/06-look-at-you.svg",
+          "bytes": 119530,
+          "sha256": "0707d55582cd47db55772c46386145323976d8f44dd67f1b55e159002640c3c3",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "sleepy-ember",
+      "title": "Sleepy ember",
+      "trigger": "Verified scheduled day, zero completed habits, early morning.",
+      "state": "zero-progress-early",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "progress-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/07-sleepy-ember.png",
+          "bytes": 212533,
+          "sha256": "a4fca083c8ff1c804c0a20c8534cd2a60bc849e5c3c3098b2d21ee7e297732c8"
+        },
+        "svg": {
+          "path": "widget-art/07-sleepy-ember.svg",
+          "bytes": 29419,
+          "sha256": "4c9a9b01b2fa5ebaf4adae36f97cf5d09467916116b6445b1e594a60b6012a15",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "curious-peek",
+      "title": "Curious peek",
+      "trigger": "Verified scheduled day, zero completed habits, later morning.",
+      "state": "zero-progress",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "progress-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/08-curious-peek.png",
+          "bytes": 190263,
+          "sha256": "e787f9f2ad8f07d17d08a0be9ed8e2a9004db590a912d6eaff74d90bd05201ae"
+        },
+        "svg": {
+          "path": "widget-art/08-curious-peek.svg",
+          "bytes": 19204,
+          "sha256": "52e033898657e22c8e6beaeb4c838f94d3aa0c51cb0e7911ab15ce851e387a25",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "first-spark",
+      "title": "First spark",
+      "trigger": "First completed scheduled habit, from verified current-day data.",
+      "state": "first-progress",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "progress-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/09-first-spark.png",
+          "bytes": 196245,
+          "sha256": "b7c912ebb5e78c51c64b6b06efbaa4e6301e0abaf8c658eeee6aa0ceffe55834"
+        },
+        "svg": {
+          "path": "widget-art/09-first-spark.svg",
+          "bytes": 51613,
+          "sha256": "37715dbe782c363ca81d801877bfda913408f82db2e335ef065d2b60194e354f",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "sprint",
+      "title": "Sprint",
+      "trigger": "Verified partial progress around the middle of the daily goal.",
+      "state": "partial-progress",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "progress-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/10-sprint.png",
+          "bytes": 193625,
+          "sha256": "0923972e3e320e6d521612fafe8f35a1891ec07563021e9c0efeea10186ad81a"
+        },
+        "svg": {
+          "path": "widget-art/10-sprint.svg",
+          "bytes": 52775,
+          "sha256": "12057478c52b80a7b73d54c7bb4e3af365b51b31c3a97796468e928e2d68ca06",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "reach-star",
+      "title": "Reach for the star",
+      "trigger": "Verified substantial but incomplete progress (roughly 75% or higher).",
+      "state": "near-completion",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "progress-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/11-reach-star.png",
+          "bytes": 189932,
+          "sha256": "aebeae82aa489c55569750919bc570706b89a6c50d5be949d44ac98fc8284e40"
+        },
+        "svg": {
+          "path": "widget-art/11-reach-star.svg",
+          "bytes": 22388,
+          "sha256": "ef53e772885d856d04982acad7f1acd206c5d9a35f8590fceddc04264f53340a",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "golden-burst",
+      "title": "Golden burst",
+      "trigger": "All habits scheduled for today are verified complete, or a verified celebration.",
+      "state": "completed",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "progress-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/12-golden-burst.png",
+          "bytes": 215441,
+          "sha256": "09d88a8dec59183f2d06f8d37526f6d3542c99a126b43245c4112d37d23e4379"
+        },
+        "svg": {
+          "path": "widget-art/12-golden-burst.svg",
+          "bytes": 48663,
+          "sha256": "9840e12ab755cc45e4ce06581a37c0226f2fa93d809c1c18cc7cd2c636e9f6c4",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 0.6.11"
+        }
+      }
+    },
+    {
+      "id": "planned-rest",
+      "title": "Planned rest",
+      "trigger": "Confirmed planned rest day; never represent it as a missed day.",
+      "state": "planned-rest",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "additional-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/13-planned-rest.png",
+          "bytes": 214201,
+          "sha256": "369302c45c6c8895e179e8eda6c1ae356024a964fdd0cc3504aab8d65eb35b0f"
+        },
+        "svg": {
+          "path": "widget-art/13-planned-rest.svg",
+          "bytes": 7482,
+          "sha256": "1ee1fc30fa4d5634bdbe826765f51eee70499df199e6777ebedbaf4c1e0e18cd",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 1.0.0"
+        }
+      }
+    },
+    {
+      "id": "streak-restart",
+      "title": "Streak restart",
+      "trigger": "Verified previous missed scheduled day; present an encouraging restart.",
+      "state": "streak-restart",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "additional-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/14-streak-restart.png",
+          "bytes": 213835,
+          "sha256": "076653702d6770f5ebdd1466a54b0cb0938a534e9aaeb7d3de7d4cc5eb33996c"
+        },
+        "svg": {
+          "path": "widget-art/14-streak-restart.svg",
+          "bytes": 8044,
+          "sha256": "2f05e0112f44bef9c32898d8b952341d19d01fd0dcd5b7be6b18c648226c4ace",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 1.0.0"
+        }
+      }
+    },
+    {
+      "id": "milestone",
+      "title": "Milestone",
+      "trigger": "Verified milestone reached; not a fabricated achievement.",
+      "state": "milestone",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "dark",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "additional-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/15-milestone.png",
+          "bytes": 218392,
+          "sha256": "5a5a972ccf0abbbf1bd744fc0b260e571189c53192802437ffa4403c7c0d4674"
+        },
+        "svg": {
+          "path": "widget-art/15-milestone.svg",
+          "bytes": 9690,
+          "sha256": "8bbb291ebedf905c9c66e23171ff63dfa0671bd73ae0f45e60334415d6a147df",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 1.0.0"
+        }
+      }
+    },
+    {
+      "id": "data-unavailable",
+      "title": "Data unavailable",
+      "trigger": "Current schedule, progress or streak data missing, stale or unknown. Do not substitute zeros or fabricate stats.",
+      "state": "unknown-data",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "additional-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/16-data-unavailable.png",
+          "bytes": 227183,
+          "sha256": "3e230986a7e7b2d06334cb33f71cffd83da429f7aed2e4ff17bf74c1d3afe951"
+        },
+        "svg": {
+          "path": "widget-art/16-data-unavailable.svg",
+          "bytes": 6041,
+          "sha256": "d6fe4b798af90730357cd85582008ca6679bbdd05d2fed29bf654335be8263d0",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 1.0.0"
+        }
+      }
+    },
+    {
+      "id": "off-day-hammock",
+      "title": "Off day",
+      "trigger": "Verified schedule has no habits due today; do not infer streak loss or a completed day.",
+      "state": "no-tasks-scheduled",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "additional-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/17-off-day-hammock.png",
+          "bytes": 257907,
+          "sha256": "85963c489c1cd45ae893707781faafd833ddd343caffe37886b835b3a9195a03"
+        },
+        "svg": {
+          "path": "widget-art/17-off-day-hammock.svg",
+          "bytes": 13553,
+          "sha256": "86d2487f3127a4cf6c36d4dc8f5a008b5797bb488b80804cafa54d55083396ac",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 1.0.0"
+        }
+      }
+    },
+    {
+      "id": "late-incomplete",
+      "title": "Late incomplete",
+      "trigger": "Verified incomplete scheduled local day late in the day; gently encourage the next habit, no countdown.",
+      "state": "late-incomplete",
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "recommendedForeground": "white",
+      "provenance": {
+        "source": "Image-generated illustration based on user-supplied flame design reference; no original reference upload, trademark artwork, or proprietary fonts included.",
+        "batch": "additional-mood-expansion",
+        "use": "Private personal-use implementation; reuse/publication rights not verified."
+      },
+      "preferredFormat": "png",
+      "files": {
+        "png": {
+          "path": "widget-art/18-late-incomplete.png",
+          "bytes": 224779,
+          "sha256": "63614050ae95be6fd0e6ee493385be988227628539144add68fb53836a60fc78"
+        },
+        "svg": {
+          "path": "widget-art/18-late-incomplete.svg",
+          "bytes": 7721,
+          "sha256": "e57244475d2b2e664e4ccbd50ed21177ac472ed205529c6647609a811f68a69c",
+          "method": "color-path tracing of generated PNG; gradients simplified; no embedded bitmap",
+          "traceTool": "VTracer 1.0.0"
+        }
+      }
+    }
+  ]
+}
