@@ -1,7 +1,7 @@
-// Source for future reviewed same-origin bundled login/consent pages.
-// This module is not wired, shipped, or loaded by the existing service.
+// Entry point for the same-origin login, consent and temporary enrollment pages.
 import {createAuthClient} from 'better-auth/client';
 import {oauthProviderClient} from '@better-auth/oauth-provider/client';
+import {bindAuthUI} from './browser-ui.mjs';
 const authClient = createAuthClient({
   baseURL:'https://waypoint.403.wtf/api/auth',
   plugins:[oauthProviderClient()]
@@ -15,3 +15,14 @@ export function chooseConsent(approved){
   if(typeof approved!=='boolean')throw Error('Explicit consent decision required');
   return authClient.oauth2.consent({accept:approved});
 }
+bindAuthUI(document, {
+  signIn: signInWithGitHub,
+  consent: chooseConsent,
+  enrollmentSignIn: () => authClient.signIn.social({provider:'github',callbackURL:'https://waypoint.403.wtf/auth/enroll'}),
+  enroll: async () => {
+    const response=await fetch('/auth/enroll',{method:'POST',credentials:'same-origin',
+      headers:{'content-type':'application/json'},body:'{}',redirect:'error'});
+    if(!response.ok)throw Error('enrollment failed');
+    return {data:await response.json()};
+  }
+});

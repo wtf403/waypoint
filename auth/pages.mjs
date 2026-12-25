@@ -6,10 +6,12 @@ const page=content=>`<!doctype html><html lang="en"><head><meta charset="utf-8">
 const signIn=page('<p>Sign in to your private Waypoint account.</p><button id="sign-in">Continue with GitHub</button>');
 const enrollment=page('<p>Sign in as the Waypoint owner, then enroll the app clients.</p><button id="enroll-sign-in">Continue with GitHub</button> <button id="enroll">Enroll clients</button>');
 const consent=page('<p>Allow this application to access the requested Waypoint data?</p><button data-consent="allow">Allow</button> <button data-consent="deny">Deny</button>');
+const landing=page('<p>Your private Waypoint server is online.</p><p>Add the Waypoint remote connection in ChatGPT to open your dashboard.</p><p><a href="https://chatgpt.com/plugins">Open ChatGPT Plugins</a></p>');
 export function createPageHandler(browserBundle,{enrollmentEnabled=false}={}) {
  if(typeof browserBundle!=='string' || !browserBundle.length || browserBundle.length>524288)throw Error('invalid browser bundle');
  return (request,{rawPath}={})=>{
   if(request.method!=='GET')return new Response(null,{status:405,headers:{...common,allow:'GET'}});
+  if(rawPath==='/')return new Response(landing,{headers:{...common,'content-type':'text/html; charset=utf-8'}});
   if(rawPath==='/auth/enroll' && enrollmentEnabled)return new Response(enrollment,{headers:{...common,'content-type':'text/html; charset=utf-8'}});
   if(rawPath==='/auth/sign-in')return new Response(signIn,{headers:{...common,'content-type':'text/html; charset=utf-8'}});
   if(rawPath==='/auth/consent')return new Response(consent,{headers:{...common,'content-type':'text/html; charset=utf-8'}});

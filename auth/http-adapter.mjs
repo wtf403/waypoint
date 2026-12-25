@@ -88,7 +88,7 @@ export function createHttpAdapter({issuerRequest,verify,verifyWidget,readWidgetS
           ?await widget(request,{rawPath,authorizationValues:auth,bodyPresent:body.length>0})
         :rawPath==='/auth/enroll' && request.method==='POST' && enrollmentRequest
           ?await enrollmentRequest(request)
-        :['/auth/sign-in','/auth/consent','/auth/browser.js','/auth/enroll'].includes(rawPath) && pageRequest
+        :['/','/auth/sign-in','/auth/consent','/auth/browser.js','/auth/enroll'].includes(rawPath) && pageRequest
           ?await pageRequest(request,{rawPath})
           :authPaths.has(rawPath)?await issuerRequest(request,{rawPath}):new Response(null,{status:404});
       const out={};
