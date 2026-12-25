@@ -20,6 +20,7 @@ targets:
     sources:
       - App
       - Shared
+      - Networking/WaypointAPIClient.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.waypoint.preview

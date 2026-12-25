@@ -36,6 +36,8 @@ struct WaypointHome:View {
                 Button("Refresh local snapshot"){snapshot=WidgetStore.read();WidgetCenter.shared.reloadTimelines(ofKind:"WaypointStreak")}
                     .buttonStyle(.bordered)
                 Divider()
+                WaypointConnectionSection(snapshot:$snapshot)
+                Divider()
                 VStack(alignment:.leading,spacing:10) {
                     Text("Open in ChatGPT").font(.headline)
                     Text("Choose what opens when you tap the widget. Paste the full ChatGPT plugin deep link. No account token or private query data.").font(.subheadline).foregroundStyle(.secondary)
