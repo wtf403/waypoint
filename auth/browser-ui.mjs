@@ -1,9 +1,9 @@
 // DOM-only binding, separated so real click behavior can be checked without an account.
-export function bindAuthUI(document, actions) {
+export function bindAuthUI(document, actions, {autoSignIn=false}={}) {
   let busy = false;
   const status = document.getElementById('status');
-  async function run(event, action) {
-    if (!event.isTrusted || busy) return;
+  async function run(action) {
+    if (busy) return;
     busy = true;
     const buttons = [...document.querySelectorAll('button')];
     for (const button of buttons) button.disabled = true;
@@ -19,10 +19,15 @@ export function bindAuthUI(document, actions) {
       for (const button of buttons) button.disabled = false;
     }
   }
-  document.getElementById('sign-in')?.addEventListener('click', event => run(event, actions.signIn));
-  document.getElementById('enroll-sign-in')?.addEventListener('click', event => run(event, actions.enrollmentSignIn));
-  document.getElementById('enroll')?.addEventListener('click', event => run(event, actions.enroll));
+  const trusted = (event, action) => event.isTrusted ? run(action) : undefined;
+  const signIn = document.getElementById('sign-in');
+  signIn?.addEventListener('click', event => trusted(event, actions.signIn));
+  document.getElementById('enroll-sign-in')?.addEventListener('click', event => trusted(event, actions.enrollmentSignIn));
+  document.getElementById('enroll')?.addEventListener('click', event => trusted(event, actions.enroll));
   for (const button of document.querySelectorAll('[data-consent]')) {
-    button.addEventListener('click', event => run(event, () => actions.consent(button.dataset.consent === 'allow')));
+    button.addEventListener('click', event => trusted(event, () => actions.consent(button.dataset.consent === 'allow')));
   }
+  // The normal authorization endpoint has already initiated this signed flow.
+  // Continue to GitHub directly; preserve explicit owner consent and enrollment clicks.
+  if (signIn && autoSignIn) return run(actions.signIn);
 }

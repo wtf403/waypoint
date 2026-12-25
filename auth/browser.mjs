@@ -15,6 +15,11 @@ export function chooseConsent(approved){
   if(typeof approved!=='boolean')throw Error('Explicit consent decision required');
   return authClient.oauth2.consent({accept:approved});
 }
+const query = new URLSearchParams(window.location.search);
+// The server validates the signature on the OAuth query; this check merely
+// limits automatic initiation to its normal authorization continuation page.
+const autoSignIn = window.location.pathname === '/auth/sign-in' &&
+  query.has('sig') && query.has('ba_param');
 bindAuthUI(document, {
   signIn: signInWithGitHub,
   consent: chooseConsent,
@@ -25,4 +30,4 @@ bindAuthUI(document, {
     if(!response.ok)throw Error('enrollment failed');
     return {data:await response.json()};
   }
-});
+}, {autoSignIn});

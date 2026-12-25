@@ -42,3 +42,21 @@ assert.ok(status.textContent.startsWith('Could not continue.'));
 assert.ok(!status.textContent.includes('private server detail'));
 assert.equal(signIn.disabled,false);
 console.log('PASS actual browser entry binds sign-in/consent, preserves OAuth context, navigates and shows safe retry errors');
+
+// An actual signed authorization redirect should initiate GitHub on page load,
+// without automatically approving a consent or enrollment operation.
+fail=false;
+const beforeAuto=requests.length;
+window.location.pathname='/auth/sign-in';
+await import('./browser.mjs?automatic');
+await new Promise(resolve=>setTimeout(resolve,0));
+assert.equal(requests.length,beforeAuto+1);
+assert.ok(requests.at(-1).url.endsWith('/api/auth/sign-in/social'));
+assert.equal(requests.at(-1).body.provider,'github');
+assert.ok(requests.at(-1).body.oauth_query.includes('sig=fictional'));
+window.location.pathname='/auth/enroll';
+const beforeEnroll=requests.length;
+await import('./browser.mjs?enroll');
+await new Promise(resolve=>setTimeout(resolve,0));
+assert.equal(requests.length,beforeEnroll);
+console.log('PASS automatic signed sign-in continuation; enrollment and consent not automated');
