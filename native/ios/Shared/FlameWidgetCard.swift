@@ -22,6 +22,39 @@ struct SmoothFlame: Shape {
     }
 }
 
+/// Original rounded streak glyph shared with the approved private HTML preview.
+/// Its 75×92 padded viewBox encloses a visible 68.5×83.2876 outline; the inner
+/// teardrop is a real transparent cutout, not a painted background patch.
+struct StreakFlame: Shape {
+    static let visibleHeight=83.2876
+    static let viewWidth=75.0
+    static let viewHeight=92.0
+    func path(in rect:CGRect)->Path {
+        let scale=min(rect.width/Self.viewWidth,rect.height/Self.viewHeight)
+        let x=rect.midX-Self.viewWidth*scale/2
+        let y=rect.midY-Self.viewHeight*scale/2
+        func pt(_ a:CGFloat,_ b:CGFloat)->CGPoint{CGPoint(x:x+(a+2)*scale,y:y+(b+2)*scale)}
+        var p=Path()
+        p.move(to:pt(30.1,4.9))
+        p.addCurve(to:pt(39.3,4.9),control1:pt(32.4,1.4),control2:pt(36.3,1.5))
+        p.addLine(to:pt(57.7,26.4))
+        p.addCurve(to:pt(69.5,54),control1:pt(65.3,35.2),control2:pt(69.5,43.8))
+        p.addCurve(to:pt(35.2,85.6),control1:pt(69.5,73.1),control2:pt(54.3,85.6))
+        p.addCurve(to:pt(1,54.6),control1:pt(15.8,85.6),control2:pt(1,72.5))
+        p.addLine(to:pt(1,22.3))
+        p.addCurve(to:pt(9.8,18),control1:pt(1,17.8),control2:pt(6.2,15.9))
+        p.addLine(to:pt(18.8,23.3));p.addLine(to:pt(30.1,4.9));p.closeSubpath()
+        p.move(to:pt(35.1,38.3))
+        p.addCurve(to:pt(31.7,40.2),control1:pt(33.8,38.3),control2:pt(32.6,39))
+        p.addCurve(to:pt(20.5,60.3),control1:pt(25.6,48.1),control2:pt(20.5,54))
+        p.addCurve(to:pt(35,73.8),control1:pt(20.5,68.3),control2:pt(26.8,73.8))
+        p.addCurve(to:pt(49.5,60.3),control1:pt(43.4,73.8),control2:pt(49.5,68))
+        p.addCurve(to:pt(38.5,40.2),control1:pt(49.5,54),control2:pt(44.6,48.1))
+        p.addCurve(to:pt(35.1,38.3),control1:pt(37.6,39),control2:pt(36.4,38.3))
+        p.closeSubpath();return p
+    }
+}
+
 struct FlameWidgetCard: View {
     let stats:WidgetStats
     // Owner-selected visual only; the stats are independent and unmodified.
@@ -54,8 +87,9 @@ struct FlameWidgetCard: View {
                     .accessibilityHidden(true)
                 let layout=numeralLayout(width:w)
                 HStack(spacing:w*0.0385) {
-                    SmoothFlame().fill(ink)
-                        .frame(width:(layout.visibleHeight/0.95)*0.82,height:layout.visibleHeight/0.95)
+                    StreakFlame().fill(ink,style:FillStyle(eoFill:true))
+                        .frame(width:layout.visibleHeight*StreakFlame.viewWidth/StreakFlame.visibleHeight,
+                               height:layout.visibleHeight*StreakFlame.viewHeight/StreakFlame.visibleHeight)
                     Text(stats.streakText)
                         .font(layout.isCustom ? .custom("WaypointDigits-Regular",fixedSize:layout.size) : .system(size:layout.size,weight:.heavy,design:.rounded))
                         .tracking(layout.isCustom ? 0 : w*0.005)
@@ -130,24 +164,30 @@ struct FlameWidgetCard: View {
         let advance=CTFontGetAdvancesForGlyphs(ct,.default,glyphs,nil,chars.count)
         return (font,CGRect(x:0,y:low,width:advance,height:max(1,high-low)),advance)
     }
-    /// Measure visible glyphs, not the font's em box. Fit the existing score row
-    /// height and available width, keeping flame's visible 95% equal to numeral ink.
+    /// Measure visible glyphs, not the font's em box. The reference cap spans
+    /// 16.5% of card width; match flame ink, preserve natural aspect, fit score row.
     private func numeralLayout(width w:CGFloat)->NumeralLayout {
         let value=stats.streakText
         let custom=Self.digitsAvailable && !value.isEmpty && value.utf8.allSatisfy { $0>=48 && $0<=57 }
         let count=max(1,value.count)
         let nominal=w*(count>=4 ? 0.202*0.91 : 0.202)
-        let measuredValue=value=="—" ? "8" : value
-        let (_,bounds,advance)=fontMetrics(size:nominal,custom:custom,value:measuredValue)
+        // The dash is still unknown text, but its adjacent icon uses a normal
+        // digit from the same custom typeface as the verified numeral display.
+        let unknown=value=="—"
+        let measuredValue=unknown ? "8" : value
+        let referenceCustom=unknown ? Self.digitsAvailable : custom
+        let (_,bounds,advance)=fontMetrics(size:nominal,custom:referenceCustom,value:measuredValue)
         let tracking=custom ? 0 : w*0.005*CGFloat(count)
-        let maxWidth=w*(0.92-0.1361-0.0385)-tracking
-        let factor=min(1,w*0.134/bounds.height,max(1,maxWidth)/max(1,advance))
+        let targetCap=w*0.165
+        let iconViewportWidth=targetCap*StreakFlame.viewWidth/StreakFlame.visibleHeight
+        let maxWidth=w*0.92-iconViewportWidth-w*0.0385-tracking
+        let factor=min(1,targetCap/bounds.height,max(1,maxWidth)/max(1,advance))
         let size=nominal*factor
-        let (font,actual,_)=fontMetrics(size:size,custom:custom,value:measuredValue)
+        let (font,actual,_)=fontMetrics(size:size,custom:referenceCustom,value:measuredValue)
         // SwiftUI line box is centered; place the actual glyph ink vertically
         // centered with the flame. For unknown dash keep normal system alignment.
         let correction=custom ? actual.midY-(font.ascender+font.descender)/2 : 0
-        return NumeralLayout(size:size,visibleHeight:actual.height,verticalCorrection:correction,isCustom:custom)
+        return NumeralLayout(size:size,visibleHeight:unknown ? targetCap : actual.height,verticalCorrection:correction,isCustom:custom)
     }
     @ViewBuilder private func artwork(width w:CGFloat)->some View {
         if let image=UIImage(named:resolvedID) {
