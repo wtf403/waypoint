@@ -2,6 +2,18 @@
 // verified GitHub session and writes generated secrets only to private state.
 import {openSync,writeFileSync,readFileSync,closeSync,renameSync,constants} from 'node:fs';
 import {ORIGIN,NATIVE_CLIENT,INTROSPECTION_CLIENT,mcpClient,codexClient} from './issuer.mjs';
+// A completed Codex enrollment must not leave the temporary management routes
+// enabled after a service restart, even if the operator's bootstrap flag remains.
+// Reject inconsistent state rather than silently reopening registration.
+export function effectiveCodexEnrollment(config) {
+ if(config.localEnrollment && config.codexEnrollment)throw Error('conflicting enrollment modes');
+ if(!!config.codexClientId !== !!config.codexRedirectURI)throw Error('incomplete Codex enrollment');
+ if(config.codexClientId && config.codexRedirectURI) {
+  codexClient(config.codexRedirectURI);
+  return {...config,codexEnrollment:false};
+ }
+ return config;
+}
 export function createEnrollment({auth,ownerOnly,database,stateFile,mcpRedirectURI}) {
  if(typeof ownerOnly!=='function' || !auth || !database || typeof stateFile!=='string')throw Error('missing enrollment dependencies');
  const mcp=mcpClient(mcpRedirectURI);

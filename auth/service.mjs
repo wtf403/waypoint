@@ -5,7 +5,7 @@ import {getMigrations} from 'better-auth/db/migration';
 import {createWaypointIssuer,verifyMcpGrant,verifyWidgetGrant} from './issuer.mjs';
 import {createHttpAdapter,createPrivateForwarder} from './http-adapter.mjs';
 import {createPageHandler} from './pages.mjs';
-import {createEnrollment,createCodexEnrollment} from './enrollment.mjs';
+import {createEnrollment,createCodexEnrollment,effectiveCodexEnrollment} from './enrollment.mjs';
 import {createWidgetReader} from './widget-reader.mjs';
 
 function credential(name,limit) {
@@ -30,6 +30,7 @@ if(!baseConfig.localEnrollment) {
  const {phase,...clientConfig}=clients;
  config={...baseConfig,...clientConfig};
 }
+config=effectiveCodexEnrollment(config);
 const privateToken=credential('app-token',129).trimEnd();
 const database=new DatabaseSync('/var/lib/waypoint-auth/waypoint.sqlite');
 database.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;');

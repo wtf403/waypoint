@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {createCodexEnrollment} from './enrollment.mjs';
+import {createCodexEnrollment,effectiveCodexEnrollment} from './enrollment.mjs';
 import {ORIGIN} from './issuer.mjs';
 const dir=mkdtempSync(join(tmpdir(),'waypoint-codex-test-'));
 try {
@@ -22,5 +22,9 @@ try {
  const current=JSON.parse(readFileSync(stateFile,'utf8'));
  assert.deepEqual(current,{...existing,codexClientId:'codex',codexRedirectURI:'http://127.0.0.1/callback/fictional'});
  assert.equal((await enroll(request())).status,409);assert.equal(calls,1);
+ assert.equal(effectiveCodexEnrollment({...current,codexEnrollment:true}).codexEnrollment,false);
+ assert.equal(effectiveCodexEnrollment({codexEnrollment:true}).codexEnrollment,true);
+ assert.throws(()=>effectiveCodexEnrollment({codexEnrollment:true,codexClientId:'codex'}),/incomplete/);
+ assert.throws(()=>effectiveCodexEnrollment({codexEnrollment:true,localEnrollment:true}),/conflicting/);
  console.log('PASS owner-only Codex enrollment preserves existing clients and blocks replay');
 } finally {rmSync(dir,{recursive:true,force:true});}
