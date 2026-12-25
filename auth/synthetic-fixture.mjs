@@ -7,15 +7,17 @@ import {betterAuth} from 'better-auth';
 import {oauthProvider} from '@better-auth/oauth-provider';
 import {getMigrations} from 'better-auth/db/migration';
 import {ORIGIN,ISSUER,WIDGET_RESOURCE,WIDGET_SCOPE,NATIVE_REDIRECT,NATIVE_CLIENT,
- INTROSPECTION_CLIENT,providerOptions,verifyWidgetGrant,createWaypointIssuer} from './issuer.mjs';
+ INTROSPECTION_CLIENT,providerOptions,verifyWidgetGrant,verifyMcpGrant,createWaypointIssuer,
+ codexClient,matchesCodexRedirect,MCP_RESOURCE,MCP_SCOPE} from './issuer.mjs';
 
 const db=new DatabaseSync(':memory:');
 const ownerGithubId='90000000000000000001'; // Fictional, not a real GitHub ID.
 try {
+ const fixtureSecret=randomBytes(32).toString('base64url');
  assert.throws(()=>createWaypointIssuer(db,{}),/disabled/);
  // Only this fabricated fixture has password signup and preapproved consent.
  const auth=betterAuth({baseURL:ORIGIN,basePath:'/api/auth',
-   secret:randomBytes(32).toString('base64url'),database:db,
+   secret:fixtureSecret,database:db,
    emailAndPassword:{enabled:true},trustedOrigins:[ORIGIN],
    logger:{disabled:true},
    plugins:[oauthProvider(providerOptions({clientPrivileges:()=>true,resourcePrivileges:()=>true}))]
@@ -35,6 +37,45 @@ try {
  const resource=await auth.api.adminCreateOAuthClient({headers,body:{...INTROSPECTION_CLIENT}});
  const config={enabled:true,ownerGithubId,nativeClientId:native.client_id,
    introspectionClientId:resource.client_id,introspectionClientSecret:resource.client_secret};
+ const registered='http://127.0.0.1/callback/fictional';
+ assert.throws(()=>codexClient('http://localhost/callback/fictional'));
+ assert.throws(()=>codexClient('http://127.0.0.1:1234/callback/fictional'));
+ const codex=await auth.api.adminCreateOAuthClient({headers,body:{...codexClient(registered),skip_consent:true}});
+ const issuerConfig={...config,secret:fixtureSecret,githubClientId:'fictional',githubClientSecret:'fictional',
+  codexClientId:codex.client_id,codexRedirectURI:registered};
+ const issuer=createWaypointIssuer(db,issuerConfig);
+ const cVerifier=randomBytes(32).toString('base64url');
+ const cQuery=new URLSearchParams({response_type:'code',client_id:codex.client_id,
+  redirect_uri:'http://127.0.0.1:43210/callback/fictional',scope:MCP_SCOPE,state:'fictional-state',
+  code_challenge:createHash('sha256').update(cVerifier).digest('base64url'),
+  code_challenge_method:'S256',resource:MCP_RESOURCE});
+ const authorizePath='/api/auth/oauth2/authorize';
+ const authorize=async q=>issuer.issuerRequest(new Request(ORIGIN+authorizePath+'?'+q,{headers:{cookie}}),{rawPath:authorizePath});
+ for(const bad of ['http://localhost:43210/callback/fictional','http://127.0.0.1:43210/callback/other',
+   'http://127.0.0.1:43210/callback/fictional?x=1','http://127.0.0.2:43210/callback/fictional']) {
+  const q=new URLSearchParams(cQuery);q.set('redirect_uri',bad);assert.equal((await authorize(q)).status,404);
+ }
+ for(const badPort of [10001,50001]) {
+  const redirect=`http://127.0.0.1:${badPort}/callback/fictional`;
+  assert.equal(matchesCodexRedirect(redirect,registered),true);
+  const q=new URLSearchParams(cQuery);q.set('redirect_uri',redirect);
+  const result=await authorize(q);assert.equal(result.status,302);
+  assert.ok(new URL(result.headers.get('location')).searchParams.get('code'));
+ }
+ const wrongClient=new URLSearchParams(cQuery);wrongClient.set('client_id','unknown');assert.equal((await authorize(wrongClient)).status,404);
+ const cResponse=await authorize(cQuery);assert.equal(cResponse.status,302);
+ const cLocation=new URL(cResponse.headers.get('location'));assert.equal(cLocation.pathname,'/callback/fictional');
+ const cCode=cLocation.searchParams.get('code');assert.ok(cCode);
+ const cBody=new URLSearchParams({grant_type:'authorization_code',client_id:codex.client_id,
+  redirect_uri:cQuery.get('redirect_uri'),code:cCode,code_verifier:cVerifier,resource:MCP_RESOURCE});
+ const tokenPath='/api/auth/oauth2/token';
+ const cToken=await issuer.issuerRequest(new Request(ORIGIN+tokenPath,{method:'POST',
+  headers:{'content-type':'application/x-www-form-urlencoded'},body:cBody}),{rawPath:tokenPath});
+ assert.equal(cToken.status,200);const cResult=await cToken.json();
+ assert.ok(await verifyMcpGrant({auth:issuer.auth,authorizationValues:['Bearer '+cResult.access_token],config:issuerConfig}));
+ assert.equal(await verifyMcpGrant({auth:issuer.auth,authorizationValues:['Bearer '+cResult.access_token],
+  config:{...issuerConfig,codexClientId:'unknown'}}),null);
+ console.log('PASS Codex loopback grant and client/host/path denial');
  const verifier=randomBytes(32).toString('base64url'),csrf=randomBytes(16).toString('base64url');
  const query=new URLSearchParams({response_type:'code',client_id:native.client_id,
    redirect_uri:NATIVE_REDIRECT,scope:WIDGET_SCOPE,state:csrf,

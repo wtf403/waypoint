@@ -5,7 +5,7 @@ import {getMigrations} from 'better-auth/db/migration';
 import {createWaypointIssuer,verifyMcpGrant,verifyWidgetGrant} from './issuer.mjs';
 import {createHttpAdapter,createPrivateForwarder} from './http-adapter.mjs';
 import {createPageHandler} from './pages.mjs';
-import {createEnrollment} from './enrollment.mjs';
+import {createEnrollment,createCodexEnrollment} from './enrollment.mjs';
 import {createWidgetReader} from './widget-reader.mjs';
 
 function credential(name,limit) {
@@ -39,9 +39,11 @@ if(process.argv[2]==='--migrate') {
  await (await getMigrations(issuer.auth.options)).runMigrations();
  database.close();
 } else {
- const enrollmentEnabled=config.localEnrollment===true;
- const enrollmentRequest=enrollmentEnabled?createEnrollment({auth:issuer.auth,ownerOnly:issuer.ownerOnly,
-  database,stateFile,mcpRedirectURI:baseConfig.enrollmentRedirect}):undefined;
+ const enrollmentEnabled=config.localEnrollment===true || config.codexEnrollment===true;
+ if(config.localEnrollment && config.codexEnrollment)throw Error('conflicting enrollment modes');
+ const enrollmentRequest=config.localEnrollment?createEnrollment({auth:issuer.auth,ownerOnly:issuer.ownerOnly,
+  database,stateFile,mcpRedirectURI:baseConfig.enrollmentRedirect}):config.codexEnrollment?
+  createCodexEnrollment({auth:issuer.auth,ownerOnly:issuer.ownerOnly,stateFile,redirectURI:baseConfig.enrollmentCodexRedirect}):undefined;
  const bundle=readFileSync(new URL('./browser.bundle.js',import.meta.url),'utf8');
  const server=createHttpAdapter({issuerRequest:issuer.issuerRequest,
   verify:authorizationValues=>verifyMcpGrant({auth:issuer.auth,authorizationValues,config}),

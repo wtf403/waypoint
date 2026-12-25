@@ -38,6 +38,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           node --no-warnings synthetic-fixture.mjs
+          node --no-warnings codex-enrollment-check.mjs
           node --no-warnings widget-flow-check.mjs
           node --no-warnings browser-flow-check.mjs
           ./node_modules/.bin/esbuild browser.mjs --bundle --format=esm --platform=browser --outfile=browser.bundle.js

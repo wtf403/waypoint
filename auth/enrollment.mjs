@@ -1,7 +1,7 @@
 // Available only during explicit provisioning. Enrollment requires the owner’s
 // verified GitHub session and writes generated secrets only to private state.
-import {openSync,writeFileSync,closeSync,constants} from 'node:fs';
-import {ORIGIN,NATIVE_CLIENT,INTROSPECTION_CLIENT,mcpClient} from './issuer.mjs';
+import {openSync,writeFileSync,readFileSync,closeSync,renameSync,constants} from 'node:fs';
+import {ORIGIN,NATIVE_CLIENT,INTROSPECTION_CLIENT,mcpClient,codexClient} from './issuer.mjs';
 export function createEnrollment({auth,ownerOnly,database,stateFile,mcpRedirectURI}) {
  if(typeof ownerOnly!=='function' || !auth || !database || typeof stateFile!=='string')throw Error('missing enrollment dependencies');
  const mcp=mcpClient(mcpRedirectURI);
@@ -31,6 +31,41 @@ export function createEnrollment({auth,ownerOnly,database,stateFile,mcpRedirectU
    // Replace the marker only once all credentials are available.
    writeFileSync(stateFile,JSON.stringify({phase:'complete',...values}),{mode:0o600,flag:'w'});
    completed=true;
+   return Response.json({enrolled:true},{headers:{'cache-control':'no-store'}});
+  } catch {
+   if(fd!==undefined)try{closeSync(fd);}catch{}
+   return deny(500);
+  } finally {busy=false;}
+ };
+}
+
+// One-time separate enrollment; never replace or recreate the existing clients.
+// A durable exclusive marker makes uncertain/partial attempts non-retryable.
+export function createCodexEnrollment({auth,ownerOnly,stateFile,redirectURI}) {
+ const metadata=codexClient(redirectURI);
+ if(typeof ownerOnly!=='function' || !auth || typeof stateFile!=='string')throw Error('missing enrollment dependencies');
+ let busy=false,completed=false;
+ return async function enroll(request) {
+  const deny=status=>new Response(null,{status,headers:{'cache-control':'no-store'}});
+  if(request.method!=='POST' || request.headers.get('origin')!==ORIGIN ||
+     request.headers.get('content-type')!=='application/json')return deny(403);
+  let data;try {data=await request.json();}catch{return deny(400);}
+  if(!data || Array.isArray(data) || typeof data!=='object' || Object.keys(data).length)return deny(400);
+  if(busy || completed)return deny(409);
+  busy=true;let fd;
+  try {
+   const session=await auth.api.getSession({headers:request.headers});
+   if(!session?.user?.id || !(await ownerOnly(session.user.id)))return deny(403);
+   const current=JSON.parse(readFileSync(stateFile,'utf8'));
+   if(current.phase!=='complete' || current.codexClientId || current.codexRedirectURI)return deny(409);
+   fd=openSync(stateFile+'.codex-enrollment',constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);
+   writeFileSync(fd,JSON.stringify({phase:'started'}));closeSync(fd);fd=undefined;
+   const headers=new Headers(request.headers);headers.set('origin',ORIGIN);
+   const client=await auth.api.adminCreateOAuthClient({headers,body:metadata});
+   if(typeof client.client_id!=='string' || !client.client_id)throw Error('client enrollment incomplete');
+   const temp=stateFile+'.codex-new';
+   writeFileSync(temp,JSON.stringify({...current,codexClientId:client.client_id,codexRedirectURI:redirectURI}),{mode:0o600,flag:'wx'});
+   renameSync(temp,stateFile);completed=true;
    return Response.json({enrolled:true},{headers:{'cache-control':'no-store'}});
   } catch {
    if(fd!==undefined)try{closeSync(fd);}catch{}
