@@ -1,0 +1,9 @@
+{
+  "name": "waypoint-auth-private",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "better-auth": "1.7.32",
+    "@better-auth/oauth-provider": "1.7.32"
+  }
+}
