@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "waypoint-hosted",
   "version": "0.2.2",
   "description": "Private Waypoint dashboard for the verified owner.",

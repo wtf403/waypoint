@@ -1,0 +1,21 @@
+{
+  "name": "waypoint-hosted",
+  "version": "0.2.2",
+  "description": "Private Waypoint dashboard for the verified owner.",
+  "author": {
+    "name": "Max Kiselev"
+  },
+  "interface": {
+    "displayName": "Waypoint",
+    "shortDescription": "Your day at a glance",
+    "longDescription": "Open the private Waypoint dashboard after GitHub authorization.",
+    "developerName": "Max Kiselev",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": "Open Waypoint."
+  }
+}
