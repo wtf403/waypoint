@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "waypoint-hosted": {
+      "type": "streamable-http",
+      "url": "https://waypoint.403.wtf/life-os/mcp",
+      "oauth": {
+        "client_id": "weuwuqqpbRECetnkzZLRxzDbhWKchpKY",
+        "callback_url": "http://127.0.0.1/callback/GR-QJdrcNrBm"
+      }
+    }
+  }
+}

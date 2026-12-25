@@ -1,0 +1,20 @@
+{
+  "name": "waypoint-private",
+  "interface": {
+    "displayName": "Waypoint Private"
+  },
+  "plugins": [
+    {
+      "name": "waypoint-hosted",
+      "source": {
+        "source": "local",
+        "path": "./portable/waypoint-hosted"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
