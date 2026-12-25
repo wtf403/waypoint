@@ -40,3 +40,16 @@ Official references:
 - https://developer.apple.com/documentation/widgetkit/linking-to-specific-app-scenes-from-your-widget-or-live-activity
 - https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#deep-links
 - https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
+
+## Current server integration
+
+The app includes the native OAuth client enrolled on US2, with sign-in enabled
+in Info.plist. The server stores Waypoint progress and uses the owner timezone
+Asia/Riyadh. The signed build still needs a provisioned App Group and actual
+authentication/widget verification on the phone. The simulator build alone
+does not prove those capabilities.
+
+Widget destination also accepts a named shortcut using Apple’s
+`shortcuts://run-shortcut?name=...` URL. Additional input and callback parameters
+are rejected. WidgetKit controls the final launch behavior; a direct hop without
+the containing app becoming visible has not been verified on the phone.

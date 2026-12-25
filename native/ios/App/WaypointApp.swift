@@ -12,6 +12,7 @@ struct WaypointHome:View {
     @State private var launchInput=WaypointLinks.chatGPT?.absoluteString ?? ""
     @State private var storedLaunch=WaypointLinks.chatGPT
     @State private var launchMessage=""
+    @State private var shortcutName=""
     var body:some View {
         NavigationStack { ScrollView {
             VStack(alignment:.leading,spacing:20) {
@@ -39,8 +40,8 @@ struct WaypointHome:View {
                 WaypointConnectionSection(snapshot:$snapshot)
                 Divider()
                 VStack(alignment:.leading,spacing:10) {
-                    Text("Open in ChatGPT").font(.headline)
-                    Text("Choose what opens when you tap the widget. Paste the full ChatGPT plugin deep link. No account token or private query data.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Widget destination").font(.headline)
+                    Text("Paste a ChatGPT plugin link or choose a shortcut by name.").font(.subheadline).foregroundStyle(.secondary)
                     TextField("chatgpt://plugins/…/app/…",text:$launchInput,axis:.vertical)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                         .keyboardType(.URL).textFieldStyle(.roundedBorder)
@@ -49,10 +50,14 @@ struct WaypointHome:View {
                         Button("Save link") { saveLaunch() }.buttonStyle(.borderedProminent)
                         Button("Clear",role:.destructive) { clearLaunch() }.buttonStyle(.bordered)
                     }
+                    TextField("Shortcut name",text:$shortcutName)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .textFieldStyle(.roundedBorder)
+                    Button("Use shortcut") { saveShortcut() }.buttonStyle(.bordered)
                     if !launchMessage.isEmpty { Text(launchMessage).font(.caption).foregroundStyle(.secondary) }
                     if let url=storedLaunch {
                         Text("Widget destination saved.").font(.caption).foregroundStyle(.secondary)
-                        Button("Open in ChatGPT now") { openURL(url) }.buttonStyle(.bordered)
+                        Button(url.scheme=="shortcuts" ? "Run shortcut" : "Open in ChatGPT now") { openURL(url) }.buttonStyle(.bordered)
                     } else {
                         Text("Default: opens this Waypoint app.").font(.subheadline).foregroundStyle(.secondary)
                     }
@@ -76,10 +81,18 @@ struct WaypointHome:View {
             launchMessage="Saved. The Home Screen widget will refresh."
             WidgetCenter.shared.reloadTimelines(ofKind:"WaypointStreak")
         } catch WaypointLinks.LinkError.invalid {
-            launchMessage="Use a ChatGPT plugin deep link. Only an optional safe app-relative path is allowed; no other query parameters."
+            launchMessage="Use a ChatGPT plugin link or a shortcut link containing only its name."
         } catch {
             launchMessage="Could not save the link in the shared App Group."
         }
+    }
+    private func saveShortcut() {
+        guard let url=WaypointLinks.shortcut(named:shortcutName) else {
+            launchMessage="Enter a shortcut name up to 200 bytes, without control characters."
+            return
+        }
+        launchInput=url.absoluteString
+        saveLaunch()
     }
     private func clearLaunch() {
         do {

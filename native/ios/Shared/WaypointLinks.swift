@@ -14,6 +14,7 @@ enum WaypointLinks {
     /// nested query strings, fragments, percent-encoded tokens, or external URLs.
     static func validated(_ input:String)->URL? {
         let value=input.trimmingCharacters(in:.whitespacesAndNewlines)
+        if value.hasPrefix("shortcuts://") { return validatedShortcut(value) }
         guard !value.isEmpty,value.utf8.count<=sizeLimit,
               value.utf8.allSatisfy({$0>=33 && $0<=126}),
               value.hasPrefix("chatgpt://plugins/"),
@@ -40,6 +41,34 @@ enum WaypointLinks {
             canonical.percentEncodedQuery="path="+encoded
         }
         guard let url=canonical.url,url.absoluteString.utf8.count<=sizeLimit else {return nil}
+        return url
+    }
+
+    /// Restrict shortcut links to a user-selected name, without input or callback URLs.
+    private static func validatedShortcut(_ value:String)->URL? {
+        guard value.utf8.count<=sizeLimit,
+              let parsed=URLComponents(string:value),
+              parsed.scheme=="shortcuts", parsed.host=="run-shortcut",
+              parsed.user==nil, parsed.password==nil, parsed.port==nil,
+              parsed.path.isEmpty, parsed.fragment==nil,
+              let queries=parsed.queryItems, queries.count==1,
+              queries[0].name=="name", let name=queries[0].value,
+              name==name.trimmingCharacters(in:.whitespacesAndNewlines),
+              !name.isEmpty, name.utf8.count<=200,
+              !name.unicodeScalars.contains(where:{CharacterSet.controlCharacters.contains($0)})
+        else {return nil}
+        return shortcut(named:name)
+    }
+
+    static func shortcut(named input:String)->URL? {
+        let name=input.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard !name.isEmpty, name.utf8.count<=200,
+              !name.unicodeScalars.contains(where:{CharacterSet.controlCharacters.contains($0)})
+        else {return nil}
+        var components=URLComponents()
+        components.scheme="shortcuts"; components.host="run-shortcut"
+        components.queryItems=[URLQueryItem(name:"name",value:name)]
+        guard let url=components.url, url.absoluteString.utf8.count<=sizeLimit else {return nil}
         return url
     }
 

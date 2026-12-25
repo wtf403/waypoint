@@ -1,0 +1,25 @@
+[Unit]
+Description=Sync Waypoint progress with the Habits CalDAV list
+Requires=sidebar-apps-waypoint.service waypoint-caldav.service
+After=sidebar-apps-waypoint.service waypoint-caldav.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=sidebar-apps-waypoint
+StateDirectory=waypoint-progress
+StateDirectoryMode=0700
+LoadCredential=account.json:/etc/waypoint-caldav/account.json
+EnvironmentFile=-/etc/waypoint-progress/environment
+ExecStart=/opt/waypoint-caldav/venv/bin/python /opt/waypoint-caldav/source/integrations/caldav/worker.py
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+TimeoutStartSec=120
+MemoryMax=128M
+TasksMax=16

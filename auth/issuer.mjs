@@ -10,8 +10,22 @@ export const WIDGET_RESOURCE = ORIGIN;
 export const WIDGET_SCOPE = 'widget.stats.read';
 export const MCP_RESOURCE = ORIGIN+'/life-os/mcp';
 export const MCP_SCOPE = 'waypoint.mcp.read';
+export const PROGRESS_WRITE_SCOPE = 'waypoint.progress.write';
+export const OFFLINE_SCOPE = 'offline_access';
 export const NATIVE_REDIRECT = 'wtf.403.waypoint:/oauth/callback';
 export const WIDGET_PATH = '/life-os/widget-stats';
+
+// The actual ChatGPT redirect must be supplied from the connection configuration.
+export function mcpClient(redirectURI) {
+  const u = new URL(redirectURI);
+  if (u.protocol !== 'https:' || u.hostname !== 'chatgpt.com' || u.port ||
+      u.username || u.password || u.hash || u.search || !u.pathname.startsWith('/'))
+    throw Error('Invalid ChatGPT redirect');
+  return Object.freeze({client_name:'Waypoint ChatGPT', redirect_uris:[redirectURI],
+    application_type:'web', token_endpoint_auth_method:'none', scope:MCP_SCOPE+' '+OFFLINE_SCOPE+' '+PROGRESS_WRITE_SCOPE,
+    grant_types:['authorization_code','refresh_token'], response_types:['code'],
+    resources:[MCP_RESOURCE], require_pkce:true, skip_consent:false});
+}
 
 export const NATIVE_CLIENT = Object.freeze({
   client_name:'Waypoint iOS', redirect_uris:[NATIVE_REDIRECT],
@@ -25,13 +39,19 @@ export const INTROSPECTION_CLIENT = Object.freeze({
   client_name:'Waypoint widget resource verification',
   redirect_uris:[ORIGIN+'/auth/unused-introspection-client'],
   application_type:'web', token_endpoint_auth_method:'client_secret_post',
-  scope:WIDGET_SCOPE, grant_types:['authorization_code'], response_types:['code'],
-  resources:[WIDGET_RESOURCE],require_pkce:true,skip_consent:false,
+  scope:WIDGET_SCOPE+' '+MCP_SCOPE+' '+OFFLINE_SCOPE+' '+PROGRESS_WRITE_SCOPE, grant_types:['authorization_code'], response_types:['code'],
+  resources:[WIDGET_RESOURCE,MCP_RESOURCE],require_pkce:true,skip_consent:false,
 });
 
 function configString(value,min=1,max=512) {
   return typeof value==='string' && value.length>=min && value.length<=max &&
     /^[!-~]+$/.test(value);
+}
+function validMcpScopes(value) {
+  if(typeof value!=='string')return false;
+  const scopes=value.split(' ');
+  return scopes.includes(MCP_SCOPE) && new Set(scopes).size===scopes.length &&
+    scopes.every(scope=>[MCP_SCOPE,OFFLINE_SCOPE,PROGRESS_WRITE_SCOPE].includes(scope));
 }
 function canonicalGithubId(value) {
   return typeof value==='string' && /^[1-9][0-9]{0,19}$/.test(value);
@@ -54,15 +74,16 @@ async function ownerSubject(adapter, ownerGithubId) {
 export function providerOptions(overrides={}) {
   return {
     loginPage:'/auth/sign-in',consentPage:'/auth/consent',
-    scopes:[WIDGET_SCOPE,MCP_SCOPE],
+    scopes:[WIDGET_SCOPE,MCP_SCOPE,OFFLINE_SCOPE,PROGRESS_WRITE_SCOPE],
     resources:[
       {identifier:WIDGET_RESOURCE,allowedScopes:[WIDGET_SCOPE],accessTokenTtl:300},
-      {identifier:MCP_RESOURCE,allowedScopes:[MCP_SCOPE],accessTokenTtl:300},
+      {identifier:MCP_RESOURCE,allowedScopes:[MCP_SCOPE,OFFLINE_SCOPE,PROGRESS_WRITE_SCOPE],accessTokenTtl:300},
     ],
     enforcePerClientResources:true,
     allowDynamicClientRegistration:false,allowUnauthenticatedClientRegistration:false,
-    grantTypes:['authorization_code'], codeExpiresIn:120,accessTokenExpiresIn:300,
-    advertisedMetadata:{token_endpoint_auth_methods_supported:['none'],scopes_supported:[WIDGET_SCOPE]},
+    grantTypes:['authorization_code','refresh_token'], codeExpiresIn:120,accessTokenExpiresIn:300,
+    refreshTokenExpiresIn:2592000,refreshTokenReuseInterval:0,
+    advertisedMetadata:{token_endpoint_auth_methods_supported:['none'],scopes_supported:[WIDGET_SCOPE,MCP_SCOPE,OFFLINE_SCOPE,PROGRESS_WRITE_SCOPE]},
     disableJwtPlugin:true,storeTokens:'hashed',
     clientPrivileges:()=>false,resourcePrivileges:()=>false,
     ...overrides
@@ -89,6 +110,11 @@ export function createWaypointIssuer(database, config) {
      !configString(config.secret,32) || !configString(config.githubClientId) ||
      !configString(config.githubClientSecret))throw Error('Waypoint issuer disabled or not provisioned');
   const ownerId=config.ownerGithubId;
+  if (config.mcpClientId !== undefined || config.mcpRedirectURI !== undefined) {
+    if (!configString(config.mcpClientId) || config.mcpClientId===config.nativeClientId ||
+        config.mcpClientId===config.introspectionClientId) throw Error('Invalid MCP client');
+    mcpClient(config.mcpRedirectURI);
+  }
   // Management endpoints are never returned by public handler. Enabling
   // local enrollment is a separate, temporary owner-approved offline step.
   const localEnrollment=config.localEnrollment===true;
@@ -106,7 +132,7 @@ export function createWaypointIssuer(database, config) {
     clientPrivileges:async ({action,user,headers})=>
       localEnrollment && action==='create' && headers.get('origin')===ORIGIN && await ownerOnly(user?.id),
     resourcePrivileges:async ({action,user,headers,resourceId})=>
-      localEnrollment && action==='link' && resourceId===WIDGET_RESOURCE &&
+      localEnrollment && action==='link' && [WIDGET_RESOURCE,MCP_RESOURCE].includes(resourceId) &&
       headers.get('origin')===ORIGIN && await ownerOnly(user?.id)
   });
   auth=betterAuth({
@@ -162,15 +188,17 @@ export function createWaypointIssuer(database, config) {
     if(localEnrollment && (rawPath==='/api/auth/oauth2/authorize' ||
         rawPath==='/api/auth/oauth2/token'))return deny();
     if(rawPath==='/api/auth/oauth2/authorize'){
-      // No multiple resource indicators or arbitrary client, native-only here.
-      if(url.searchParams.getAll('client_id').length!==1 ||
-         url.searchParams.get('client_id')!==config.nativeClientId ||
+      // Each pre-enrolled client has a separate redirect, resource and scope.
+      const id=url.searchParams.get('client_id');
+      const native=id===config.nativeClientId;
+      const mcp=!!config.mcpClientId && id===config.mcpClientId;
+      if(url.searchParams.getAll('client_id').length!==1 || (!native && !mcp) ||
          url.searchParams.getAll('resource').length!==1 ||
-         url.searchParams.get('resource')!==WIDGET_RESOURCE ||
+         url.searchParams.get('resource')!==(native?WIDGET_RESOURCE:MCP_RESOURCE) ||
          url.searchParams.getAll('scope').length!==1 ||
-         url.searchParams.get('scope')!==WIDGET_SCOPE ||
+         (native?url.searchParams.get('scope')!==WIDGET_SCOPE:!validMcpScopes(url.searchParams.get('scope'))) ||
          url.searchParams.getAll('redirect_uri').length!==1 ||
-         url.searchParams.get('redirect_uri')!==NATIVE_REDIRECT ||
+         url.searchParams.get('redirect_uri')!==(native?NATIVE_REDIRECT:config.mcpRedirectURI) ||
          url.searchParams.getAll('code_challenge_method').length!==1 ||
          url.searchParams.get('code_challenge_method')!=='S256')return deny();
     }
@@ -182,10 +210,13 @@ export function createWaypointIssuer(database, config) {
       if(!data || typeof data!=='object' || Array.isArray(data))return deny();
       let body;
       if(rawPath.endsWith('/social')){
-        if(data.provider!=='github' || Object.keys(data).some(k=>!['provider','oauth_query'].includes(k)))return deny();
+        const allowed=localEnrollment?['provider','oauth_query','callbackURL']:['provider','oauth_query'];
+        if(data.provider!=='github' || Object.keys(data).some(k=>!allowed.includes(k)) ||
+           (data.callbackURL!==undefined && data.callbackURL!==ORIGIN+'/auth/enroll'))return deny();
         if(!localEnrollment && (typeof data.oauth_query!=='string' || !data.oauth_query.length))return deny();
         if(data.oauth_query!==undefined && (typeof data.oauth_query!=='string' || data.oauth_query.length>8192))return deny();
-        body={provider:'github',...(data.oauth_query===undefined?{}:{oauth_query:data.oauth_query})};
+        body={provider:'github',...(data.oauth_query===undefined?{}:{oauth_query:data.oauth_query}),
+          ...(data.callbackURL===undefined?{}:{callbackURL:data.callbackURL})};
       }else{
         if(typeof data.accept!=='boolean' || typeof data.oauth_query!=='string' ||
             data.oauth_query.length<1 || data.oauth_query.length>8192 ||
@@ -200,17 +231,28 @@ export function createWaypointIssuer(database, config) {
         !/^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(request.headers.get('content-type')??''))return deny();
       const input=await boundedBody(request);if(input===null)return deny();
       const body=new URLSearchParams(input);
-      const keys=rawPath.endsWith('/token')?
-        ['grant_type','client_id','redirect_uri','code','code_verifier','resource']:
+      const native=body.get('client_id')===config.nativeClientId;
+      const mcp=!!config.mcpClientId && body.get('client_id')===config.mcpClientId;
+      if(!native && !mcp)return deny();
+      const tokenRequest=rawPath.endsWith('/token');
+      const refresh=tokenRequest && body.get('grant_type')==='refresh_token';
+      const keys=tokenRequest?(refresh?['grant_type','client_id','refresh_token','resource']:
+        ['grant_type','client_id','redirect_uri','code','code_verifier','resource']):
         ['client_id','token','token_type_hint'];
-      if([...body.keys()].some(k=>!keys.includes(k)) ||
-        keys.some(k=>body.getAll(k).length!==1 || !body.get(k)) ||
-        body.get('client_id')!==config.nativeClientId)return deny();
-      if(rawPath.endsWith('/token')){
-        if(body.get('grant_type')!=='authorization_code' ||
-          body.get('redirect_uri')!==NATIVE_REDIRECT ||
-          body.get('resource')!==WIDGET_RESOURCE)return deny();
-      }else if(body.get('token_type_hint')!=='access_token')return deny();
+      const optional=refresh?['scope']:(!tokenRequest?['token_type_hint']:[]);
+      const required=keys.filter(k=>!optional.includes(k));
+      if([...body.keys()].some(k=>!keys.includes(k) && !optional.includes(k)) ||
+         required.some(k=>body.getAll(k).length!==1 || !body.get(k)) ||
+         optional.some(k=>body.getAll(k).length>1 || (body.has(k) && !body.get(k))))return deny();
+      if(refresh && body.has('scope') && !validMcpScopes(body.get('scope')))return deny();
+      if(tokenRequest){
+        if(refresh) {
+          if(!mcp || body.get('resource')!==MCP_RESOURCE)return deny();
+        } else if(body.get('grant_type')!=='authorization_code' ||
+          body.get('redirect_uri')!==(native?NATIVE_REDIRECT:config.mcpRedirectURI) ||
+          body.get('resource')!==(native?WIDGET_RESOURCE:MCP_RESOURCE))return deny();
+      }else if(body.has('token_type_hint') && body.get('token_type_hint')!=='access_token' &&
+        !(mcp && body.get('token_type_hint')==='refresh_token'))return deny();
       const headers=new Headers(request.headers);headers.delete('content-length');
       return auth.handler(new Request(request.url,{method:'POST',headers,body}));
     }
@@ -228,13 +270,22 @@ export function createWaypointIssuer(database, config) {
 // local enrollment window, record returned IDs, then disable enrollment.
 // No enrollment endpoint, default client, auto-registration, or credentials
 // are provisioned by this source.
-export async function verifyWidgetGrant({auth,authorizationValues,config,now=Date.now()}) {
+export async function verifyWidgetGrant(args) {
+  return verifyGrant({...args,kind:'widget'});
+}
+export async function verifyMcpGrant(args) {
+  return verifyGrant({...args,kind:'mcp'});
+}
+async function verifyGrant({auth,authorizationValues,config,kind,now=Date.now()}) {
+  const clientId=kind==='widget'?config?.nativeClientId:config?.mcpClientId;
+  const audience=kind==='widget'?WIDGET_RESOURCE:MCP_RESOURCE;
+  const scope=kind==='widget'?WIDGET_SCOPE:MCP_SCOPE;
   // Caller supplies raw Authorization header list (not coalesced), after
   // fixed ingress method/origin/raw-path checks, never request identity.
   if(config?.enabled!==true || config.localEnrollment===true ||
-    !canonicalGithubId(config.ownerGithubId) || !configString(config.nativeClientId) ||
+    !canonicalGithubId(config.ownerGithubId) || !configString(clientId) ||
     !configString(config.introspectionClientId) || !configString(config.introspectionClientSecret,32) ||
-    config.nativeClientId===config.introspectionClientId ||
+    clientId===config.introspectionClientId ||
     !Array.isArray(authorizationValues) || authorizationValues.length!==1 ||
     typeof authorizationValues[0]!=='string' ||
     !/^Bearer [A-Za-z0-9._~+/-]{16,2048}={0,2}$/.test(authorizationValues[0]))return null;
@@ -245,16 +296,16 @@ export async function verifyWidgetGrant({auth,authorizationValues,config,now=Dat
       client_id:config.introspectionClientId, client_secret:config.introspectionClientSecret
     }});
     if(active?.active!==true || active.iss!==ISSUER ||
-       active.client_id!==config.nativeClientId || active.azp!==config.nativeClientId ||
-       !(active.aud===WIDGET_RESOURCE || (Array.isArray(active.aud)&&
-          active.aud.length===1 && active.aud[0]===WIDGET_RESOURCE)) ||
-       active.scope!==WIDGET_SCOPE || active.token_type?.toLowerCase()!=='bearer' ||
+       active.client_id!==clientId || active.azp!==clientId ||
+       !(active.aud===audience || (Array.isArray(active.aud)&&
+          active.aud.length===1 && active.aud[0]===audience)) ||
+       (kind==='widget'?active.scope!==scope:!validMcpScopes(active.scope)) || active.token_type?.toLowerCase()!=='bearer' ||
        !configString(active.sid) || !configString(active.sub) ||
        !Number.isSafeInteger(active.exp) || !Number.isFinite(now) || active.exp*1000<=now)
       return null;
     const owner=await ownerSubject((await auth.$context).adapter,config.ownerGithubId);
     if(owner!==active.sub)return null;
-    return Object.freeze({subject:owner,audience:WIDGET_RESOURCE,scopes:[WIDGET_SCOPE],expires_at:new Date(active.exp*1000).toISOString()});
+    return Object.freeze({subject:owner,audience,scopes:kind==='widget'?[scope]:active.scope.split(' ').filter(s=>s!==OFFLINE_SCOPE),expires_at:new Date(active.exp*1000).toISOString()});
   } catch {
     // Provider/DB failure, bad credential or revoked session: no grant.
     return null;

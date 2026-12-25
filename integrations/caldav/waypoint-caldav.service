@@ -1,0 +1,24 @@
+[Unit]
+Description=Waypoint private Habits CalDAV service
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=waypoint-caldav
+StateDirectoryMode=0700
+LoadCredential=users:/etc/waypoint-caldav/users
+ExecStart=/opt/waypoint-caldav/venv/bin/python -m radicale --config /opt/waypoint-caldav/config
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=256M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

@@ -8,6 +8,7 @@ COPY app.json /app/app.json
 COPY app/index.html /app/app/index.html
 COPY runtime/server.py /app/runtime/server.py
 COPY runtime/widget_stats.py /app/runtime/widget_stats.py
+COPY runtime/progress_store.py /app/runtime/progress_store.py
 USER 10001:10001
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 EXPOSE 31121

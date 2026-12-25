@@ -1,4 +1,24 @@
-# Waypoint independent runtime — source candidate only
+# Waypoint independent runtime
+
+## Waypoint-owned progress
+
+`WAYPOINT_PROGRESS_FILE` selects a persistent SQLite database at startup;
+`WAYPOINT_TIMEZONE` selects its IANA timezone (default UTC). When configured,
+`waypoint.progress` returns today's stored occurrences and aggregate statistics,
+and `waypoint.widget_stats` uses that same projection. Without a configured
+database the previous disconnected/snapshot behavior remains in place.
+The Today UI reads this tool. The database needs a dedicated private writable
+directory; it must not be placed in the app source or supplied by a tool caller.
+
+`progress_store.py` implements scheduling and versioned completion updates.
+Authenticated MCP writes require the explicit `waypoint.progress.write` grant;
+the internal runtime independently checks the gateway write marker. The live
+widget HTTP projection uses this store. See `DEPLOYED-PROGRESS.md` and
+`../integrations/caldav/README.md` for the US2 services and Reminders bridge.
+The current Compose fixture does not configure a persistent database volume.
+
+The following standalone fixture notes describe its disconnected configuration.
+Production OAuth and progress deployment are documented above.
 
 This single-app runtime is independent of the former sidebar-apps repository. It preserves the exact app descriptor, global tool, app-only disconnected read tools and resource metadata. It does not implement OAuth, connect a real owner data source, or expose any other service. The additional app-only read tool waypoint.widget_stats returns the bounded aggregate snapshot contract; without an explicitly configured safe local snapshot it returns unavailable. Existing app identity, dashboard and Memory tools stay unchanged.
 

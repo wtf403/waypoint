@@ -23,7 +23,7 @@ struct WaypointOAuthConfiguration {
 
     let clientID: String
     /// No default or guessed client ID. Main app must receive independently reviewed enrollment
-    /// metadata and register the exact callback; current fixture app remains disconnected.
+    /// metadata and register the exact callback. This public identifier is not a secret.
     static func fromReviewedBundle(_ bundle: Bundle = .main) -> Self? {
         guard bundle.object(forInfoDictionaryKey: "WaypointOAuthEnabled") as? Bool == true,
               let id = bundle.object(forInfoDictionaryKey: "WaypointOAuthClientID") as? String,

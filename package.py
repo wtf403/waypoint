@@ -16,7 +16,7 @@ def verify():
     blobs={}
     for name in (*FILES,"SHA256SUMS"):
         path=ROOT/name
-        if path.resolve()!=path or not path.is_file() or path.stat().st_size>262144:
+        if path.resolve()!=path or not path.is_file() or path.stat().st_size>524288:
             raise ValueError("invalid app asset")
         blobs[name]=path.read_bytes()
     entries={}
@@ -37,7 +37,7 @@ def verify():
     if (set(app)!={"route","server_name","title","tool_name","resource_uri","html_sha256"}
             or app["route"]!="life-os" or app["server_name"]!="life-os-preview"
             or app["title"]!="Waypoint" or app["tool_name"]!="life_os.open"
-            or app["resource_uri"]!="ui://life-os-preview/today-v0.2.1"
+            or app["resource_uri"]!="ui://life-os-preview/today-v0.2.2"
             or app["html_sha256"]!=digest(blobs["app/index.html"])):
         raise ValueError("descriptor contract mismatch")
     return blobs

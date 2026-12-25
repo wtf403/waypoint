@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Waypoint Habits synchronization
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=1min
+AccuracySec=5s
+Unit=waypoint-habits-sync.service
+
+[Install]
+WantedBy=timers.target

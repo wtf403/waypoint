@@ -1,0 +1,63 @@
+name: Deploy Waypoint source
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app.json'
+      - 'app/**'
+      - 'auth/**'
+      - 'runtime/**'
+      - 'integrations/caldav/**'
+      - 'deployment/**'
+      - 'SHA256SUMS'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: waypoint-us2-source
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'wtf403/waypoint' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify app and progress
+        run: |
+          python3 -c 'import package; package.verify()'
+          python3 -m unittest runtime.test_progress_store deployment.test_receiver
+      - name: Install pinned auth dependencies and verify OAuth boundary
+        working-directory: auth
+        run: |
+          npm ci --ignore-scripts
+          node --no-warnings synthetic-fixture.mjs
+          node --no-warnings widget-flow-check.mjs
+          ./node_modules/.bin/esbuild browser.mjs --bundle --format=esm --platform=browser --outfile=browser.bundle.js
+      - name: Verify two-way Habits sync with a temporary account
+        run: |
+          python3 -m venv "$RUNNER_TEMP/caldav-check"
+          "$RUNNER_TEMP/caldav-check/bin/pip" install -r integrations/caldav/requirements.lock
+          "$RUNNER_TEMP/caldav-check/bin/python" integrations/caldav/fixture_check.py
+      - name: Package exact checkout
+        run: python3 deployment/package.py "$GITHUB_SHA" "$RUNNER_TEMP/waypoint-source.zip"
+      - name: Deploy through the restricted US2 receiver
+        env:
+          DEPLOY_KEY: ${{ secrets.US2_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.US2_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          directory="$RUNNER_TEMP/waypoint-source-delivery"
+          mkdir "$directory"
+          trap 'rm -rf "$directory"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$directory/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$directory/known_hosts"
+          ssh -F /dev/null -T -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$directory/known_hosts" -i "$directory/key" deploy-waypoint@206.189.161.195 < "$RUNNER_TEMP/waypoint-source.zip"

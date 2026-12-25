@@ -1,8 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// App-only connection UI; no account credentials, private reminder content or
-/// fabricated progress. A local grant and a fresh Reminders aggregate are separate.
+/// App-only connection UI. A local grant and fresh Waypoint progress are separate.
 @MainActor
 struct WaypointConnectionSection: View {
     @Binding var snapshot: SnapshotRead
@@ -23,7 +22,7 @@ struct WaypointConnectionSection: View {
             } else if authorized {
                 Label("Signed in to Waypoint", systemImage: "person.crop.circle.badge.checkmark")
                     .font(.subheadline.weight(.semibold))
-                Text("A sign-in alone does not mean Reminders data is available.")
+                Text("Refresh to share your latest Waypoint progress with the widget.")
                     .font(.subheadline).foregroundStyle(.secondary)
             } else {
                 Label("Not signed in", systemImage: "person.crop.circle")
@@ -31,7 +30,7 @@ struct WaypointConnectionSection: View {
                 Text("Sign in through the private Waypoint server. This app will never ask for your GitHub or Apple password.")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
-            Label(snapshot.expires != nil ? "Reminders totals available on this device" : "No fresh Reminders totals",
+            Label(snapshot.expires != nil ? "Waypoint progress available on this device" : "No fresh Waypoint progress",
                   systemImage: snapshot.expires != nil ? "checkmark.circle" : "minus.circle")
                 .font(.caption).foregroundStyle(.secondary)
                 .accessibilityIdentifier("waypoint-reminders-status")
@@ -88,7 +87,7 @@ struct WaypointConnectionSection: View {
         working = true; message = ""; defer { working = false; snapshot = WidgetStore.read(); authorized = client.hasUsableSession() }
         do {
             let result = try await client.refreshWidget(shareApproved: true)
-            message = result.availability == "ready" ? "Verified totals shared with the widget." : "No fresh Reminders totals are available."
+            message = result.availability == "ready" ? "Waypoint progress shared with the widget." : "No fresh Waypoint progress is available."
         } catch { message = "Could not update the widget. Check the server connection and app access." }
     }
     private func signOut() async {

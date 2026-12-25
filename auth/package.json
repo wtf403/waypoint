@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "better-auth": "1.7.32",
-    "@better-auth/oauth-provider": "1.7.32"
+    "@better-auth/oauth-provider": "1.7.32",
+    "better-auth": "1.7.32"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

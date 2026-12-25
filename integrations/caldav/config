@@ -1,0 +1,22 @@
+[server]
+hosts = 127.0.0.1:31127
+max_content_length = 65536
+
+[auth]
+type = htpasswd
+htpasswd_filename = /run/credentials/waypoint-caldav.service/users
+htpasswd_encryption = autodetect
+
+[rights]
+type = owner_only
+permit_delete_collection = False
+permit_overwrite_collection = False
+
+[storage]
+filesystem_folder = /var/lib/waypoint-caldav/collections
+
+[web]
+type = none
+
+[logging]
+level = warning

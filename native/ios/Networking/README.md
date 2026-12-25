@@ -1,11 +1,10 @@
-# Native Waypoint OAuth / aggregate API — source only
+# Native Waypoint OAuth / aggregate API
 
-This directory is app-target-only source. It is not included in the current
-companion or WidgetKit target, does not register URL types or enable an endpoint.
-Current main app has no enrolled public OAuth client ID and only the
-waypoint-preview companion URL scheme. It therefore remains disconnected. No
-actual sign-in, Apple account, GitHub account, Keychain item, App Group write,
-network request or deployment was performed in this work.
+The app target includes this client and registers `wtf.403.waypoint`.
+The checked-in app configuration enables the public client enrolled on US2.
+The identifier is public; no client secret is bundled. Simulator compilation
+passes, while actual owner sign-in and signed App Group/device verification
+remain pending. The WidgetKit target does not include this client.
 
 ## Contract to integrate after backend enrollment and owner review
 
@@ -16,7 +15,7 @@ Fixed authorize/token/revoke endpoints: /api/auth/oauth2/authorize,
 Resource: https://waypoint.403.wtf ; scope: widget.stats.read
 Stats: GET https://waypoint.403.wtf/life-os/widget-stats
 Proposed native redirect: wtf.403.waypoint:/oauth/callback
-No real enrolled public client ID is assumed; no secret belongs in the app.
+Enrolled public client ID: `cesYiHMLLzCrJVsrfMvkRBCappSuXaKr`. No secret belongs in the app.
 
 Only after the actual issuer metadata, client enrollment, callback scheme and
 owner-only resource policy are independently verified, add this Swift source to
