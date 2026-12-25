@@ -100,6 +100,7 @@ def main():
         commit, blobs = validate(data)
         base = Path('/opt/waypoint-releases')
         base.mkdir(mode=0o755, exist_ok=True)
+        base.chmod(0o755)  # Source is public to service UIDs; credentials stay elsewhere.
         release = Path(tempfile.mkdtemp(prefix=commit[:12] + '-', dir=base))
         release.chmod(0o755)
         for name, content in blobs.items():
