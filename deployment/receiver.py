@@ -73,11 +73,14 @@ def ready():
                 stats = json.loads(response.read(4097))
                 if stats.get('availability') != 'ready' or stats.get('synthetic') is not False:
                     raise ValueError('progress readiness failed')
-            with urlopen('http://127.0.0.1:31124/.well-known/oauth-authorization-server/api/auth', timeout=2) as response:
+            metadata = Request('http://127.0.0.1:31124/.well-known/oauth-authorization-server/api/auth',
+                               headers={'Host': 'waypoint.403.wtf'})
+            with urlopen(metadata, timeout=2) as response:
                 if response.status != 200:
                     raise ValueError('issuer readiness failed')
             try:
-                urlopen('http://127.0.0.1:31124/life-os/widget-stats', timeout=2)
+                urlopen(Request('http://127.0.0.1:31124/life-os/widget-stats',
+                                headers={'Host': 'waypoint.403.wtf'}), timeout=2)
             except HTTPError as error:
                 if error.code == 401:
                     return

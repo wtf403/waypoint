@@ -3,8 +3,11 @@ import hashlib
 import io
 import json
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 import zipfile
 from deployment.receiver import FILES, validate
+from deployment.receiver import ready
 from deployment.package import FILES as PACKAGE_FILES
 
 
@@ -45,6 +48,26 @@ class ReceiverTests(unittest.TestCase):
     def test_oversized_member_is_rejected(self):
         with self.assertRaises(ValueError):
             validate(archive(lambda blobs: blobs.update({'app/index.html': b'x' * 524289})))
+
+    def test_readiness_preserves_canonical_gateway_host(self):
+        calls = []
+
+        class Reply(io.BytesIO):
+            status = 200
+
+        def respond(request, timeout):
+            calls.append(request.full_url)
+            if ':31121/' in request.full_url:
+                self.assertEqual(request.get_header('Authorization'), 'Bearer fixture-only')
+                return Reply(b'{"availability":"ready","synthetic":false}')
+            self.assertEqual(request.get_header('Host'), 'waypoint.403.wtf')
+            if request.full_url.endswith('/life-os/widget-stats'):
+                raise HTTPError(request.full_url, 401, 'Unauthorized', {}, None)
+            return Reply(b'{}')
+
+        with patch('deployment.receiver.Path.read_text', return_value='fixture-only'), patch('deployment.receiver.urlopen', side_effect=respond):
+            ready()
+        self.assertEqual(len(calls), 3)
 
 
 if __name__ == '__main__':
