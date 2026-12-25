@@ -141,6 +141,12 @@ struct RootTabView: View {
             moreTab(path: $tabPaths[4], scrollSignal: scrollTop[4]).tag(4)
         }
         .tint(StrandPalette.accent)
+        .onOpenURL { url in
+            guard homeScreenQuickActionsEnabled, url == WaypointLinks.companion else { return }
+            selectedTab = 4
+            tabPaths[4] = NavigationPath()
+            tabPaths[4].append(MoreDestination.waypointWidgets)
+        }
         // Switching Coach off while STANDING on it leaves `selectedTab` pointing at a tag no tab claims
         // any more, which renders as an empty tab rather than as an error. Send that wearer to Today, and
         // only in that case, so a flip made from anywhere else does not move them.
@@ -516,6 +522,7 @@ struct RootTabView: View {
                     // ones people reach for when a strap is running down, so they get their own row.
                     MoreRow("Power saving", "battery.25", .powerSaving)
                     MoreRow("Settings", "gearshape.fill", .settings)
+                    MoreRow("Tracker widgets", "flame.fill", .waypointWidgets)
                 }
             }
             // The rows push MoreDestination VALUES so a re-tap of the More tab can pop them off the
@@ -600,7 +607,7 @@ private enum MoreDestination: Hashable {
     case insightsHub, intelligence, coach, insights, explore, compare
     case live, workouts, liftLog, health, labBook, stress, breathe, intervals, rhythm
     case fusedRecord, appleHealth, miBand, dataSources, backupSync, shortcutsExport, noopLimitations
-    case alarms, automations, testCentre, siriShortcuts, powerSaving, settings
+    case alarms, automations, testCentre, siriShortcuts, powerSaving, settings, waypointWidgets
 
     @ViewBuilder var destination: some View {
         switch self {
@@ -632,6 +639,7 @@ private enum MoreDestination: Hashable {
         case .siriShortcuts:   SiriShortcutsSettingsView()
         case .powerSaving:     PowerSavingView()
         case .settings:        SettingsView()
+        case .waypointWidgets: WaypointWidgetSettingsView(snapshot: WidgetStore.read())
         }
     }
 }
