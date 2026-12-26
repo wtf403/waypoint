@@ -19,6 +19,8 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ## Unreleased
 
+- 2026-12-26 12:50 UTC — Replace the owner-local Waypoint installer with the native four-member registered-app Connect-only format: current eligible configured provider, exact canonical read-only global sidebar and responsive UI review, private rights-approved mascot PNG, and digest binding with explicit pending/unverified recipient consent. Remove the desktop-only direct installer path; public main CI remains noninstallable source-only. No actual registration, private archive, upload, hosted service or native runtime change.
+
 - 2026-12-26 10:28 UTC — Separate install-first packaging from recipient OAuth and authenticated release: primary eligible registered web/iPhone/sidebar candidate and direct fallback (deployed-profile OAuth-pending or intended CIMD setup-pending), with exact receipt/ZIP binding, stage labels and isolated tests. Keep authenticated-review rules and public source-only CI unchanged; no actual provider profile, installer, registration, deployment or sign-in.
 
 - 2026-12-26 04:39 UTC — Add owner-local direct portable remote-MCP packaging source and synthetic tests (verified CIMD + PKCE preferred; verified protected non-anonymous DCR + PKCE fallback), separate from the existing private registered-app wrapper. Public CI still retains only source-review artifacts; no actual endpoint, account, credentials, Store submission, installation, hosted service or native runtime change.

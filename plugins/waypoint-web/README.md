@@ -48,21 +48,18 @@ Official documentation: https://developers.openai.com/plugins/build/plugins
 and https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx .
 The public submission route and existing-account private wrapper are distinct.
 
-See docs/OWNER_LOCAL_PACKAGING.md for two separate owner-local offline helpers.
-The primary web/iPhone/sidebar route is the actual eligible registered-app
-wrapper with its hosted responsive MCP Apps resource and documented global
-sidebar entrypoint. An install-first registered candidate requires that real
-current app/profile, but waits for recipient OAuth after installation. The
-direct fixed-HTTPS remote package is only the fallback and may be Desktop only. Both
-are forbidden in CI, require explicitly approved external private receipts,
-and never write account-bound output inside a Git worktree. The direct
-helper distinguishes the authenticated-review stage from an install-first
-candidate for a verified deployed profile (recipient OAuth pending), and
-an explicit setup-pending candidate for the genuinely approved intended
-CIMD profile (deployment and OAuth unverified). Neither pending stage is
-proof of successful import, web/iPhone availability or connection. Public
-Actions retains source only. No Store submission, private endpoint
-disclosure, or live install is implied.
+See docs/OWNER_LOCAL_PACKAGING.md for the single owner-local native-compatible
+Connect-only registered-app ZIP builder. It targets an independently reviewed
+current eligible web/iPhone app with an actual configured read-only provider,
+required app access, Connect action, and responsive native global sidebar.
+Recipient OAuth occurs after import. Only the exact registered app reference,
+portable root manifest, matching native compatibility overlay and an externally
+supplied owner-approved rights-cleared icon are packaged. No bundled MCP,
+local runtime, actual owner-private output, or direct/Desktop fallback CLI.
+Public Actions retains source only; the current app mapping, actual receipt,
+icon and installer stay outside all Git worktrees and public artifacts.
+Actual web/mobile classification and recipient connection remain separate
+host acceptance; no public submission or deployment is implied.
 
 See SOURCE-PROVENANCE.md for applicable existing repository license, source
 ownership and dependency review boundaries. Do not publish new source outside
