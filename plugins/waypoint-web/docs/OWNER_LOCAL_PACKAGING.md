@@ -41,7 +41,8 @@ review JSON fields are:
   `recipient_authentication_state` `pending`, `user_oauth_consent_verified`
   strict JSON `false`. No prior recipient OAuth claim.
 - `sidebar_resource_uri` actual reviewed hosted UI resource URI,
-  `sidebar_entrypoint` `global`, `scopes` exact single canonical read-only
+  `sidebar_tool_name` exactly `life_os.open`, `sidebar_entrypoint` `global`.
+  `scopes` exact single canonical read-only
   `["waypoint.canonical.read"]` verified by the current app contract. The
   separate shared legacy read scope or any other scope is forbidden here;
   matching the name alone cannot prove authorization. `icon_sha256` exact owner-approved
@@ -59,6 +60,24 @@ review JSON fields are:
   each of the four rendered members. A digest is not proof of a valid account,
   provider authorization, app rights or host eligibility.
 
+The existing `global_sidebar_contract_reviewed` fact requires the creator to
+verify the actual hosted tool catalog declares exactly one Waypoint homepage
+opener, `life_os.open`, with `_meta["ui"].resourceUri` matching the registered
+MCP Apps UI resource and `_meta["openai/ui"].entrypoints` containing global.
+The opener must successfully accept exactly empty object arguments and load
+its real read-only fullscreen resource. App-only tool visibility is supported;
+no model-visible action or thread/file entrypoint substitutes for global.
+Review this with the actual creator-approved scoped connection. A faithful
+source-protocol fixture can corroborate the contract, but cannot substitute
+for actual registered app eligibility and current hosted catalog review. This
+does not require or prove a particular recipient's install or sign-in. Use the registered app logo matching the reviewed package art;
+the host uses that logo for a hosted app without a specific tool icon. No
+large icon payload or external icon URL added to the tool metadata.
+
+Official references:
+- https://developers.openai.com/plugins/build/extensions
+- https://github.com/openai/mcp-extensions/blob/main/docs/spec.md
+
 No `oauth_connection_verified` or recipient logged-in attestation is required
 before import. The actual current provider/access/read-only contract must be
 reviewed, not a fictional profile. Old two/ten-member reviews, old digest,
@@ -72,7 +91,7 @@ rights-cleared owner-approved original Waypoint icon as a **private** external
 square PNG, owner-only regular file in an owner-only directory, not a tracked
 asset. Preserve the exact approved bytes; no redesign or native app icon
 change. The helper checks the approved SHA, bounded 8-bit noninterlaced
-RGB/RGBA square pixel stream (32–1024 px), chunk CRC and excludes text/private
+RGB/RGBA square pixel stream (48–1024 px), chunk CRC and excludes text/private
 metadata. If the icon has unsupported ancillary/private metadata, obtain an
 approved clean lossless PNG export and review its new exact digest before
 packaging. Do not assume rights to upstream native artwork, redistribute
@@ -105,7 +124,11 @@ code, UI bundle, backend or OAuth settings in this ZIP. The reviewed hosted
 app and its responsive UI/global sidebar provide the actual functionality.
 The separate client and skill source documents remain public source review
 material, not embedded in this thin Connect-only wrapper. Both manifests
-share the same identity/version/presentation and relative app/icon path.
+share the same identity/version/presentation and relative app/icon path;
+`logo` and `composerIcon` both point to `./assets/icon.png`, as supported
+by the documented package presentation fields. Preserve the exact same
+rights-approved image in both, not a second generic asset.
+See https://developers.openai.com/plugins/deploy/submission#icons.
 
 Do not upload the private receipt, icon, registered reference or ZIP to
 public GitHub or Actions. Distribute only to explicitly reviewed authorized

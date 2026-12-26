@@ -23,7 +23,12 @@ Use only the owner-local native four-member Connect-only registered-app
 wrapper for current eligible web/iPhone/global-sidebar apps; actual provider
 must already be configured with independently reviewed canonical
 `waypoint.canonical.read` only,
-required app access and actual Connect action/availability. Recipient OAuth
+required app access and actual Connect action/availability. Review the exact
+`life_os.open` global opener with empty object arguments and the registered
+read-only fullscreen resource; tool name, resource and global entrypoint are
+bound by the receipt. Preserve matching registered app and package branding;
+both manifest logo/composerIcon references must agree with one rights-approved
+square PNG of at least 48 px. Recipient OAuth
 occurs after install; explicitly pending and consent unverified. No setup-pending, direct archive/desktop fallback or
 legacy authenticated-review entry point. Actual private app reference, receipt,
 icon (owner-supplied rights-cleared original) and candidate output remain

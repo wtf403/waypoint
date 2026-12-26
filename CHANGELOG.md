@@ -19,6 +19,8 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ## Unreleased
 
+- 2026-12-26 13:12 UTC — Bind the exact existing Waypoint global homepage tool to the private native Connect-only review and clarify empty-argument fullscreen resource acceptance and matching logo/composerIcon references to the same rights-reviewed square icon (at least 48 px). No hosted source, app registration, native artwork, deployment or actual installer changed.
+
 - 2026-12-26 12:50 UTC — Replace the owner-local Waypoint installer with the native four-member registered-app Connect-only format: current eligible configured provider, exact canonical read-only global sidebar and responsive UI review, private rights-approved mascot PNG, and digest binding with explicit pending/unverified recipient consent. Remove the desktop-only direct installer path; public main CI remains noninstallable source-only. No actual registration, private archive, upload, hosted service or native runtime change.
 
 - 2026-12-26 10:28 UTC — Separate install-first packaging from recipient OAuth and authenticated release: primary eligible registered web/iPhone/sidebar candidate and direct fallback (deployed-profile OAuth-pending or intended CIMD setup-pending), with exact receipt/ZIP binding, stage labels and isolated tests. Keep authenticated-review rules and public source-only CI unchanged; no actual provider profile, installer, registration, deployment or sign-in.

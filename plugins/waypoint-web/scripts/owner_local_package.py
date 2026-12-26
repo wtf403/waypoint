@@ -14,6 +14,7 @@ ORIGINS={'https://github.com/wtf403/waypoint','https://github.com/wtf403/waypoin
 SCHEMA='https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
 FORMAT='registered-web-connect-v1'
 CANONICAL_READ_SCOPE='waypoint.canonical.read'
+GLOBAL_OPENER='life_os.open'
 OUTPUT='waypoint-owner-local-WEB-APP-INSTALL-CANDIDATE-CONNECT-PENDING.zip'
 MEMBERS={'plugin.json','.app.json','.codex-plugin/plugin.json','assets/icon.png'}
 APP_ID=re.compile(r'(?:plugin_)?asdk_app_[0-9a-f]{32}\Z')
@@ -25,7 +26,7 @@ FLAGS=frozenset({'app_registration_current_verified','required_app_access_review
  'artifact_audience_reviewed','recipient_distribution_authorized','same_account_verified',
  'package_metadata_approved','icon_rights_confirmed','read_only_scope_reviewed','owner_approved_private_archive'})
 FIELDS=FLAGS|frozenset({'app_id','endpoint','resource','slug','version','repository','reviewed_at_utc','package_format',
- 'profile_state','distribution_scope','recipient_authentication_state','user_oauth_consent_verified','sidebar_resource_uri','sidebar_entrypoint','scopes','icon_sha256'})
+ 'profile_state','distribution_scope','recipient_authentication_state','user_oauth_consent_verified','sidebar_resource_uri','sidebar_tool_name','sidebar_entrypoint','scopes','icon_sha256'})
 DIGEST='reviewed_fields_sha256'
 DESCRIPTION='Open your authorized Waypoint dashboard. Connect after import to use read-only views.'
 
@@ -78,7 +79,7 @@ def normalize_app_id(raw):
 def validate_receipt(value,*,with_digest=True):
  if type(value) is not dict or set(value)!=(FIELDS|({DIGEST} if with_digest else set())):raise ValueError('Exact current native Connect-only private review required')
  if any(value[k] is not True for k in FLAGS):raise ValueError('All independently reviewed eligibility, configured provider, audience and read-only contract gates required')
- if value['repository']!=REPOSITORY or value['package_format']!=FORMAT or value['profile_state']!='configured' or value['distribution_scope']!='authorized-recipients' or value['recipient_authentication_state']!='pending' or value['user_oauth_consent_verified'] is not False or value['sidebar_entrypoint']!='global':raise ValueError('Wrong product, scope, configured profile or review stage')
+ if value['repository']!=REPOSITORY or value['package_format']!=FORMAT or value['profile_state']!='configured' or value['distribution_scope']!='authorized-recipients' or value['recipient_authentication_state']!='pending' or value['user_oauth_consent_verified'] is not False or value['sidebar_entrypoint']!='global' or value['sidebar_tool_name']!=GLOBAL_OPENER:raise ValueError('Wrong product, scope, configured profile or review stage')
  if value['slug']!='waypoint' or type(value['version']) is not str or not VERSION.fullmatch(value['version']):raise ValueError('Reviewed package identity/version required')
  if not canonical_https_mcp(value['endpoint']) or value['resource']!=value['endpoint']:raise ValueError('Current exact canonical HTTPS MCP resource required')
  uri=value['sidebar_resource_uri']
@@ -105,7 +106,7 @@ def approved_icon(raw,expected):
     if not seen:
         if kind!=b'IHDR' or size!=13:raise ValueError('Invalid PNG header')
         w,h,depth,color,compression,filter_,interlace=struct.unpack('>IIBBBBB',data)
-        if w!=h or not 32<=w<=1024 or compression or filter_ or interlace or depth!=8 or color not in (2,6):raise ValueError('Owner-approved square 8-bit noninterlaced RGB/RGBA PNG required')
+        if w!=h or not 48<=w<=1024 or compression or filter_ or interlace or depth!=8 or color not in (2,6):raise ValueError('Owner-approved square 8-bit noninterlaced RGB/RGBA PNG required')
         dimensions=(w,h,3 if color==2 else 4)
     elif kind==b'IDAT':
         if b'IDAT' in seen and seen[-1]!=b'IDAT':raise ValueError('Nonconsecutive PNG data')
@@ -122,7 +123,7 @@ def approved_icon(raw,expected):
  raise ValueError('Incomplete PNG icon')
 
 def entries(review,icon):
- icon=approved_icon(icon,review['icon_sha256']);name=review['slug'];version=review['version'];interface={'displayName':'Waypoint','shortDescription':'View your read-only dashboard','logo':'./assets/icon.png'}
+ icon=approved_icon(icon,review['icon_sha256']);name=review['slug'];version=review['version'];interface={'displayName':'Waypoint','shortDescription':'View your read-only dashboard','logo':'./assets/icon.png','composerIcon':'./assets/icon.png'}
  manifest={'$schema':SCHEMA,'name':name,'version':version,'description':DESCRIPTION,'extensions':{'com.openai':{'apps':'./.app.json','interface':interface}}}
  overlay={'apps':'./.app.json','author':{'name':'Waypoint'},'name':name,'version':version,'description':DESCRIPTION,'keywords':[],
           'interface':{**interface,'longDescription':DESCRIPTION,'developerName':'Waypoint','category':'Other','capabilities':[],'defaultPrompt':None}}

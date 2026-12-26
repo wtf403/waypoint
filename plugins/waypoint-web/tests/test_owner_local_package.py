@@ -5,14 +5,14 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 import owner_local_package as p
 
 MARKER='OFFLINE_NONINSTALLABLE'
-def icon(extra=b''):
+def icon(extra=b'',edge=48):
  def chunk(t,b):return struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b)&0xffffffff)
- return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',32,32,8,6,0,0,0))+extra+chunk(b'IDAT',zlib.compress((b'\0'+b'\0\xff\0\xff'*32)*32))+chunk(b'IEND',b'')
+ return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',edge,edge,8,6,0,0,0))+extra+chunk(b'IDAT',zlib.compress((b'\0'+b'\0\xff\0\xff'*edge)*edge))+chunk(b'IEND',b'')
 def review(**changes):
  base={'app_id':MARKER,'endpoint':'https://fixture.invalid/mcp','resource':'https://fixture.invalid/mcp',
  'slug':'waypoint','version':'0.0.1','repository':p.REPOSITORY,'reviewed_at_utc':dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
  'package_format':p.FORMAT,'profile_state':'configured','distribution_scope':'authorized-recipients','recipient_authentication_state':'pending','user_oauth_consent_verified':False,
- 'sidebar_resource_uri':'ui://fixture/diagnostic.html','sidebar_entrypoint':'global','scopes':[p.CANONICAL_READ_SCOPE],'icon_sha256':p.sha(icon()),**dict.fromkeys(p.FLAGS,True)}
+ 'sidebar_resource_uri':'ui://fixture/diagnostic.html','sidebar_tool_name':p.GLOBAL_OPENER,'sidebar_entrypoint':'global','scopes':[p.CANONICAL_READ_SCOPE],'icon_sha256':p.sha(icon()),**dict.fromkeys(p.FLAGS,True)}
  return {**base,**changes}
 def fictional_id_only(x):
  if x!=MARKER:raise ValueError('Only impossible fixture marker')
@@ -32,7 +32,7 @@ class ConnectOnlyTests(unittest.TestCase):
     value=self.verified_fixture(review());files=p.entries(value,icon());self.assertEqual(set(files),p.MEMBERS)
     with zipfile.ZipFile(io.BytesIO(p.zip_bytes(files))) as z:
         self.assertEqual(z.namelist(),sorted(p.MEMBERS));root=json.loads(z.read('plugin.json'));overlay=json.loads(z.read('.codex-plugin/plugin.json'));app=json.loads(z.read('.app.json'))
-        self.assertEqual(root['name'],overlay['name']);self.assertEqual(root['version'],overlay['version']);self.assertEqual(root['extensions']['com.openai']['interface']['logo'],overlay['interface']['logo']);self.assertEqual(app['apps']['waypoint'],{'id':MARKER,'required':True})
+        self.assertEqual(root['name'],overlay['name']);self.assertEqual(root['version'],overlay['version']);self.assertEqual(root['extensions']['com.openai']['interface']['logo'],'./assets/icon.png');self.assertEqual(root['extensions']['com.openai']['interface']['composerIcon'],'./assets/icon.png');self.assertEqual(overlay['interface']['logo'],'./assets/icon.png');self.assertEqual(overlay['interface']['composerIcon'],'./assets/icon.png');self.assertEqual(z.read('assets/icon.png'),icon());self.assertEqual(app['apps']['waypoint'],{'id':MARKER,'required':True})
         self.assertNotIn('mcp.json',z.namelist());self.assertNotIn('skills',root);self.assertNotIn('mcpServers',overlay)
         self.assertEqual(root['extensions']['com.openai']['apps'],overlay['apps']);self.assertEqual(root['description'],overlay['description']);self.assertEqual(overlay['interface']['category'],'Other');self.assertEqual(overlay['interface']['capabilities'],[]);self.assertEqual(overlay['keywords'],[]);self.assertIsNone(overlay['interface']['defaultPrompt'])
     self.assertEqual(p.zip_bytes(files),p.zip_bytes(p.entries(value,icon())))
@@ -40,15 +40,15 @@ class ConnectOnlyTests(unittest.TestCase):
     for k in p.FLAGS:
         for bad in (False,'true',1):
             with self.subTest(k=k),self.assertRaises(ValueError):self.verified_fixture(review(**{k:bad}))
-    for field,bad in [('profile_state','setup-pending'),('recipient_authentication_state','connected'),('user_oauth_consent_verified',True),('user_oauth_consent_verified',0),('user_oauth_consent_verified','false'),('repository','fictional/other'),('package_format','old-3-member'),('slug','firepoint'),('sidebar_entrypoint','thread'),('scopes',['offline_access']),('scopes',['waypoint.mcp.read']),('scopes',['fictional.read']),('scopes',['repo.read']),('scopes',['fictional.read','fictional.write']),('resource','https://different.invalid/mcp')]:
+    for field,bad in [('profile_state','setup-pending'),('recipient_authentication_state','connected'),('user_oauth_consent_verified',True),('user_oauth_consent_verified',0),('user_oauth_consent_verified','false'),('repository','fictional/other'),('package_format','old-3-member'),('slug','firepoint'),('sidebar_entrypoint','thread'),('sidebar_tool_name','life_os.read'),('sidebar_tool_name','other.open'),('scopes',['offline_access']),('scopes',['waypoint.mcp.read']),('scopes',['fictional.read']),('scopes',['repo.read']),('scopes',['fictional.read','fictional.write']),('resource','https://different.invalid/mcp')]:
         with self.subTest(field=field),self.assertRaises(ValueError):self.verified_fixture(review(**{field:bad}))
  def test_old_receipt_extra_field_and_stale_reviews_refused(self):
-    for v in ({k:x for k,x in review().items() if k!='connect_action_available_reviewed'},{k:x for k,x in review().items() if k!='user_oauth_consent_verified'},review(oauth_connection_verified=True),review(reviewed_at_utc=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=91)).strftime('%Y-%m-%dT%H:%M:%SZ'))):
+    for v in ({k:x for k,x in review().items() if k!='connect_action_available_reviewed'},{k:x for k,x in review().items() if k!='user_oauth_consent_verified'},{k:x for k,x in review().items() if k!='sidebar_tool_name'},review(oauth_connection_verified=True),review(reviewed_at_utc=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=91)).strftime('%Y-%m-%dT%H:%M:%SZ'))):
         with self.assertRaises(ValueError):self.verified_fixture(v)
  def test_four_member_hash_binding_and_icon_rights(self):
     value=self.verified_fixture(review());files=p.entries(value,icon());h=p.reviewed_digest(value,files)
     for name in files:self.assertNotEqual(h,p.reviewed_digest(value,{**files,name:files[name]+b'fixture drift'}))
-    for field in ('repository','app_id','icon_sha256','reviewed_at_utc'):
+    for field in ('repository','app_id','icon_sha256','reviewed_at_utc','sidebar_tool_name','sidebar_resource_uri','sidebar_entrypoint'):
         self.assertNotEqual(h,p.reviewed_digest({**value,field:'fictional differ'},files))
     with self.assertRaises(ValueError):p.approved_icon(icon(),p.sha(b'wrong'))
  def test_icon_reject_text_metadata_or_invalid_pixel_stream(self):
@@ -57,6 +57,8 @@ class ConnectOnlyTests(unittest.TestCase):
     raw=icon()[:-1]
     with self.assertRaises(ValueError):p.approved_icon(raw,p.sha(raw))
     self.assertEqual(p.approved_icon(icon(),p.sha(icon())),icon())
+    undersized=icon(edge=32)
+    with self.assertRaises(ValueError):p.approved_icon(undersized,p.sha(undersized))
  def test_owner_local_ci_and_private_boundary_before_receipt(self):
     for k in ('CI','GITHUB_ACTIONS','GITHUB_WORKSPACE','RUNNER_TEMP','GITHUB_REPOSITORY'):
         with self.subTest(k=k),self.assertRaises(ValueError):p.forbid_ci({k:''})
