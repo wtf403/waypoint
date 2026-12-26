@@ -1917,7 +1917,7 @@ final class AppModel: ObservableObject {
     /// `repo.habitualMidsleepSec()` is an async whole-history store read, but the battery hook runs
     /// synchronously on the BLE callback, so the value is kept warm here instead. nil = cold-start
     /// (< `SleepStageTotals.habitualMinDays` nights) → `BatteryEstimator.bedtimeAlert` stays silent.
-    private var habitualMidsleepCache: Int? = nil
+    private(set) var habitualMidsleepCache: Int? = nil
     private var habitualMidsleepCachedAt: Date? = nil
 
     /// Refresh the cached habitual midsleep, at most hourly. The learner reads the full sleep history

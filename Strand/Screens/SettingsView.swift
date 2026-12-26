@@ -119,6 +119,10 @@ struct SettingsView: View {
     @AppStorage(UnitPrefs.hrvWindowKey) private var hrvWindowRaw = HrvWindow.whole.rawValue
     // Live-HR Live Activity (Lock Screen + Dynamic Island), iOS only (#336). Default on.
     @AppStorage(UnitPrefs.liveActivityKey) private var liveActivityEnabled = true
+    @AppStorage(LiveEnergy.enabledKey) private var liveEnergyEnabled = false
+    @State private var energyRating = 50
+    @State private var energyCheckInMessage: LocalizedStringKey?
+    @State private var savingEnergyCheckIn = false
     // Strap-sync Live Activity, iOS only. Separate from the live-HR one on purpose. Default on.
     @AppStorage(UnitPrefs.syncLiveActivityKey) private var syncLiveActivityEnabled = true
     @AppStorage(UnitPrefs.liftLiveActivityKey) private var liftLiveActivityEnabled = true
@@ -1863,6 +1867,9 @@ struct SettingsView: View {
     @ViewBuilder private var experimentalCard: some View {
         liquidTodayCard
         liveSessionsCard
+        #if os(iOS)
+        liveEnergyCard
+        #endif
         // WHOOP 5/MG protocol research now lives in Test Centre. Everyday Settings no longer carries
         // a second copy; the persisted keys and reversible disable actions remain unchanged there.
         if showFiveMGControls || model.repo.activeDeviceIsOura { spo2CandidateCard }
@@ -1870,6 +1877,53 @@ struct SettingsView: View {
         sleepStagingCard
         rawSensorDiagnosticsCard
     }
+
+    #if os(iOS)
+    private var liveEnergyCard: some View {
+        SettingsSection(
+            icon: "battery.50percent",
+            title: "Estimated Energy",
+            blurb: "An experimental bar for the live heart rate notification. It starts with your main sleep and updates as daytime data arrives."
+        ) {
+            VStack(alignment: .leading, spacing: NoopMetrics.rowSpacing) {
+                liveNotificationSwitch("Show Estimated Energy", isOn: $liveEnergyEnabled,
+                                       detail: "Requires the live heart rate notification.")
+                if liveEnergyEnabled {
+                    Stepper(value: $energyRating, in: 0...100, step: 10) {
+                        Text("How energetic do you feel? \(energyRating)/100")
+                            .font(StrandFont.subhead)
+                    }
+                    NoopButton("Save energy check-in", systemImage: "checkmark", kind: .secondary) {
+                        savingEnergyCheckIn = true
+                        Task {
+                            let now = Date()
+                            _ = await LiveEnergy.shared.refresh(from: model, now: now)
+                            let saved = LiveEnergy.shared.record(energyRating, deviceId: model.repo.deviceId, now: now)
+                            energyCheckInMessage = saved
+                                ? "Check-in saved on this iPhone."
+                                : "A recent energy estimate is needed to save a check-in."
+                            savingEnergyCheckIn = false
+                        }
+                    }
+                    .disabled(savingEnergyCheckIn)
+                    if let energyCheckInMessage {
+                        Text(energyCheckInMessage)
+                            .font(StrandFont.caption)
+                            .foregroundStyle(StrandPalette.textSecondary)
+                    }
+                    Text("Check-ins saved: \(LiveEnergy.shared.checkInCount)")
+                        .font(StrandFont.caption)
+                        .foregroundStyle(StrandPalette.textSecondary)
+                    if LiveEnergy.shared.isCalibrated {
+                        Text("Personal calibration active")
+                            .font(StrandFont.caption)
+                            .foregroundStyle(StrandPalette.textSecondary)
+                    }
+                }
+            }
+        }
+    }
+    #endif
 
     /// Opt-in liquid Today redesign (default ON in this build). Off falls back to the
     /// classic dashboard immediately, no rebuild. Same data either way.

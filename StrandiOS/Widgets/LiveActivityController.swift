@@ -57,17 +57,21 @@ final class LiveActivityController {
         // nothing, so the banner kept the last number until iOS's stale date drew the dash.
         LiveHRBannerInputs.settled([model.live.$heartRate.map { _ in () }.eraseToAnyPublisher(),
                                     model.live.$connected.map { _ in () }.eraseToAnyPublisher(),
-                                    model.$bpm.map { _ in () }.eraseToAnyPublisher()])
+                                    model.$bpm.map { _ in () }.eraseToAnyPublisher(),
+                                    model.repo.$refreshSeq.map { _ in () }.eraseToAnyPublisher()])
             .sink { [weak self] in self?.refreshBanner() }
             .store(in: &cancellables)
         // The switch is the one way to be rid of the banner, so it acts at once — not at the next heart-rate tick,
         // which a strap off the wrist may not send for hours.
         NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: DispatchQueue.main)
-            .map { _ in UnitPrefs.liveActivityEnabled() }
-            .prepend(UnitPrefs.liveActivityEnabled())
+            .map { _ in [UnitPrefs.liveActivityEnabled(), LiveEnergy.isEnabled] }
+            .prepend([UnitPrefs.liveActivityEnabled(), LiveEnergy.isEnabled])
             .removeDuplicates()
             .dropFirst()
+            .sink { [weak self] _ in self?.refreshBanner() }
+            .store(in: &cancellables)
+        NotificationCenter.default.publisher(for: LiveEnergy.checkInDidChange)
             .sink { [weak self] _ in self?.refreshBanner() }
             .store(in: &cancellables)
     }
@@ -82,14 +86,27 @@ final class LiveActivityController {
     /// #911: recovery and effort come from the SAME shared `Repository.widgetAnchor` the widget and the watch use, so
     /// the banner cannot name a different day at the rollover; memoized, because this runs on every heart-rate tick
     /// (re-deriving it once scanned the whole history, #1051).
-    private func refreshBanner(appActive: Bool? = nil) {
+    private func refreshBanner(appActive: Bool? = nil, refreshEnergy: Bool = true) {
         guard let model else { return }
+        let now = Date()
         let connected = model.live.connected
-        let day = model.repo.cachedWidgetAnchor()
+        let source = model.repo.deviceId
+        let showsEnergy = LiveEnergy.isEnabled
+        if refreshEnergy, showsEnergy, UnitPrefs.liveActivityEnabled(),
+           !standsAside(), connected || activity != nil,
+           LiveEnergy.shared.needsRefresh(deviceId: source, revision: model.repo.refreshSeq, now: now) {
+            Task { [weak self] in
+                if await LiveEnergy.shared.refresh(from: model, now: now) {
+                    self?.refreshBanner(refreshEnergy: false)
+                }
+            }
+        }
+        let day = model.repo.cachedWidgetAnchor(now: now)
         update(bpm: connected ? (model.bpm ?? model.live.heartRate) : nil,
                recovery: day?.recovery.map { Int($0.rounded()) }, connected: connected, standsAside: standsAside(),
                appActive: appActive ?? (UIApplication.shared.applicationState == .active),
-               effort: day?.strain.map { Int($0.rounded()) })
+               effort: day?.strain.map { Int($0.rounded()) }, showsEnergy: showsEnergy,
+               energy: showsEnergy ? LiveEnergy.shared.readingForBanner(deviceId: source) : nil, now: now)
     }
 
     /// Drive the activity from the latest live values (`LiveHRBannerLifecycle` decides start / push / end). Starts
@@ -99,7 +116,7 @@ final class LiveActivityController {
     /// (`standsAside`). Pushed when what it shows changes, and often enough to stay fresh (`LiveHRBannerPushPolicy`,
     /// `staleAfter`).
     private func update(bpm: Int?, recovery: Int?, connected: Bool, standsAside: Bool, appActive: Bool,
-                        effort: Int?) {
+                        effort: Int?, showsEnergy: Bool, energy: NOOPActivityAttributes.Energy?, now: Date) {
         guard authInfo.areActivitiesEnabled else { return }
 
         // A banner iOS ended (after about eight hours) or the user swiped away is gone: forget it, so the next time
@@ -130,7 +147,6 @@ final class LiveActivityController {
         }
 
         // The switch (#336) and the gym banner on screen end it; nothing that passes does (`LiveHRBannerLifecycle`).
-        let now = Date()
         let switchOn = UnitPrefs.liveActivityEnabled()
         let age = startedAt.map { now.timeIntervalSince($0) }
         let step = LiveHRBannerLifecycle.step(
@@ -151,7 +167,8 @@ final class LiveActivityController {
         // left a fabricated "live" HR standing). No timed end: a timer in a suspended app fires at its next wake,
         // which is typically the strap coming back — exactly when the banner should stay.
         let state = NOOPActivityAttributes.ContentState(bpm: connected ? bpm : nil, recovery: recovery,
-                                                        bonded: connected, effort: effort)
+                                                        bonded: connected, effort: effort,
+                                                        showsEnergy: showsEnergy, energy: energy)
 
         if step == .renew, activity != nil {
             // The fresh banner first, then the old one goes, so the Lock Screen is never without one; if iOS refuses
@@ -164,7 +181,9 @@ final class LiveActivityController {
         } else if let activity {
             // The number giving way to the dash (the strap off the wrist, the link dropping) is pushed at once: no
             // tick follows it, so a push skipped for spacing would leave the last number standing.
-            guard LiveHRBannerPushPolicy.due(shown: shownState, next: state, reading: \.bpm,
+            guard shownState?.showsEnergy != state.showsEnergy
+                    || (state.bpm == nil && shownState?.energy != state.energy)
+                    || LiveHRBannerPushPolicy.due(shown: shownState, next: state, reading: \.bpm,
                                              sinceLastPush: now.timeIntervalSince(lastPush),
                                              staleAfter: Self.staleAfter) else { return }
             if let shown = shownState, (shown.bpm == nil) != (state.bpm == nil) { logReading(state) }

@@ -1340,6 +1340,23 @@ final class Repository: ObservableObject {
         return nil
     }
 
+    #if os(iOS)
+    func observedWalkingHours(from: Int, to: Int, offset: Int, ticksPerStep: Double) async -> Set<Int> {
+        guard let store = await ensureStore() else { return [] }
+        for id in importedReadIds {
+            let samples = (try? await store.stepSamples(deviceId: id, from: from, to: to, limit: 200_000)) ?? []
+            guard samples.contains(where: { $0.activityClass != nil }) else { continue }
+            let byHour = Dictionary(grouping: samples) { ($0.ts + offset) / 3600 }
+            return Set(byHour.compactMap { hour, samples in
+                guard samples.contains(where: { $0.activityClass != nil }) else { return nil }
+                let steps = Double(StepsCounter.stepsInWindow(samples) ?? 0) / max(0.5, ticksPerStep)
+                return steps >= 300 ? hour : nil
+            })
+        }
+        return []
+    }
+    #endif
+
     /// Pure pick of the latest classed activity across the union's per-id step lists: the non-nil
     /// `activityClass` on the sample with the greatest ts, resolving a ts tie in favour of the FIRST list (the
     /// active strap, mirroring the union's active-wins rule). Static + pure so it's unit-testable without a

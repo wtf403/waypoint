@@ -16,26 +16,10 @@ struct NOOPLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: NOOPActivityAttributes.self) { context in
             // Lock Screen / banner presentation.
-            HStack(spacing: 14) {
-                Image(systemName: "waveform.path.ecg")
-                    .font(.title2)
-                    .foregroundStyle(StrandPalette.statusCritical)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(context.attributes.title)
-                        .font(.caption).foregroundStyle(StrandPalette.textSecondary)
-                    Text("\(Self.shownBpm(context).map(String.init) ?? "–") bpm")
-                        .font(.system(size: 26, weight: .bold, design: .rounded))
-                        .foregroundStyle(StrandPalette.textPrimary)
-                }
-                Spacer()
-                // Charge + Effort (#446) on the banner, mirroring the Dynamic Island expanded stats.
-                HStack(spacing: 12) {
-                    if let r = context.state.recovery {
-                        bannerStat(label: "Charge", value: "\(r)%")
-                    }
-                    if let e = context.state.effort {
-                        bannerStat(label: "Effort", value: "\(e)")
-                    }
+            VStack(alignment: .leading, spacing: NoopMetrics.space3) {
+                bannerHeader(context)
+                if context.state.showsEnergy == true {
+                    energyBar(context.state.energy)
                 }
             }
             .padding()
@@ -48,7 +32,6 @@ struct NOOPLiveActivity: Widget {
                         .foregroundStyle(StrandPalette.statusCritical)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    // Charge + Effort (#446) — one more stat alongside the leading live HR.
                     HStack(spacing: 10) {
                         if let r = context.state.recovery {
                             statColumn(label: "Charge", value: "\(r)%")
@@ -59,7 +42,11 @@ struct NOOPLiveActivity: Widget {
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text(context.attributes.title).font(.caption).foregroundStyle(.secondary)
+                    if context.state.showsEnergy == true {
+                        energyBar(context.state.energy)
+                    } else {
+                        Text(context.attributes.title).font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             } compactLeading: {
                 Image(systemName: "heart.fill").foregroundStyle(StrandPalette.statusCritical)
@@ -69,6 +56,55 @@ struct NOOPLiveActivity: Widget {
                 Image(systemName: "heart.fill").foregroundStyle(StrandPalette.statusCritical)
             }
         }
+    }
+
+    private func bannerHeader(_ context: ActivityViewContext<NOOPActivityAttributes>) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: "waveform.path.ecg")
+                .font(.title2)
+                .foregroundStyle(StrandPalette.statusCritical)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(context.attributes.title)
+                    .font(.caption).foregroundStyle(StrandPalette.textSecondary)
+                Text("\(Self.shownBpm(context).map(String.init) ?? "–") bpm")
+                    .font(.system(size: 26, weight: .bold, design: .rounded))
+                    .foregroundStyle(StrandPalette.textPrimary)
+            }
+            Spacer()
+            HStack(spacing: 12) {
+                if let r = context.state.recovery {
+                    bannerStat(label: "Charge", value: "\(r)%")
+                }
+                if let e = context.state.effort {
+                    bannerStat(label: "Effort", value: "\(e)")
+                }
+            }
+        }
+    }
+
+    private func energyBar(_ energy: NOOPActivityAttributes.Energy?) -> some View {
+        VStack(alignment: .leading, spacing: NoopMetrics.space1) {
+            if let energy {
+                HStack {
+                    Text("Estimated Energy")
+                    Spacer()
+                    Text(Double(energy.level) / 100, format: .percent)
+                }
+                .foregroundStyle(StrandPalette.textPrimary)
+                ProgressView(value: Double(energy.level), total: 100)
+                    .tint(StrandPalette.accent)
+                    .accessibilityHidden(true)
+                Text("Updated \(energy.updated, format: .dateTime.weekday(.abbreviated).hour().minute())")
+                    .foregroundStyle(StrandPalette.textSecondary)
+            } else {
+                Text("Estimated Energy")
+                    .foregroundStyle(StrandPalette.textPrimary)
+                Text("Waiting for sleep and recovery data")
+                    .foregroundStyle(StrandPalette.textSecondary)
+            }
+        }
+        .font(StrandFont.caption)
+        .accessibilityElement(children: .combine)
     }
 }
 

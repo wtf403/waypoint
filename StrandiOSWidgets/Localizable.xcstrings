@@ -1,0 +1,39 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Estimated Energy": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Geschätzte Energie"}},
+      "es": {"stringUnit":{"state":"translated","value":"Energía estimada"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Énergie estimée"}},
+      "it": {"stringUnit":{"state":"translated","value":"Energia stimata"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Szacowana energia"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Energia estimada"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Оценка энергии"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"精力估计"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"精力估計"}}
+    }},
+    "Updated %@": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Aktualisiert %@"}},
+      "es": {"stringUnit":{"state":"translated","value":"Actualizado %@"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Mis à jour %@"}},
+      "it": {"stringUnit":{"state":"translated","value":"Aggiornato %@"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Zaktualizowano %@"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Atualizado %@"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Обновлено %@"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"更新于 %@"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"更新於 %@"}}
+    }},
+    "Waiting for sleep and recovery data": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Warte auf Schlaf- und Erholungsdaten"}},
+      "es": {"stringUnit":{"state":"translated","value":"Esperando datos de sueño y recuperación"}},
+      "fr": {"stringUnit":{"state":"translated","value":"En attente des données de sommeil et de récupération"}},
+      "it": {"stringUnit":{"state":"translated","value":"In attesa dei dati di sonno e recupero"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Oczekiwanie na dane o śnie i regeneracji"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"A aguardar dados de sono e recuperação"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Ожидание данных о сне и восстановлении"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"等待睡眠和恢复数据"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"等待睡眠和恢復資料"}}
+    }}
+  },
+  "version": "1.0"
+}

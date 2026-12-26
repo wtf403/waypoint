@@ -371,6 +371,7 @@ zone-tinted HR dot + a compact recovery/HR/battery popover), wired in
 - A **Home Screen widget** / **Lock Screen widget** (WidgetKit) showing recovery,
   live/last HR, and battery — the natural iOS analogue of the menu-bar glance.
 - A **Live Activity** (ActivityKit) during an active workout or live HR session.
+- **Estimated Energy** is available under Settings → Advanced when Live heart rate notifications are enabled. The opt-in bar appears on the Lock Screen and in the expanded Dynamic Island. It starts from Charge after main sleep, caps the refill by sleep adequacy, and updates from banked exertion or quiet stress. The timestamp is the latest contributing data. Optional check-ins stay on the iPhone. A bounded personal adjustment is applied only when later check-ins improve on morning Charge and usual energy at that time of day. This experiment is specific to the iOS Live Activity and has no Android or backup data contract.
 - The popover's content (`RecoveryRing`, `StatePill`, the stats row) is already
   built from `StrandDesign` components and can be reused inside the widget views.
 

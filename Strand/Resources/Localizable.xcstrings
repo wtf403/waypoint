@@ -1,6 +1,127 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Estimated Energy": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Geschätzte Energie"}},
+      "es": {"stringUnit":{"state":"translated","value":"Energía estimada"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Énergie estimée"}},
+      "it": {"stringUnit":{"state":"translated","value":"Energia stimata"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Szacowana energia"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Energia estimada"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Оценка энергии"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"精力估计"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"精力估計"}}
+    }},
+    "Waiting for sleep and recovery data": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Warte auf Schlaf- und Erholungsdaten"}},
+      "es": {"stringUnit":{"state":"translated","value":"Esperando datos de sueño y recuperación"}},
+      "fr": {"stringUnit":{"state":"translated","value":"En attente des données de sommeil et de récupération"}},
+      "it": {"stringUnit":{"state":"translated","value":"In attesa dei dati di sonno e recupero"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Oczekiwanie na dane o śnie i regeneracji"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"A aguardar dados de sono e recuperação"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Ожидание данных о сне и восстановлении"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"等待睡眠和恢复数据"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"等待睡眠和恢復資料"}}
+    }},
+    "An experimental bar for the live heart rate notification. It starts with your main sleep and updates as daytime data arrives.": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Ein experimenteller Balken für die Live-Herzfrequenz. Er beginnt nach deinem Hauptschlaf und wird mit neuen Tagesdaten aktualisiert."}},
+      "es": {"stringUnit":{"state":"translated","value":"Barra experimental para el aviso de pulso en directo. Se inicia tras tu sueño principal y se actualiza con los datos del día."}},
+      "fr": {"stringUnit":{"state":"translated","value":"Une barre expérimentale pour la notification de fréquence cardiaque en direct. Elle démarre après votre sommeil principal et s’actualise au fil de la journée."}},
+      "it": {"stringUnit":{"state":"translated","value":"Una barra sperimentale per la notifica della frequenza cardiaca in tempo reale. Si avvia dopo il sonno principale e si aggiorna con i dati della giornata."}},
+      "pl": {"stringUnit":{"state":"translated","value":"Eksperymentalny pasek w powiadomieniu o tętnie na żywo. Pojawia się po głównym śnie i aktualizuje wraz z danymi z dnia."}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Uma barra experimental na notificação de frequência cardíaca em direto. Começa após o sono principal e é atualizada com os dados do dia."}},
+      "ru": {"stringUnit":{"state":"translated","value":"Экспериментальный индикатор в уведомлении о пульсе. Он появляется после основного сна и обновляется по мере поступления данных за день."}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"实时心率通知中的实验性进度条。在主要睡眠结束后显示，并随白天数据更新。"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"即時心率通知中的實驗性進度條。在主要睡眠結束後顯示，並隨白天資料更新。"}}
+    }},
+    "Show Estimated Energy": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Geschätzte Energie anzeigen"}},
+      "es": {"stringUnit":{"state":"translated","value":"Mostrar energía estimada"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Afficher l’énergie estimée"}},
+      "it": {"stringUnit":{"state":"translated","value":"Mostra l’energia stimata"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Pokaż szacowaną energię"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Mostrar energia estimada"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Показывать оценку энергии"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"显示精力估计"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"顯示精力估計"}}
+    }},
+    "Requires the live heart rate notification.": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Die Live-Herzfrequenz-Mitteilung muss aktiviert sein."}},
+      "es": {"stringUnit":{"state":"translated","value":"Requiere el aviso de pulso en directo."}},
+      "fr": {"stringUnit":{"state":"translated","value":"Nécessite la notification de fréquence cardiaque en direct."}},
+      "it": {"stringUnit":{"state":"translated","value":"Richiede la notifica della frequenza cardiaca in tempo reale."}},
+      "pl": {"stringUnit":{"state":"translated","value":"Wymaga powiadomienia o tętnie na żywo."}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Requer a notificação de frequência cardíaca em direto."}},
+      "ru": {"stringUnit":{"state":"translated","value":"Требуется уведомление о пульсе в реальном времени."}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"需要启用实时心率通知。"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"需要啟用即時心率通知。"}}
+    }},
+    "How energetic do you feel? %lld/100": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Wie energiegeladen fühlst du dich? %lld/100"}},
+      "es": {"stringUnit":{"state":"translated","value":"¿Cuánta energía sientes? %lld/100"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Quel est votre niveau d’énergie ? %lld/100"}},
+      "it": {"stringUnit":{"state":"translated","value":"Quanta energia senti di avere? %lld/100"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Ile masz teraz energii? %lld/100"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Quanta energia sentes? %lld/100"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Сколько у вас сейчас энергии? %lld/100"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"你现在感觉有多少精力？%lld/100"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"你現在感覺有多少精力？%lld/100"}}
+    }},
+    "Save energy check-in": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Energieeinschätzung speichern"}},
+      "es": {"stringUnit":{"state":"translated","value":"Guardar valoración de energía"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Enregistrer mon niveau d’énergie"}},
+      "it": {"stringUnit":{"state":"translated","value":"Salva la valutazione dell’energia"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Zapisz ocenę energii"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Guardar avaliação de energia"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Сохранить оценку энергии"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"保存精力自评"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"儲存精力自評"}}
+    }},
+    "Check-in saved on this iPhone.": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Einschätzung auf diesem iPhone gespeichert."}},
+      "es": {"stringUnit":{"state":"translated","value":"Valoración guardada en este iPhone."}},
+      "fr": {"stringUnit":{"state":"translated","value":"Évaluation enregistrée sur cet iPhone."}},
+      "it": {"stringUnit":{"state":"translated","value":"Valutazione salvata su questo iPhone."}},
+      "pl": {"stringUnit":{"state":"translated","value":"Ocenę zapisano na tym iPhonie."}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Avaliação guardada neste iPhone."}},
+      "ru": {"stringUnit":{"state":"translated","value":"Оценка сохранена на этом iPhone."}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"自评已保存在此 iPhone 上。"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"自評已儲存在此 iPhone 上。"}}
+    }},
+    "A recent energy estimate is needed to save a check-in.": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Zum Speichern brauchst du eine aktuelle Energieschätzung."}},
+      "es": {"stringUnit":{"state":"translated","value":"Se necesita una estimación reciente para guardar la valoración."}},
+      "fr": {"stringUnit":{"state":"translated","value":"Une estimation récente est nécessaire pour enregistrer votre évaluation."}},
+      "it": {"stringUnit":{"state":"translated","value":"Per salvare la valutazione serve una stima recente dell’energia."}},
+      "pl": {"stringUnit":{"state":"translated","value":"Aby zapisać ocenę, potrzebne jest aktualne oszacowanie energii."}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"É necessária uma estimativa recente para guardar a avaliação."}},
+      "ru": {"stringUnit":{"state":"translated","value":"Для сохранения нужна недавняя оценка энергии."}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"保存自评需要近期的精力估计。"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"儲存自評需要近期的精力估計。"}}
+    }},
+    "Check-ins saved: %lld": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Gespeicherte Einschätzungen: %lld"}},
+      "es": {"stringUnit":{"state":"translated","value":"Valoraciones guardadas: %lld"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Évaluations enregistrées : %lld"}},
+      "it": {"stringUnit":{"state":"translated","value":"Valutazioni salvate: %lld"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Zapisane oceny: %lld"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Avaliações guardadas: %lld"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Сохранено оценок: %lld"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"已保存的自评：%lld"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"已儲存的自評：%lld"}}
+    }},
+    "Personal calibration active": {"localizations": {
+      "de": {"stringUnit":{"state":"translated","value":"Persönliche Kalibrierung aktiv"}},
+      "es": {"stringUnit":{"state":"translated","value":"Calibración personal activa"}},
+      "fr": {"stringUnit":{"state":"translated","value":"Étalonnage personnalisé actif"}},
+      "it": {"stringUnit":{"state":"translated","value":"Calibrazione personale attiva"}},
+      "pl": {"stringUnit":{"state":"translated","value":"Kalibracja osobista jest aktywna"}},
+      "pt-PT": {"stringUnit":{"state":"translated","value":"Calibração pessoal ativa"}},
+      "ru": {"stringUnit":{"state":"translated","value":"Персональная калибровка включена"}},
+      "zh-Hans": {"stringUnit":{"state":"translated","value":"个性化校准已启用"}},
+      "zh-Hant": {"stringUnit":{"state":"translated","value":"個人化校準已啟用"}}
+    }},
     "Move, relative to tonight": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Move, relative to tonight"}}, "de": {"stringUnit": {"state": "translated", "value": "Bewegung, relativ zu dieser Nacht"}}, "es": {"stringUnit": {"state": "translated", "value": "Movimiento, en relación con esta noche"}}, "fr": {"stringUnit": {"state": "translated", "value": "Mouvement, par rapport à cette nuit"}}, "it": {"stringUnit": {"state": "translated", "value": "Movimento, rispetto a questa notte"}}, "pl": {"stringUnit": {"state": "translated", "value": "Ruch, w odniesieniu do tej nocy"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Movimento, em relação a esta noite"}}, "ru": {"stringUnit": {"state": "translated", "value": "Движение, относительно этой ночи"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "活动，相对于今晚"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "活動，相對於今晚"}}}},
     "Route and GPS distance, without the heart-rate and calorie summary": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Route and GPS distance, without the heart-rate and calorie summary"}}, "de": {"stringUnit": {"state": "translated", "value": "Route und GPS-Distanz, ohne die Herzfrequenz- und Kalorienübersicht"}}, "es": {"stringUnit": {"state": "translated", "value": "Ruta y distancia GPS, sin el resumen de frecuencia cardiaca y calorías"}}, "fr": {"stringUnit": {"state": "translated", "value": "Itinéraire et distance GPS, sans le récapitulatif de fréquence cardiaque et de calories"}}, "it": {"stringUnit": {"state": "translated", "value": "Percorso e distanza GPS, senza il riepilogo di frequenza cardiaca e calorie"}}, "pl": {"stringUnit": {"state": "translated", "value": "Trasa i dystans GPS, bez podsumowania tętna i kalorii"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Rota e distância GPS, sem o resumo de frequência cardíaca e calorias"}}, "ru": {"stringUnit": {"state": "translated", "value": "Маршрут и GPS-дистанция, без сводки пульса и калорий"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "路线和 GPS 距离，不含心率和卡路里摘要"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "路線和 GPS 距離，不含心率和卡路里摘要"}}}},
     "Export Workout Route": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Export Workout Route"}}, "de": {"stringUnit": {"state": "translated", "value": "Trainingsroute exportieren"}}, "es": {"stringUnit": {"state": "translated", "value": "Exportar ruta del entrenamiento"}}, "fr": {"stringUnit": {"state": "translated", "value": "Exporter l’itinéraire de la séance"}}, "it": {"stringUnit": {"state": "translated", "value": "Esporta il percorso dell’allenamento"}}, "pl": {"stringUnit": {"state": "translated", "value": "Eksportuj trasę treningu"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Exportar rota do treino"}}, "ru": {"stringUnit": {"state": "translated", "value": "Экспортировать маршрут тренировки"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "导出运动路线"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "匯出運動路線"}}}},
