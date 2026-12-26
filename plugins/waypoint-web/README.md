@@ -48,9 +48,12 @@ Official documentation: https://developers.openai.com/plugins/build/plugins
 and https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx .
 The public submission route and existing-account private wrapper are distinct.
 
-See docs/OWNER_LOCAL_PACKAGING.md for the separate owner-local offline helper.
-It is forbidden in CI, uses only an explicitly approved external private receipt,
-and never writes account-bound output inside a Git worktree.
+See docs/OWNER_LOCAL_PACKAGING.md for two separate owner-local offline helpers:
+registered-app wrapper for the verified existing web/account connection, and
+a minimal fixed-HTTPS direct remote package that may be Desktop only. Both
+are forbidden in CI, require explicitly approved external private receipts,
+and never write account-bound output inside a Git worktree. No Store
+submission, private endpoint disclosure, or live install is implied.
 
 See SOURCE-PROVENANCE.md for applicable existing repository license, source
 ownership and dependency review boundaries. Do not publish new source outside
