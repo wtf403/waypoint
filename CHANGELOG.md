@@ -17,6 +17,10 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ---
 
+## Unreleased
+
+- 2026-12-26 00:24 UTC — Updated the iOS app icon with a full-bleed flame mascot. The opaque 1024 × 1024 asset uses the native iOS icon mask.
+
 ## 12.0.0: Today your way, heart rate any app can read, and Italian (all platforms)
 
 A major release about choice and about honesty. Today can be drawn two different ways, a WHOOP 4.0 can
