@@ -19,6 +19,8 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ## Unreleased
 
+- 2026-12-26 00:27 UTC — Added a source-only Waypoint Apple Auth overlay and isolated synthetic contract CI; verified owner-link responses remain pending until explicit approval. No NOOP runtime, live service, credentials, or release changed.
+
 - 2026-12-26 00:24 UTC — Updated the iOS app icon with a full-bleed flame mascot. The opaque 1024 × 1024 asset uses the native iOS icon mask.
 
 ## 12.0.0: Today your way, heart rate any app can read, and Italian (all platforms)
