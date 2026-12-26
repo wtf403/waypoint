@@ -91,14 +91,22 @@ final class SyncLiveActivityController {
         end(activity, with: state(SyncActivityCopy.notStarted()))
     }
 
-    /// Foreground housekeeping: a "connecting" island from a shortcut whose sync never came is ended here
-    /// rather than left greyed on the Lock Screen. Called on the `.active` scene phase.
+    /// Reconcile orphaned progress after suspension or process termination. A connecting shortcut gets
+    /// its request window; a syncing activity with no running offload has no progress to report.
     func reconcile(live: LiveState) {
         adoptExisting()
-        guard let activity, !live.backfilling,
-              activity.content.state.phase == .connecting,
-              Date().timeIntervalSince(activity.content.state.startedAt) > Self.staleAfter else { return }
-        shortcutDidNotStart()
+        guard let activity, !live.backfilling else { return }
+        switch activity.content.state.phase {
+        case .connecting:
+            if Date().timeIntervalSince(activity.content.state.startedAt) > Self.staleAfter {
+                shortcutDidNotStart()
+            }
+        case .syncing:
+            live.append(log: "Sync activity: dismissed orphaned progress — no active offload")
+            end(activity, with: state(SyncActivityCopy.stale(chunks: activity.content.state.chunks)))
+        case .done, .interrupted:
+            break
+        }
     }
 
     // MARK: - Edges
@@ -124,7 +132,8 @@ final class SyncLiveActivityController {
     }
 
     private func syncEnded(_ live: LiveState) {
-        guard let activity else { return }
+        // A queued end from the previous session must not finish a newly started session.
+        guard !live.backfilling, let activity, activity.content.state.phase == .syncing else { return }
         let chunks = max(lastPushedChunks, live.syncChunksThisSession, 0)
         end(activity, with: state(SyncActivityCopy.final(lastSyncError: live.lastSyncError, chunks: chunks)))
     }
@@ -137,13 +146,18 @@ final class SyncLiveActivityController {
 
     private func state(_ line: SyncActivityCopy.Line) -> SyncActivityAttributes.ContentState {
         .init(phase: SyncActivityAttributes.Phase(rawValue: line.phase.rawValue) ?? .syncing,
-              chunks: line.chunks, startedAt: startedAt, status: line.status, detail: line.detail)
+              chunks: line.chunks, startedAt: startedAt, status: line.status, detail: line.detail,
+              staleStatus: SyncActivityCopy.stale(chunks: line.chunks).status)
     }
 
     /// Re-adopt an activity that outlived a previous process — the shortcut's "connecting" island can
     /// easily be older than the process that finishes the sync.
     private func adoptExisting() {
-        if activity == nil { activity = Activity<SyncActivityAttributes>.activities.first }
+        if activity == nil, let existing = Activity<SyncActivityAttributes>.activities.first {
+            activity = existing
+            startedAt = existing.content.state.startedAt
+            lastPushedChunks = existing.content.state.chunks
+        }
     }
 
     private func request(state: SyncActivityAttributes.ContentState) {

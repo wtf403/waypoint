@@ -44,4 +44,10 @@ enum SyncActivityCopy {
     static func notStarted() -> Line {
         Line(phase: .interrupted, chunks: 0, status: String(localized: "Sync didn't start"), detail: nil)
     }
+
+    /// Missing updates do not establish a transport failure or a successful sync.
+    static func stale(chunks: Int) -> Line {
+        Line(phase: .interrupted, chunks: chunks,
+             status: String(localized: "Open NOOP on your iPhone to sync"), detail: nil)
+    }
 }

@@ -38,4 +38,14 @@ final class SyncLiveActivityStateTests: XCTestCase {
         XCTAssertNotNil(SyncActivityCopy.syncing(chunks: 3, pagesBehind: 120).detail)
         XCTAssertNil(SyncActivityCopy.syncing(chunks: 3, pagesBehind: 0).detail)
     }
+
+    func testStaleProgressRequestsForegroundSyncWithoutClaimingAnOutcome() {
+        for chunks in [0, 12] {
+            let line = SyncActivityCopy.stale(chunks: chunks)
+            XCTAssertEqual(line.phase, .interrupted)
+            XCTAssertEqual(line.chunks, chunks)
+            XCTAssertEqual(line.status, String(localized: "Open NOOP on your iPhone to sync"))
+            XCTAssertNil(line.detail)
+        }
+    }
 }

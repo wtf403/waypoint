@@ -13,20 +13,20 @@ struct SyncLiveActivity: Widget {
         ActivityConfiguration(for: SyncActivityAttributes.self) { context in
             // Lock Screen / banner presentation.
             HStack(spacing: 14) {
-                syncGlyph(context.state.phase)
+                syncGlyph(context.isStale ? .interrupted : context.state.phase)
                     .font(.title2)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(context.attributes.title)
                         .font(.caption).foregroundStyle(StrandPalette.textSecondary)
-                    Text(context.state.status)
+                    Text(context.isStale ? (context.state.staleStatus ?? context.attributes.title) : context.state.status)
                         .font(.system(size: 20, weight: .bold, design: .rounded))
                         .foregroundStyle(StrandPalette.textPrimary)
-                    if let detail = context.state.detail {
+                    if !context.isStale, let detail = context.state.detail {
                         Text(detail).font(.caption2).foregroundStyle(StrandPalette.textSecondary)
                     }
                 }
                 Spacer()
-                if isActive(context.state.phase) {
+                if !context.isStale && isActive(context.state.phase) {
                     elapsed(since: context.state.startedAt)
                         .font(.system(.headline, design: .rounded).monospacedDigit())
                         .foregroundStyle(StrandPalette.textPrimary)
@@ -42,12 +42,14 @@ struct SyncLiveActivity: Widget {
             // The backlog detail and title live on the Lock Screen banner instead.
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label { Text(context.state.status) } icon: { syncGlyph(context.state.phase) }
+                    Label {
+                        Text(context.isStale ? (context.state.staleStatus ?? context.attributes.title) : context.state.status)
+                    } icon: { syncGlyph(context.isStale ? .interrupted : context.state.phase) }
                         .font(.subheadline)
                         .lineLimit(1)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if isActive(context.state.phase) {
+                    if !context.isStale && isActive(context.state.phase) {
                         elapsed(since: context.state.startedAt)
                             .font(.system(.subheadline, design: .rounded).monospacedDigit())
                     }
@@ -55,15 +57,15 @@ struct SyncLiveActivity: Widget {
             } compactLeading: {
                 // Same footprint as the live-HR island's heart: one symbol, no label, so the compact pill
                 // stays as narrow as that one does.
-                syncGlyph(context.state.phase)
+                syncGlyph(context.isStale ? .interrupted : context.state.phase)
             } compactTrailing: {
                 // "…" while connecting and until the first chunk lands; then the chunk count, the only
                 // live number a sync has. Never "0", so the island never claims progress the strap has
                 // not made.
-                Text(context.state.chunks > 0 ? "\(context.state.chunks)" : "…")
+                Text(!context.isStale && context.state.chunks > 0 ? "\(context.state.chunks)" : "…")
                     .monospacedDigit()
             } minimal: {
-                syncGlyph(context.state.phase)
+                syncGlyph(context.isStale ? .interrupted : context.state.phase)
             }
         }
     }

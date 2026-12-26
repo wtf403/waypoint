@@ -35,13 +35,18 @@ public struct SyncActivityAttributes: ActivityAttributes {
         public var status: String
         /// "120 pages behind at connect", when known. Nil otherwise.
         public var detail: String?
+        /// App-localized fallback when iOS has received no fresh progress before the stale date.
+        /// Optional so activities created by older builds still decode after an update.
+        public var staleStatus: String?
 
-        public init(phase: Phase, chunks: Int, startedAt: Date, status: String, detail: String?) {
+        public init(phase: Phase, chunks: Int, startedAt: Date, status: String, detail: String?,
+                    staleStatus: String? = nil) {
             self.phase = phase
             self.chunks = chunks
             self.startedAt = startedAt
             self.status = status
             self.detail = detail
+            self.staleStatus = staleStatus
         }
     }
 
