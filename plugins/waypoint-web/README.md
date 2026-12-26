@@ -48,12 +48,21 @@ Official documentation: https://developers.openai.com/plugins/build/plugins
 and https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx .
 The public submission route and existing-account private wrapper are distinct.
 
-See docs/OWNER_LOCAL_PACKAGING.md for two separate owner-local offline helpers:
-registered-app wrapper for the verified existing web/account connection, and
-a minimal fixed-HTTPS direct remote package that may be Desktop only. Both
+See docs/OWNER_LOCAL_PACKAGING.md for two separate owner-local offline helpers.
+The primary web/iPhone/sidebar route is the actual eligible registered-app
+wrapper with its hosted responsive MCP Apps resource and documented global
+sidebar entrypoint. An install-first registered candidate requires that real
+current app/profile, but waits for recipient OAuth after installation. The
+direct fixed-HTTPS remote package is only the fallback and may be Desktop only. Both
 are forbidden in CI, require explicitly approved external private receipts,
-and never write account-bound output inside a Git worktree. No Store
-submission, private endpoint disclosure, or live install is implied.
+and never write account-bound output inside a Git worktree. The direct
+helper distinguishes the authenticated-review stage from an install-first
+candidate for a verified deployed profile (recipient OAuth pending), and
+an explicit setup-pending candidate for the genuinely approved intended
+CIMD profile (deployment and OAuth unverified). Neither pending stage is
+proof of successful import, web/iPhone availability or connection. Public
+Actions retains source only. No Store submission, private endpoint
+disclosure, or live install is implied.
 
 See SOURCE-PROVENANCE.md for applicable existing repository license, source
 ownership and dependency review boundaries. Do not publish new source outside

@@ -19,6 +19,8 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ## Unreleased
 
+- 2026-12-26 10:28 UTC — Separate install-first packaging from recipient OAuth and authenticated release: primary eligible registered web/iPhone/sidebar candidate and direct fallback (deployed-profile OAuth-pending or intended CIMD setup-pending), with exact receipt/ZIP binding, stage labels and isolated tests. Keep authenticated-review rules and public source-only CI unchanged; no actual provider profile, installer, registration, deployment or sign-in.
+
 - 2026-12-26 04:39 UTC — Add owner-local direct portable remote-MCP packaging source and synthetic tests (verified CIMD + PKCE preferred; verified protected non-anonymous DCR + PKCE fallback), separate from the existing private registered-app wrapper. Public CI still retains only source-review artifacts; no actual endpoint, account, credentials, Store submission, installation, hosted service or native runtime change.
 
 - 2026-12-26 03:58 UTC — Prepared an isolated optional Waypoint web client source-review scaffold and public-only synthetic validation workflow, including noninstallable source archive and separate owner-local packaging with verified receipt-only canonical endpoint and CI-marker rejection. No live registration, hosted server or native runtime change.

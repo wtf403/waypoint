@@ -18,3 +18,16 @@ synthetic isolated environment. No automatic registered-app archive on public
 CI, no real receipt or account mapping, no generated bundle artifact. Record
 actual substantive changes in the root CHANGELOG with UTC timestamp, distinguish
 source validation from release, and inspect triggers before a main push.
+
+Keep install-candidate preparation separate from recipient OAuth and
+authenticated release verification. Explicitly label intended but unverified
+provider setup and pending recipient sign-in; never infer real deployment,
+registration, scopes or successful import from manifest syntax. No actual
+owner-local candidate, receipt, provider URL or account-bound values in the
+public source, GitHub variables, logs or public Actions artifacts.
+Default to the actual eligible registered remote MCP app wrapper for web/iPhone
+and native global sidebar, with a responsive hosted MCP Apps resource. Direct
+portable MCP is only a fallback; no mobile eligibility inference. Recipients
+may authorize after import; registered candidate preparation still needs the
+actual current eligible app reference and reviewed host profile. No fake
+registration or local host imitation. Use the documented Apps SDK UI bridge.

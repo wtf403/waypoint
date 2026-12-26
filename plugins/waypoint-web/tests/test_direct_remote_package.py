@@ -1,5 +1,5 @@
 """Synthetic noninstallable in-memory fixtures only."""
-import datetime,io,json,sys,unittest,zipfile
+import datetime,hashlib,io,json,sys,tempfile,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
@@ -75,6 +75,80 @@ class DirectRemoteTests(unittest.TestCase):
             dcr=json.loads(z.read("mcp.json"))["mcpServers"]["waypoint"]["extensions"]["com.openai"]["auth"]
             self.assertEqual(dcr["client"],{"mode":"dcr"})
             self.assertEqual(dcr["registrationUrl"],fallback["registration_url"])
+
+    def test_separate_pending_receipts_never_assert_authenticated_release(self):
+        base={k:v for k,v in fictional().items() if k not in p.READY_FLAGS}
+        for stage,flags in ((p.AUTH_PENDING,p.PENDING_FLAGS),(p.SETUP_PENDING,p.SETUP_FLAGS)):
+            receipt={**base,**dict.fromkeys(flags,True),"review_stage":stage}
+            self.assertTrue(p.READY_FLAGS.isdisjoint(receipt))
+            with self.subTest(stage=stage),patch.object(p,"endpoint",return_value=True):
+                fields,digest=p.validate(receipt,with_digest=False,stage=stage)
+                self.assertEqual(p.validate({**receipt,"reviewed_fields_sha256":digest},stage=stage),(fields,digest))
+                with self.assertRaises(ValueError):p.validate(receipt,with_digest=False)
+                with self.assertRaises(ValueError):p.validate(fictional(),with_digest=False,stage=stage)
+                for change in ({"review_stage":p.READY},{"recipient_oauth_pending":False},
+                        {"oauth_secret":"not-permitted"},{"endpoint_read_oauth_verified":True},
+                        {"token_url":receipt["authorization_url"]},{"read_scope":"fixture:write"},
+                        {"client_mode":"provided"}):
+                    with self.assertRaises(ValueError):p.validate({**receipt,**change},with_digest=False,stage=stage)
+                for flag in flags:
+                    with self.assertRaises(ValueError):p.validate({**receipt,flag:False},with_digest=False,stage=stage)
+                with self.assertRaises(ValueError):p.validate({**receipt,"version":"0.1.2",
+                    "reviewed_fields_sha256":digest},stage=stage)
+            # The documented fixture host remains unpackageable without the
+            # explicit synthetic test stub; no actual output is produced.
+            with self.assertRaises(ValueError):p.validate(receipt,with_digest=False,stage=stage)
+
+    def test_pending_rendered_bytes_and_stage_specific_metadata(self):
+        base={k:v for k,v in fictional().items() if k not in p.READY_FLAGS}
+        self.assertEqual(p.review_digest(fictional()),hashlib.sha256(p.canonical(fictional())).hexdigest())
+        for stage,flags in ((p.AUTH_PENDING,p.PENDING_FLAGS),(p.SETUP_PENDING,p.SETUP_FLAGS)):
+            fields={**base,**dict.fromkeys(flags,True),"review_stage":stage}
+            data=p.package_bytes(fields,stage=stage)
+            self.assertEqual(data,p.package_bytes(fields,stage=stage))
+            digest=p.review_digest(fields,stage=stage)
+            self.assertNotEqual(digest,p.review_digest(fields,stage=stage,archive=data+b"fictional drift"))
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                self.assertEqual(z.namelist(),["mcp.json","plugin.json"])
+                self.assertIsNone(z.testzip())
+                manifest=json.loads(z.read("plugin.json"));mcp=json.loads(z.read("mcp.json"))
+                self.assertIn("pending",manifest["description"])
+                self.assertIn("OAuth",manifest["description"])
+                if stage==p.SETUP_PENDING:self.assertIn("endpoint availability is not verified",manifest["description"])
+                auth=mcp["mcpServers"]["waypoint"]["extensions"]["com.openai"]["auth"]
+                self.assertEqual(auth["type"],"oauth")
+                self.assertEqual(auth["client"],{"mode":"cimd"})
+                self.assertNotIn("registrationUrl",auth)
+                self.assertEqual(auth["baseScopes"],[fields["read_scope"]]);self.assertEqual(auth["defaultScopes"],[])
+        planned={**base,**dict.fromkeys(p.SETUP_FLAGS,True),"review_stage":p.SETUP_PENDING,
+                 "client_mode":"dcr","registration_url":"https://fixture.example.invalid/oauth/register",
+                 "protected_dcr_registration_verified":True}
+        with patch.object(p,"endpoint",return_value=True):
+            with self.assertRaises(ValueError):p.validate(planned,with_digest=False,stage=p.SETUP_PENDING)
+            deployed={**base,**dict.fromkeys(p.PENDING_FLAGS,True),"review_stage":p.AUTH_PENDING,
+                 "client_mode":"dcr","registration_url":"https://fixture.example.invalid/oauth/register",
+                 "protected_dcr_registration_verified":True}
+            p.validate(deployed,with_digest=False,stage=p.AUTH_PENDING)
+            with self.assertRaises(ValueError):p.validate({**deployed,"protected_dcr_registration_verified":False},
+                                                       with_digest=False,stage=p.AUTH_PENDING)
+
+    def test_pending_ci_guard_and_render_drift_no_candidate_on_disk(self):
+        for cli,stage,flags in (("--install-candidate",p.AUTH_PENDING,p.PENDING_FLAGS),
+                                 ("--setup-pending",p.SETUP_PENDING,p.SETUP_FLAGS)):
+            with patch.dict(p.os.environ,{"GITHUB_ACTIONS":""},clear=True),patch.object(p,"read_receipt") as read:
+                self.assertEqual(p.main([cli,"--reviewed-receipt","fictional","--review-hash"]),2)
+                read.assert_not_called()
+            fields={**{k:v for k,v in fictional().items() if k not in p.READY_FLAGS},
+                    **dict.fromkeys(flags,True),"review_stage":stage}
+            original=p.package_bytes(fields,stage=stage)
+            digest=p.review_digest(fields,stage=stage)
+            receipt={**fields,"reviewed_fields_sha256":digest}
+            with tempfile.TemporaryDirectory() as td,patch.dict(p.os.environ,{},clear=True), \
+                    patch.object(p,"endpoint",return_value=True),patch.object(p,"read_receipt",return_value=receipt), \
+                    patch.object(p,"private_directory",return_value=Path(td)), \
+                    patch.object(p,"package_bytes",side_effect=[original,original+b"fictional drift"]):
+                self.assertEqual(p.main([cli,"--reviewed-receipt","fictional","--private-output-dir",td]),2)
+                self.assertEqual(list(Path(td).iterdir()),[])
 
 
 if __name__=="__main__":unittest.main()
