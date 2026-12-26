@@ -1,0 +1,13 @@
+/* Profile-style, compact navigation using the host's semantic colors and SDK buttons. */
+.dashboard-shell.wp-shell {gap:24px;}
+.wp-shell .tabs {gap:2px;scrollbar-width:thin;scrollbar-color:var(--color-border-primary) transparent;}
+.wp-shell .tabs .nav-tab {flex:none;min-block-size:44px;min-inline-size:44px;padding-inline:10px;font-size:14px;border-radius:6px;font-weight:400;}
+.wp-shell .tabs .nav-tab[aria-pressed=true] {font-weight:600;color:var(--color-text-primary);background:transparent;}
+.wp-shell .tabs .nav-tab:focus-visible {outline-offset:-2px;}
+.wp-shell .wp-shell-retry {display:flex;justify-content:flex-end;margin-block:-10px -10px;}
+.wp-shell .wp-shell-retry-button {min-height:44px;min-width:44px;font-size:13px;}
+.wp-shell .wp-shell-closed {margin:0;}
+@media(max-width:600px) {
+ .dashboard-shell.wp-shell {gap:18px;}
+ .wp-shell .tabs .nav-tab {padding-inline:5px;font-size:13px;}
+}

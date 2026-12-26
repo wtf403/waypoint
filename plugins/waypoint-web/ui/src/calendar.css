@@ -1,0 +1,53 @@
+.wp-calendar {--calendar-accent:#7140b8; display:grid;gap:12px;min-width:0;}
+.wp-calendar-toolbar,.wp-calendar-viewbar,.wp-calendar-section-heading,.wp-calendar-source {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.wp-calendar-toolbar h2 {font-size:clamp(18px,5.45vw,26px);font-weight:600;line-height:1.25;}
+.wp-calendar-actions,.wp-calendar-modes {display:flex;gap:0;align-items:center;}
+.wp-calendar-actions button,.wp-calendar-viewbar button,.wp-calendar-source button {min-width:44px;min-height:44px;padding-inline:10px;}
+.wp-calendar-toolbar {margin-top:2px;}
+.wp-calendar-viewbar {border-bottom:1px solid var(--color-border-primary,#e5e5e5);margin-top:-6px;}
+.wp-calendar-modes button {border-radius:0;padding-inline:10px;border-bottom:2px solid transparent;}
+.wp-calendar-modes button[aria-pressed=true] {font-weight:600;color:var(--color-text-primary);background:none;border-bottom-color:var(--calendar-accent);}
+.wp-calendar-grid {display:grid;gap:3px;min-width:0;}
+.wp-calendar-weekdays,.wp-calendar-dates {display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:0;}
+.wp-calendar-weekdays span {text-align:center;font-size:12px;line-height:24px;color:var(--color-text-secondary);}
+.wp-calendar-date {display:flex;justify-content:center;align-items:center;min-width:44px;min-height:48px;padding:0;border-radius:8px;color:var(--color-text-primary);background:none;}
+.wp-calendar-date > span {display:grid;grid-template-rows:30px 6px;justify-items:center;align-content:center;gap:1px;}
+.wp-calendar-date[data-coverage=unknown],.wp-calendar-date[data-outside=true] {color:var(--color-text-secondary);}
+.wp-calendar-day-number {height:30px;width:30px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-weight:450;font-variant-numeric:tabular-nums;}
+.wp-calendar-date[aria-current=date] .wp-calendar-day-number {font-weight:650;color:var(--calendar-accent);}
+.wp-calendar-date[aria-pressed=true] {background:none;}
+.wp-calendar-date[aria-pressed=true] .wp-calendar-day-number {background:var(--calendar-accent);color:white;font-weight:600;}
+.wp-calendar-dot {width:5px;height:5px;border-radius:50%;background:transparent;}
+.wp-calendar-dot[data-has-event=true] {background:var(--calendar-accent);}
+.wp-calendar-agenda {border-top:1px solid var(--color-border-primary,#e5e5e5);padding-top:16px;min-width:0;}
+.wp-calendar-section-heading h3 {font-size:15px;font-weight:600;}
+.wp-calendar-events {list-style:none;padding:0;margin:4px 0 0;}
+.wp-calendar-event {display:grid;grid-template-columns:5px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:58px;padding-block:10px;border-bottom:1px solid var(--color-border-primary,#e5e5e5);}
+.wp-calendar-event:last-child {border-bottom:0;}
+.wp-calendar-event-marker {width:4px;height:28px;background:var(--calendar-accent);border-radius:4px;align-self:start;margin-top:3px;}
+.wp-calendar-event-marker[data-kind=task]{background:var(--color-text-secondary);}
+.wp-calendar-event-copy {display:grid;min-width:0;gap:3px;}
+.wp-calendar-event-title {font-size:15px;font-weight:500;overflow-wrap:anywhere;}
+.wp-calendar-event-time {font-size:12px;display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.wp-calendar-event-time span {display:none;}
+.wp-calendar-empty {margin:18px 0 8px;font-size:14px;}
+.wp-calendar-schedule {display:grid;gap:12px;}
+.wp-calendar-source {border-top:1px solid var(--color-border-primary,#e5e5e5);min-height:44px;flex-wrap:wrap;}
+.wp-calendar-source button {font-size:12px;}
+.dark .wp-calendar {--calendar-accent:#a881e5;}
+.dark .wp-calendar-date[aria-pressed=true] .wp-calendar-day-number {color:#17121d;}
+@media (max-width:350px){.wp-calendar-grid {margin-inline:-10px;}.wp-calendar-date {min-height:44px;}.wp-calendar-actions button{padding:0;}.wp-calendar-modes button{padding-inline:8px;}}
+
+/* Distinct read-only Cal.com lanes; all other dashboard styles stay intact. */
+.wp-calcom-source-card {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.wp-calcom-source-card h3,.wp-calcom-coverage h3 {font-size:15px;font-weight:600;}
+.wp-calcom-source-card button {min-height:44px;min-width:44px;flex:none;}
+.wp-calcom-coverage,.wp-calcom-lanes {display:grid;gap:10px;min-width:0;}
+.wp-calcom-sources {display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:6px;}
+.wp-calcom-chip {font-size:12px;border-radius:9px;padding:5px 8px;border:1px solid var(--color-border-primary);overflow-wrap:anywhere;}
+.wp-calcom-lane {min-width:0;border-top:1px solid var(--color-border-primary);padding:10px 0;}
+.wp-calcom-lane h4 {font-size:13px;font-weight:600;}
+.wp-calcom-empty {font-size:12px;line-height:1.4;margin:8px 0 3px;}
+.wp-calendar-event-marker[data-kind=busy]{background:var(--color-text-secondary);}
+.wp-calendar-event-marker[data-kind=schedule]{background:#308264;}
+.wp-calendar-event-marker[data-kind=booking]{background:var(--calendar-accent);}

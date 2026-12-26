@@ -1,0 +1,9 @@
+{
+  "kind": "waypoint-public-source-review",
+  "schemaVersion": 1,
+  "installableChatGPTPlugin": false,
+  "displayName": "Waypoint",
+  "registeredAppReference": null,
+  "remoteMcpRegistration": null,
+  "note": "This deliberately non-installable descriptor is for public source validation only."
+}

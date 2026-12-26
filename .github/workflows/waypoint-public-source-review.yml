@@ -1,0 +1,54 @@
+name: Waypoint public client source review (not installable)
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  source-review:
+    if: github.repository == 'wtf403/waypoint' && github.event.repository.private == false && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate exact committed public client source allowlist
+        run: python3 -B plugins/waypoint-web/scripts/public_source_review.py check-index --root .
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.4'
+      - name: Install pinned client dependencies without lifecycle scripts
+        working-directory: plugins/waypoint-web/ui
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate client contracts and transient bundle with no external network
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/waypoint-public-fixture"
+          # Only the ephemeral namespace setup runs elevated. Tests run as the
+          # original runner UID with no external interface and a clean env.
+          sudo -n unshare --net -- /bin/sh -ec '
+            /usr/sbin/ip link set lo up
+            exec /usr/bin/setpriv --reuid "$1" --regid "$2" --clear-groups --no-new-privs \
+              /usr/bin/env -i PATH="$3" HOME="$4" PYTHONDONTWRITEBYTECODE=1 \
+              /bin/sh "$5" "$4"
+          ' fixture "$(id -u)" "$(id -g)" "$PATH" "$RUNNER_TEMP/waypoint-public-fixture" "$GITHUB_WORKSPACE/plugins/waypoint-web/scripts/test_client_offline.sh"
+      - name: Build noninstallable source-review artifact from committed blobs only
+        run: python3 -B plugins/waypoint-web/scripts/public_source_review.py ci-source --output-dir "$RUNNER_TEMP/waypoint-public-review"
+      - name: Retain reviewed public source, not compiled UI or registered app archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-public-source-review-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/waypoint-public-review/waypoint-public-source-review-${{ github.sha }}.zip
+            ${{ runner.temp }}/waypoint-public-review/waypoint-public-source-review-${{ github.sha }}.zip.sha256
+          if-no-files-found: error
+          retention-days: 7

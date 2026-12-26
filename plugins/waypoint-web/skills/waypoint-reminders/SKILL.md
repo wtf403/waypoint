@@ -1,0 +1,14 @@
+---
+name: waypoint-reminders
+description: Review the requested selected-list reminders and task due dates from an explicitly verified, authorized reminders app, or prepare a reminder draft when disconnected. Use for reminders, not habit streaks, calendar bookings or unrelated reminder services.
+---
+
+# Reminders
+
+The Waypoint Reminders tab uses a read-only host view that does not itself connect a provider or grant write access. The standalone client defaults to disconnected and configures no reminder provider. Verify the intended user's actual installed and authorized provider and supported capability. Directory search is discovery only; other products are not substitutes. Never invent a registration, tool, service or connected state.
+
+1. Identify the requested selected list, period or reminder; resolve ambiguous due dates and the list's timezone. Use only authorized, explicit provider metadata to verify one actual account, its approved list scope and actual read capability. Discovery, an installed plugin alone, another account’s connection or an app label is not sufficient. Do not use private browser endpoints, unapproved files or HTTP access, credentials or arbitrary MCP tools to connect a source.
+2. Read only requested selected lists and projected fields (title, list title, recorded due date, completion and explicit parent relation). Do not infer completion, recurrence, nesting, coverage, counts or due dates from absence. Use the provider’s authoritative civil timezone and grouping; where unavailable, show unavailable. Do not request extra personal notes or identifiers. Keep aggregate and item snapshots separately fresh; stale data is not zero data.
+3. Use the existing browser/SDK view schema documented in [the native Reminders contract](../../docs/REMINDERS_PROVIDER_CONTRACT.md). The tab remains disconnected if no verified approved source, rather than displaying a demo or another provider’s results. A working read view is read-only; it does not expose mutation controls. For an explicit requested reminder operation when disconnected, offer the exact copyable draft, not a substitute ChatGPT automation or calendar event.
+4. If the actual separately approved provider later has a verified write operation, distinguish it from the read-only native view. Before adding, editing, completing or deleting, confirm the exact account/list, title, due time and timezone, recurrence and scope, using only the provider's supported action. Do not bulk delete or auto-complete inferred tasks. No writes are configured by this skill.
+5. Verify returned state after an actual authorized action. Report saved, completed or deleted only after provider confirmation; otherwise report blocked or unavailable. Do not claim that a source-only build, app ID, mock fixture, ZIP or directory result is proof of working main-account web/mobile connectivity.

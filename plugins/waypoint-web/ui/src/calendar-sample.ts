@@ -1,0 +1,46 @@
+type SampleEvent = {readonly id: string; readonly title: string} & (
+  {readonly allDay: true; readonly date: string} |
+  {readonly allDay: false; readonly start: string; readonly end: string}
+);
+
+// Timed samples are instants. All-day samples are calendar dates.
+const events: readonly SampleEvent[] = [
+  {id: 'studio', title: 'Studio planning', allDay: false, start: '2027-03-08T15:30:00Z', end: '2027-03-08T16:00:00Z'},
+  {id: 'library', title: 'Library pickup', allDay: false, start: '2027-03-08T19:00:00Z', end: '2027-03-08T19:30:00Z'},
+  {id: 'reading', title: 'Reading day', allDay: true, date: '2027-03-09'},
+  {id: 'garden', title: 'Garden club', allDay: false, start: '2027-03-11T23:30:00Z', end: '2027-03-12T01:00:00Z'},
+  {id: 'pottery', title: 'Pottery class', allDay: false, start: '2027-03-13T16:00:00Z', end: '2027-03-13T17:30:00Z'},
+];
+
+export const sampleDates = Array.from({length: 7}, (_, i) =>
+  '2027-03-' + String(i + 8).padStart(2, '0'));
+
+export function localDateKey(instant: string) {
+  const date = new Date(instant);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+export function groupSampleWeek() {
+  const sorted = [...events].sort((a, b) => {
+    if (a.allDay) return b.allDay ? a.date.localeCompare(b.date) : -1;
+    if (b.allDay) return 1;
+    return Date.parse(a.start) - Date.parse(b.start);
+  });
+  return sampleDates.map(date => ({
+    date,
+    events: sorted.filter(event => (event.allDay ? event.date : localDateKey(event.start)) === date),
+  }));
+}
+
+export type SampleDay = ReturnType<typeof groupSampleWeek>[number];
+
+// Explicit fictional example, independent from the live snapshot.
+import type {CalendarSnapshot} from './calendar-contract';
+import {dayOffset,inZone} from './calendar-contract';
+export function fictionalCalendar():CalendarSnapshot{
+  return {day:sampleDates[0],timeZone:'UTC',truncated:false,expiresAt:Infinity,
+    items:events.map(x=>x.allDay?{key:x.id,title:x.title,kind:'event',allDay:true,start:x.date,end:dayOffset(x.date,1),firstDay:x.date,lastDay:x.date}:
+      {key:x.id,title:x.title,kind:'event',allDay:false,start:x.start,end:x.end,firstDay:inZone(x.start,'UTC'),lastDay:inZone(new Date(Date.parse(x.end)-1).toISOString(),'UTC')})};
+}

@@ -1,0 +1,75 @@
+/* Flat memory previews on the host Apps SDK UI surface. No cards or UUID rows. */
+.memory-view {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  font-size: 14px;
+}
+.memory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 2px 5px;
+}
+.memory-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary,GrayText);
+  white-space: nowrap;
+}
+.memory-status-dot {
+  display: block;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--color-text-tertiary,GrayText);
+}
+.memory-provider[data-status="connected"] .memory-status-dot {
+  background: var(--color-text-success,#18864b);
+}
+.memory-preview-list {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  list-style: none;
+}
+.memory-preview-row {
+  padding-block: 13px;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary,CanvasText);
+}
+.memory-preview-row + .memory-preview-row {
+  border-block-start: 1px solid var(--color-border-primary,#e5e5e5);
+}
+.memory-empty {
+  margin: 0;
+  padding-block: 8px;
+  line-height: 1.5;
+  color: var(--color-text-secondary,GrayText);
+}
+.memory-empty p { margin: 0; }
+.memory-empty span { display: block; font-size: 12px; margin-top: 3px; }
+.memory-selection {
+  display:grid;
+  gap:0;
+}
+.memory-select-row, .memory-preview-action {
+  min-block-size:44px;
+  font:inherit;
+  cursor:pointer;
+  color:var(--color-text-primary,CanvasText);
+  background:transparent;
+  border:0;
+  text-align:start;
+}
+.memory-select-row {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-block-end:1px solid var(--color-border-primary,#e5e5e5);}
+.memory-select-row span {color:var(--color-text-secondary,GrayText);font-size:13px;}
+.memory-preview-action {border:1px solid var(--color-border-primary,#e5e5e5);border-radius:8px;padding:8px 12px;text-align:center;}
+.memory-select-row:disabled,.memory-preview-action:disabled {opacity:.6;cursor:default;}
+.memory-select-row:focus-visible,.memory-preview-action:focus-visible {outline:2px solid currentColor;outline-offset:2px;}

@@ -1,0 +1,46 @@
+.waypoint-goals {display:grid;min-width:0;gap:22px;overflow-wrap:anywhere;}
+.waypoint-goal-metrics strong {font-size:20px;line-height:1.3;overflow-wrap:anywhere;}
+.waypoint-goal-metrics span {line-height:1.35;}
+.waypoint-goal-focus {display:grid;min-width:0;gap:8px;align-content:start;}
+.waypoint-goal-heading {display:flex;min-width:0;align-items:center;gap:8px;justify-content:space-between;}
+.waypoint-goal-title {font-size:17px;font-weight:600;line-height:1.35;min-width:0;}
+.waypoint-goal-toggle {
+  flex:none;min-block-size:44px;min-inline-size:44px;padding-inline:6px;
+  font-size:13px;color:var(--color-text-secondary,GrayText);font-variant-numeric:tabular-nums;
+}
+.waypoint-goal-toggle[aria-expanded=true] .waypoint-goal-chevron {transform:rotate(180deg);}
+.waypoint-goal-track {
+  height:4px;overflow:hidden;border-radius:99px;
+  background:color-mix(in srgb,var(--color-text-primary,CanvasText) 10%,var(--color-background-primary,Canvas));
+}
+.waypoint-goal-track span {display:block;height:100%;border-radius:inherit;background:var(--color-text-primary,CanvasText);}
+.waypoint-goal-next {display:grid;gap:4px;min-width:0;padding-block:9px 2px;}
+.waypoint-goal-next strong {font-weight:550;line-height:1.4;}
+.waypoint-goal-next p {margin:0;}
+.waypoint-goals summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-block-size:48px;padding-block:10px;cursor:pointer;list-style:none;
+}
+.waypoint-goals summary::-webkit-details-marker {display:none;}
+.waypoint-goals summary:focus-visible {outline:2px solid Highlight;outline-offset:2px;border-radius:5px;}
+.waypoint-goals summary strong {font-weight:550;min-width:0;}
+.waypoint-goal-summary-progress {display:flex;align-items:center;gap:7px;flex:none;font-size:13px;color:var(--color-text-secondary,GrayText);font-variant-numeric:tabular-nums;}
+.waypoint-goal-summary-chevron {flex:none;}
+.waypoint-goals details[open] > summary .waypoint-goal-summary-chevron {transform:rotate(90deg);}
+.waypoint-goal-list {border-block-start:1px solid var(--color-border-primary,#e5e5e5);}
+.waypoint-goal-list > details {border-block-end:1px solid var(--color-border-primary,#e5e5e5);}
+.waypoint-goal-list > details:last-child {border-block-end:0;}
+.waypoint-milestones > li {
+  display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;
+  padding-block:11px;border-block-end:1px solid var(--color-border-primary,#e5e5e5);
+}
+.waypoint-milestones > li:last-child {border-block-end:0;}
+.waypoint-milestone-mark {
+  display:grid;place-items:center;margin-top:2px;width:18px;height:18px;
+  border:1px solid var(--color-border-primary,GrayText);border-radius:50%;color:var(--color-background-primary,Canvas);
+}
+.waypoint-milestone-mark[data-done=true] {border-color:var(--color-text-primary,CanvasText);background:var(--color-text-primary,CanvasText);}
+.waypoint-milestone-copy {display:grid;gap:3px;min-width:0;}
+.waypoint-milestone-title {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;}
+.waypoint-milestone-title strong {font-weight:550;}
+@media(max-width:360px){.waypoint-goals{gap:18px;}}
