@@ -1,0 +1,98 @@
+name: Waypoint production source release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: waypoint-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.repository == 'wtf403/waypoint' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Validate source build and MCP contracts
+        working-directory: services/plugin/mcp-use-v2
+        env:
+          MCP_USE_ANONYMIZED_TELEMETRY: "false"
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:inline
+          npm run typecheck
+          node --experimental-strip-types verify_contract.mjs
+          node --experimental-strip-types verify_canonical.mjs
+      - name: Validate Compose configuration without building an image
+        env:
+          WAYPOINT_AUTHORITY_GID: "12345"
+        run: docker compose -f services/deploy/coolify/waypoint.compose.yaml config --quiet
+
+  deploy:
+    needs: test
+    environment: coolify
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Request one deployment of the operator-pinned commit
+        env:
+          COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+          COOLIFY_HOSTNAME: ${{ secrets.COOLIFY_HOSTNAME }}
+          COOLIFY_APP_UUID: ${{ secrets.COOLIFY_APP_UUID }}
+          COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+          COOLIFY_PINNED_COMMIT: ${{ secrets.COOLIFY_PINNED_COMMIT }}
+          COOLIFY_DEPLOY_ENABLED: ${{ secrets.COOLIFY_DEPLOY_ENABLED }}
+        run: |
+          python3 - <<'PY'
+          import http.client
+          import json
+          import os
+          import re
+          import ssl
+
+          def abort():
+              raise SystemExit("Coolify release gate or deployment request failed.")
+
+          sha = os.environ["GITHUB_SHA"]
+          host = os.environ["COOLIFY_HOSTNAME"]
+          resource = os.environ["COOLIFY_APP_UUID"]
+          token = os.environ["COOLIFY_API_TOKEN"]
+          if (
+              os.environ["COOLIFY_DEPLOY_ENABLED"] != "true"
+              or not re.fullmatch(r"[0-9a-f]{40}", sha)
+              or os.environ["COOLIFY_PINNED_COMMIT"] != sha
+              or not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", host)
+              or os.environ["COOLIFY_URL"] != "https://" + host
+              or not re.fullmatch(r"[a-z0-9-]{16,64}", resource)
+              or not re.fullmatch(r"[!-~]{16,512}", token)
+          ):
+              abort()
+          connection = http.client.HTTPSConnection(host, timeout=15, context=ssl.create_default_context())
+          try:
+              connection.request(
+                  "POST", "/api/v1/deploy", json.dumps({"uuid": resource}),
+                  {"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+              )
+              response = connection.getresponse()
+              if not 200 <= response.status < 300:
+                  abort()
+              payload = json.loads(response.read(65537))
+              deployments = payload.get("deployments", [])
+              if len(deployments) != 1 or deployments[0].get("resource_uuid") != resource or not deployments[0].get("deployment_uuid"):
+                  abort()
+          except (OSError, ValueError, TypeError, AttributeError, http.client.HTTPException):
+              abort()
+          finally:
+              connection.close()
+          print("Coolify queued the deployment. Verify the running revision, health and live acceptance separately.")
+          PY
