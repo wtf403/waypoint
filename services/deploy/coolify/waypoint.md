@@ -36,11 +36,15 @@ environment with independent required reviewers, main only and no bypass.
 Supply the dashboard HTTPS origin, canonical dashboard hostname, single
 resource UUID and deploy-only token through `COOLIFY_URL`,
 `COOLIFY_HOSTNAME`, `COOLIFY_APP_UUID` and `COOLIFY_API_TOKEN` environment
-secrets. Record the verified resource pin through the
-`COOLIFY_PINNED_COMMIT` environment secret and enable that reviewed request
-with `COOLIFY_DEPLOY_ENABLED=true`. Reviewers verify the resource pin and
-prevent concurrent config changes through the deployment. The trigger cannot
-read or change Coolify application settings.
+secrets. Scope the token to the selected resource inspection and deployment
+permissions. Set `COOLIFY_RECOVERY_RECEIPT` to the approved recovery reference
+and keep its evidence private. Set `COOLIFY_DEPLOY_ENABLED=true` only for the
+reviewed release. The repository owner dispatches with the full reviewed SHA.
+The job compares it with the commit and the selected Coolify application's
+Git pin before requesting one deployment. It also verifies the repository,
+branch, source build pack, health check and disabled auto-deploy. Prevent
+concurrent resource changes between approval and deployment. The job makes
+no changes to Coolify application settings.
 
 Record the prior ingress and issuer release, state restore rehearsal and
 approved rollback procedure before first exposure. For subsequent releases,
