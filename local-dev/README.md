@@ -35,9 +35,8 @@ The development composition needs these three pieces:
   selected scope. Keep provider grants separate from both GitHub login and
   ChatGPT consent. No production stores or provider tokens are inputs.
 
-There is no approved composition for these pieces in this checkout.
-`npm run test:dev:entrypoint` verifies that the Node entrypoint exits
-unavailable. Acceptance requires the real React dashboard in a supported
+Until an approved composition is available, the Node entrypoint exits
+before the supervisor enables OAuth. Acceptance requires the React dashboard in a supported
 browser, a real operation through an authorized development adapter,
 and a separately consented ChatGPT connection opening the dashboard via
 Local MCP. After stopping the foreground command, check the root, MCP,
