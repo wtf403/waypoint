@@ -106,39 +106,27 @@ Versions are pinned by the repo — install these before the loops below:
   emulation is present — install `qemu-user-static binfmt-support` and the kernel runs them transparently.
   macOS and x86-64 Linux are unaffected.
 
-### Fast local loops
-```bash
-# Swift packages (fastest; no Xcode, no strap):
-cd Packages/WhoopProtocol && swift build && swift test     # also OuraProtocol
-# Android JVM unit tests (run on Linux/macOS, no device):
-cd android && ./gradlew testFullDebugUnitTest              # add --tests "com.noop.…" to filter
-# After a branch switch, ALWAYS: --no-build-cache --rerun-tasks. Gradle can otherwise serve
-# generated sources (Room/KSP) from the previous branch and fail classes you never touched.
-cd android && ./gradlew compileFullDebugKotlin             # compile the whole app module
-# macOS app (needs Xcode on macOS):
-xcodegen generate && xcodebuild -project Strand.xcodeproj -scheme Strand \
-  -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
-```
+### Waypoint native builds
+
+Waypoint native application CI covers iOS only. Do not run Gradle or build Android, macOS or
+iOS apps on US2. Native iOS builds require an authorized manual GitHub Actions run on Max's verified
+self-hosted Mac using protected main in wtf403/waypoint. Never run PR or fork code on that runner.
+Keep native builds and release preparation disabled until the runner and protected-main controls
+are verified. Do not install runner tooling or dispatch from US2. Validate native workflow edits
+statically in temporary storage. Do not commit new test files for these changes.
 
 ### What each CI job covers — and the gaps
 | Workflow | Covers | Runner | Default state |
 |---|---|---|---|
 | `swift-packages.yml` | TWO jobs. `test`: `swift test` over **`Packages/**`** (WhoopProtocol, WhoopStore, StrandAnalytics, StrandImport, StrandDesign, NoopLocalAccess). `tools`: `swift build` + `swift test` over **`Tools/SleepBench`, `Tools/SleepPSG`, `Tools/Backfill`** — Backfill has no test target, so it is build-only. Path-filtered to those directories. | macos-15 | **active** |
-| `app-build.yml` | Builds the **app targets** (`Strand` macOS + `NOOPiOS` iOS) **and runs `StrandTests`** on the macOS/`Strand` leg only — the iOS leg is compile-only. iOS leg needs **macos-26** (iOS 26 SDK / `glassEffect`). | macos-15 / macos-26 | **active** — auto-runs on PRs touching its paths (`Strand/**`, `StrandTests/**`, `StrandiOS*/**`, `NOOPWatch*/**`, `Packages/**`, `project.yml`). NO push trigger, so a direct commit to `main` needs a manual dispatch. |
-| `android.yml` | `assembleFullDebug` + `testFullDebugUnitTest` | ubuntu | **active**, path-filtered to `android/**` |
 | `source-hygiene.yml` | Doc comments that bind to nothing (`Tools/doc_comment_lint.py`) | ubuntu | **active** |
 | `i18n-coverage.yml` | Diff-scoped translation gate (`Tools/i18n_audit.py --ci`) | ubuntu | **active** |
 | `tools-python.yml` | `unittest discover` over `Tools/` and `Tools/linux-capture` | ubuntu | **active**, NO path filter. The core `Tools/` suites assert on product source (`test_home_i18n.py` reads `TodayScreen.kt`, `AppModel.swift`, the xcstrings catalogues), so no path list describes its inputs. Runs on every PR and every push to `main`. |
 | `tools-python-windows.yml` | The `Tools/linux-capture` tests a second time, under legacy Windows console encodings | windows | **active**, path-filtered to `Tools/linux-capture/**`. Those tests read nothing outside their own package, and the runner bills at twice a Linux minute. |
 | `prune-stale-branches.yml` | Deletes branches whose PR merged or closed unmerged | ubuntu | **active**, weekly + dispatch |
-| `fork-testing-build.yml` / `fork-release.yml` | Staging / release builds (apk + mac + ios) | — | on dispatch |
+| `fork-testing-build.yml` / `fork-release.yml` | iOS staging, release and distribution | Approved self-hosted Mac required | Builds disabled |
 
-**The trap:** `swift-packages` does **NOT** compile the app targets. App-target Swift under
-`Strand/`, `StrandiOS/`, `StrandiOSShared/`, `StrandiOSWidgets/` and the watch targets is validated by
-**`app-build.yml`**, which runs automatically on relevant PRs and runs `StrandTests` on its macOS leg.
-When changing app-target Swift, build locally with `xcodebuild … build` or verify that both Apple
-build checks passed on the current PR head. A green package suite alone is not app-build evidence.
-The workflow has no push trigger; a direct non-release commit to `main` needs an on-demand dispatch.
+Swift package CI does not compile the iOS app. Report native app verification as pending while iOS builds are disabled.
 
 ### Local walls (things that will *not* build where you expect)
 - **On Linux:** `WhoopProtocol` / `OuraProtocol` (pure) build & test with a bare toolchain. The
@@ -148,10 +136,6 @@ The workflow has no push trigger; a direct non-release commit to `main` needs an
   needs SwiftUI and is macOS-only. Android JVM unit tests **do** run on Linux.
   **None of this is CI-enforced** — `swift-packages.yml` is macOS-only, so Linux support is honour-system
   and a change can break it silently.
-- **App targets** (`Strand`, `NOOPiOS`) need **Xcode on macOS**; `StrandTests` runs only under
-  `xcodebuild … test` on macOS — locally, or via `app-build.yml`, which does run it on the `Strand` leg.
-  The workflow runs automatically on relevant PRs; verify its macOS test step passed on the current
-  head. Writing app-target tests is not the same as having run them.
 - **BLE behavior cannot be CI- or Linux-tested.** Anything on the CoreBluetooth / offload / live-HR
   path (`Strand/BLE`, `Strand/Collect`, Android `com.noop.ble`) must be **validated on a real strap**;
   compile-success proves nothing about connection behavior. Say what you tested on hardware.
