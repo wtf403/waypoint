@@ -1,0 +1,165 @@
+name: Waypoint production source release
+
+"on":
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Full exact reviewed main commit
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: waypoint-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'wtf403/waypoint' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.event.sender.id == github.event.repository.owner.id && inputs.reviewed_commit == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Check types and dashboard data contract
+        working-directory: services/plugin/mcp-use-v2
+        env:
+          MCP_USE_ANONYMIZED_TELEMETRY: "false"
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          node --experimental-strip-types verify_contract.mjs
+      - name: Validate Compose configuration without building an image
+        env:
+          WAYPOINT_AUTHORITY_GID: "12345"
+        run: docker compose -f services/deploy/coolify/waypoint.compose.yaml config --quiet
+
+  deploy:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'wtf403/waypoint' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.event.sender.id == github.event.repository.owner.id && inputs.reviewed_commit == github.sha
+    runs-on: ubuntu-24.04
+    # Owner must create this environment and verify its required-reviewer and
+    # branch rules; never enable this workflow if those gates are unavailable.
+    environment: coolify
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Validate destination and request exactly one deployment
+        env:
+          DEPLOY_ENABLED: ${{ secrets.COOLIFY_DEPLOY_ENABLED }}
+          COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+          EXPECTED_HOSTNAME: ${{ secrets.COOLIFY_HOSTNAME }}
+          APP_UUID: ${{ secrets.COOLIFY_APP_UUID }}
+          API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
+          EXPECTED_SHA: ${{ github.sha }}
+          EXPECTED_REPO: ${{ github.repository }}
+          RECOVERY_RECEIPT: ${{ secrets.COOLIFY_RECOVERY_RECEIPT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, ssl, urllib.error, urllib.parse, urllib.request
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          def source_repo(value):
+              # Accept only exact GitHub repository coordinates; reject
+              # credentials, other hosts and custom paths.
+              if not isinstance(value, str):
+                  return None
+              for prefix in ("https://github.com/", "git@github.com:", "ssh://git@github.com/"):
+                  if value.startswith(prefix):
+                      value = value[len(prefix):]
+                      break
+              value = value.removesuffix(".git")
+              if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}", value):
+                  return None
+              return value.casefold()
+
+          def deploy():
+              require(os.environ.get("DEPLOY_ENABLED") == "true", "Deployment disabled")
+              token = os.environ.get("API_TOKEN", "")
+              uuid = os.environ.get("APP_UUID", "")
+              origin = os.environ.get("COOLIFY_URL", "").rstrip("/")
+              expected = os.environ.get("EXPECTED_SHA", "")
+              repo = source_repo(os.environ.get("EXPECTED_REPO", ""))
+              receipt = os.environ.get("RECOVERY_RECEIPT", "")
+              require(token and len(token) <= 4096 and all(33 <= ord(c) <= 126 for c in token), "Missing or invalid scoped token")
+              require(re.fullmatch(r"[A-Za-z0-9_-]{1,80}", uuid), "Invalid single application UUID")
+              require(re.fullmatch(r"[A-Za-z0-9_.:-]{1,120}", receipt), "Missing recovery receipt reference")
+              require(re.fullmatch(r"[a-f0-9]{40}", expected) and repo, "Missing reviewed GitHub source identity")
+              require(not any(c.isspace() or c in "\\?#" for c in origin), "Invalid Coolify origin")
+              hostname = os.environ.get("EXPECTED_HOSTNAME", "")
+              require(len(hostname) <= 253 and "." in hostname
+                      and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                              for label in hostname.split(".")), "Missing independent reviewed hostname")
+              try:
+                  parsed = urllib.parse.urlsplit(origin)
+                  port = parsed.port
+              except ValueError:
+                  raise SystemExit("Invalid Coolify origin") from None
+              require(parsed.scheme == "https" and parsed.hostname == hostname and port in (None, 443)
+                      and parsed.netloc in (hostname, hostname + ":443")
+                      and not parsed.username and not parsed.password
+                      and not parsed.path and not parsed.query and not parsed.fragment,
+                      "Use the exact independently reviewed HTTPS hostname and standard TLS port")
+              # No redirect following, no raw response logging, no mutable config
+              # or credential changes, no arbitrary URLs from workflow inputs.
+              opener = urllib.request.build_opener(
+                      urllib.request.ProxyHandler({}), NoRedirect(),
+                      urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+              def request(method, path, body=None):
+                  payload = None if body is None else json.dumps(body).encode()
+                  req = urllib.request.Request(origin + "/api/v1/" + path, data=payload, method=method,
+                          headers={"Authorization":"Bearer " + token,
+                                   "Accept":"application/json","Content-Type":"application/json"})
+                  try:
+                      with opener.open(req, timeout=20) as reply:
+                          require(reply.status == 200, "Unexpected Coolify response status")
+                          raw = reply.read(1024 * 1024 + 1)
+                          require(len(raw) <= 1024 * 1024, "Oversized Coolify response")
+                          return json.loads(raw)
+                  except (urllib.error.URLError, TimeoutError, ValueError):
+                      # Never report exception URLs, token values, or response bodies.
+                      raise SystemExit("Coolify request failed; inspect the authorized dashboard")
+              app = request("GET", "applications/" + uuid)
+              require(isinstance(app, dict) and app.get("uuid") == uuid
+                      and app.get("build_pack") in ("dockerfile", "dockercompose"),
+                      "Destination is not a selected Git Dockerfile/Compose application")
+              require(source_repo(app.get("git_repository")) == repo
+                      and app.get("git_branch") == "main", "Selected application source is not this repository main")
+              # Coolify queues the configured Git ref, not the workflow SHA.
+              # Pin a reviewed main commit in Coolify before the protected
+              # dispatch, rather than accidentally deploying a later HEAD.
+              require(app.get("git_commit_sha") == expected,
+                      "Pin the reviewed main commit in the selected application before dispatch")
+              require(app.get("settings", {}).get("is_auto_deploy_enabled") is False,
+                      "Disable unintended auto-deploy in the selected application before release")
+              require(app.get("health_check_enabled") is True, "Require a reviewed application health check")
+              result = request("POST", "deploy", {"uuid":uuid,"force":False,"cancel_previous":"none"})
+              deployments = result.get("deployments") if isinstance(result, dict) else None
+              require(isinstance(deployments, list) and len(deployments) == 1, "Deployment receipt not uniquely confirmed")
+              row = deployments[0]
+              require(isinstance(row, dict) and row.get("resource_uuid") == uuid
+                      and re.fullmatch(r"[A-Za-z0-9_-]{1,80}", str(row.get("deployment_uuid",""))),
+                      "Deployment receipt does not identify the selected application")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write("Deployment request queued; not a health or release verification.\n\n")
+                  f.write("Selected Git source matched and queued; inspect actual build revision, health and rollback in Coolify.\n")
+          if __name__ == "__main__":
+              deploy()
+          PY
