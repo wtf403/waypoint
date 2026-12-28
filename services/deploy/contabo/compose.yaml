@@ -1,0 +1,31 @@
+# Input for review only. The shared setup command never starts containers.
+# No service runs by default. Confirm a colocated approved issuer socket.
+services:
+  waypoint-canonical-mcp:
+    profiles: ["private-canonical"]
+    image: ${WAYPOINT_CANONICAL_IMAGE:?approved full private GHCR digest reference required}
+    user: node
+    group_add:
+      - "${WAYPOINT_AUTHORITY_GID:?dedicated issuer socket group required}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    environment:
+      WAYPOINT_CANONICAL_ENABLED: "${WAYPOINT_CANONICAL_ENABLED:-0}"
+    expose: ["8080"]
+    networks: [waypoint-private]
+    volumes:
+      - type: bind
+        source: /etc/waypoint-canonical/canonical.json
+        target: /run/waypoint-config/canonical.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /run/waypoint-canonical-authority
+        target: /run/waypoint-authority
+        read_only: true
+        bind: {create_host_path: false}
+networks:
+  waypoint-private:
+    internal: true

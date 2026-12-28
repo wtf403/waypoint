@@ -1,0 +1,29 @@
+[Unit]
+Description=Waypoint private selected Cal.com read-only provider
+Requires=waypoint-calcom-callback.socket waypoint-calcom-control.socket
+After=network-online.target waypoint-calcom-callback.socket waypoint-calcom-control.socket
+[Service]
+Type=simple
+User=waypoint-calcom
+Group=waypoint-calcom
+WorkingDirectory=/opt/waypoint-calcom/current
+ExecStart=/opt/waypoint-calcom/venv/bin/python -E -s -B /opt/waypoint-calcom/current/service.py
+LoadCredential=client-config:/etc/waypoint-calcom/client-config.json
+LoadCredentialEncrypted=calcom-client-id:/etc/credstore.encrypted/waypoint-calcom-client-id.cred
+LoadCredentialEncrypted=calcom-client-secret:/etc/credstore.encrypted/waypoint-calcom-client-secret.cred
+LoadCredentialEncrypted=vault-key:/etc/credstore.encrypted/waypoint-calcom-vault-key.cred
+StateDirectory=waypoint-calcom
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictSUIDSGID=yes
+Restart=on-failure
+RestartSec=5s

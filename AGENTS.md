@@ -301,3 +301,9 @@ The workflow has no push trigger; a direct non-release commit to `main` needs an
 
 When in doubt, open an issue to coordinate first, and prefer the smallest change that's correct and
 covered by a test that runs without a strap.
+
+## Waypoint service monorepo
+
+Preserve the upstream native NOOP path layout and history for clean rebases. Maintain actual plugin UI, service, build and MCP source in `services/` and keep routine authorized work on `main`. Preserve owner authentication, separate provider/data grants, and review boundaries. Deliver working end-to-end flows; never ship placeholders, fake success screens, simulated results presented as real or unfinished endpoints. If a flow is blocked, leave it safely unavailable and state the blocker; never weaken authorization. Test the actual user entrypoint through completion and clean temporary outputs.
+
+Only expose `https://local.waypoint.403.wtf` while the owner explicitly runs foreground `npm run dev` and the genuine independent development app is ready through its private socket. No background or reused listener, fallback, OAuth redirect or mock content when absent/unhealthy. Keep `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` solely in an ignored untracked local `.env` and an independent protected session secret outside the repository; never use production provider data or tokens. The checked-in development entrypoint refuses to serve until an independently approved genuine provider runtime exists. The shared supervisor is a separately reviewed host component. Public source does not carry private release receipts or active deployment bindings; `PUBLIC-SOURCE-HASHES.json` verifies actual public bytes only and never qualifies a release; never treat source tests or an inactive template as approval to publish or deploy.

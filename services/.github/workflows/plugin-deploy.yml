@@ -1,0 +1,214 @@
+name: Waypoint plugin-only deployment staging
+on:
+  workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: Exact approved private main commit SHA
+        type: string
+        required: true
+      version:
+        description: Exact approved app resource version
+        type: string
+        required: true
+      package_filename:
+        description: Exact independently reviewed app-only archive basename
+        type: string
+        required: true
+      package_sha256:
+        description: Exact independently reviewed app-only archive SHA-256
+        type: string
+        required: true
+      html_sha256:
+        description: Exact approved UI HTML SHA-256
+        type: string
+        required: true
+      previous_receipt_sha256:
+        description: Exact current active US2 app receipt SHA-256
+        type: string
+        required: true
+      operator_bundle_sha256:
+        description: Exact independently reviewed persistent operator bundle SHA-256
+        type: string
+        required: true
+      stage_on_us2:
+        description: Stage only on reviewed isolated receiver (never automatically activate)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: waypoint-plugin-us2-stage
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'review-required/waypoint-services' &&
+      github.repository_owner == 'review-required' &&
+      github.repository_id == '0' &&
+      github.event.repository.private == true &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.sha == inputs.approved_commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: 3.13.12
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.4
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76
+        with:
+          bun-version: 1.3.11
+      - name: Verify exact source and rebuild plugin independently
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash ci/verify-service.sh plugin
+      - name: Prepare exact approved four-member app-only deployment candidate
+        env:
+          COMMIT: ${{ inputs.approved_commit }}
+          VERSION: ${{ inputs.version }}
+          FILENAME: ${{ inputs.package_filename }}
+          PACKAGE_SHA: ${{ inputs.package_sha256 }}
+          HTML_SHA: ${{ inputs.html_sha256 }}
+          PRIOR_SHA: ${{ inputs.previous_receipt_sha256 }}
+          OPERATOR_SHA: ${{ inputs.operator_bundle_sha256 }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/waypoint-plugin-app-only"
+          mkdir -m 700 "$out"
+          python3 -B ci/plugin_release.py "$GITHUB_WORKSPACE" "$out" \
+            --commit "$COMMIT" --version "$VERSION" --filename "$FILENAME" \
+            --package-sha "$PACKAGE_SHA" --ui-sha "$HTML_SHA" --prior "$PRIOR_SHA" --operator "$OPERATOR_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-plugin-app-only-candidate
+          path: ${{ runner.temp }}/waypoint-plugin-app-only/*
+          if-no-files-found: error
+          retention-days: 3
+      - name: Retain stable shell source separately (not an installer)
+        id: shell_source
+        run: |
+          set -euo pipefail
+          umask 077
+          stage=$(mktemp -d "$RUNNER_TEMP/waypoint-web-shell-source.XXXXXXXX")
+          echo "stage=$stage" >>"$GITHUB_OUTPUT"
+          python3 -B plugin/web-shell/build.py --source-only --out "$stage/source"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-web-shell-SOURCE-NOT-INSTALLABLE
+          path: ${{ steps.shell_source.outputs.stage }}/source/plugin-shell-SOURCE-NOT-INSTALLABLE/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Clean only this job's shell-source staging files
+        if: always() && steps.shell_source.outputs.stage != ''
+        shell: bash
+        env:
+          STAGE: ${{ steps.shell_source.outputs.stage }}
+        run: |
+          set -euo pipefail
+          [[ "$STAGE" == "$RUNNER_TEMP"/waypoint-web-shell-source.* && -d "$STAGE" && ! -L "$STAGE" ]]
+          base="$STAGE/source"
+          source="$base/plugin-shell-SOURCE-NOT-INSTALLABLE"
+          [[ ! -L "$base" && ! -L "$source" && ! -L "$source/assets" ]]
+          if [[ -d "$source" ]]; then
+            rm -f -- "$source"/{plugin.json,contract.json,assets/icon.png,SHA256SUMS,SOURCE-NOT-INSTALLABLE.txt}
+            [[ ! -d "$source/assets" ]] || rmdir -- "$source/assets"
+            rmdir -- "$source"
+          fi
+          [[ ! -d "$base" ]] || rmdir -- "$base"
+          rmdir -- "$STAGE"
+      - name: Distinguish candidate from activation
+        run: echo "Verified exact app-only candidate. No service activation or state change performed."
+  stage:
+    needs: prepare
+    if: >-
+      github.repository == 'review-required/waypoint-services' &&
+      github.repository_owner == 'review-required' &&
+      github.repository_id == '0' &&
+      github.event.repository.private == true &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.sha == inputs.approved_commit &&
+      inputs.stage_on_us2 == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: waypoint-plugin-staging
+    steps:
+      # No repository checkout or untrusted scripts in the credential-bearing job.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: waypoint-plugin-app-only-candidate
+          path: ${{ runner.temp }}/waypoint-stage-candidate
+      - name: Stage exact app-only artifact using an independently approved forced receiver
+        env:
+          COMMIT: ${{ inputs.approved_commit }}
+          FILENAME: ${{ inputs.package_filename }}
+          PACKAGE_SHA: ${{ inputs.package_sha256 }}
+          HTML_SHA: ${{ inputs.html_sha256 }}
+          PRIOR_SHA: ${{ inputs.previous_receipt_sha256 }}
+          OPERATOR_SHA: ${{ inputs.operator_bundle_sha256 }}
+          VERSION: ${{ inputs.version }}
+          STAGE_HOST: ${{ vars.WAYPOINT_PLUGIN_STAGE_HOST }}
+          STAGE_HOST_KEYS: ${{ vars.WAYPOINT_PLUGIN_STAGE_KNOWN_HOSTS }}
+          STAGE_KEY: ${{ secrets.WAYPOINT_PLUGIN_STAGE_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          folder="$RUNNER_TEMP/waypoint-stage-candidate"
+          [[ "$STAGE_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]{0,252}$ ]]
+          [[ "$FILENAME" =~ ^waypoint-[A-Za-z0-9._-]{1,120}-APP-ONLY(-PROPOSAL)?\.zip$ ]]
+          [[ "$COMMIT" = "$GITHUB_SHA" ]]
+          [[ -n "$STAGE_KEY" && -n "$STAGE_HOST_KEYS" ]]
+          python3 - "$folder" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]).resolve()
+          name=os.environ['FILENAME']
+          assert {p.name for p in root.iterdir()}=={name,'DEPLOYMENT-INTENT.json'}
+          assert all(p.is_file() and not p.is_symlink() for p in root.iterdir())
+          p=root/name
+          assert 0<p.stat().st_size<=524288
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==os.environ['PACKAGE_SHA']
+          doc=json.loads((root/'DEPLOYMENT-INTENT.json').read_text())
+          expect=dict(schemaVersion=1,mode='plugin-app-only-staging-v1',component='plugin',repository='review-required/waypoint-services',repositoryId=0,
+                      sourceCommit=os.environ['COMMIT'],version=os.environ['VERSION'],packageFilename=name,packageSha256=os.environ['PACKAGE_SHA'],
+                      uiSha256=os.environ['HTML_SHA'],previousReceiptSha256=os.environ['PRIOR_SHA'],operatorBundleSha256=os.environ['OPERATOR_SHA'],
+                      disposition='staging-only-not-activated')
+          assert doc==expect
+          PY
+          keys="$(mktemp -d "$RUNNER_TEMP/waypoint-stage-key.XXXXXXXX")"
+          trap 'rm -f -- "$keys/key" "$keys/known_hosts"; rmdir -- "$keys"' EXIT
+          printf '%s\n' "$STAGE_KEY" > "$keys/key"
+          printf '%s\n' "$STAGE_HOST_KEYS" > "$keys/known_hosts"
+          unset STAGE_KEY STAGE_HOST_KEYS
+          chmod 600 "$keys/key" "$keys/known_hosts"
+          # Existing approved network route only; never discover a host key,
+          # introduce a network tunnel, open a port, or use a root login.
+          timeout --foreground 45s ssh -T -F /dev/null -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$keys/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o ClearAllForwardings=yes -o ForwardAgent=no -o ForwardX11=no -o ControlMaster=no -o ProxyCommand=none -o ConnectTimeout=10 -i "$keys/key" \
+            "waypoint-plugin-stage@$STAGE_HOST" stage-app-only-v1 < "$folder/$FILENAME" > "$RUNNER_TEMP/STAGED-RECEIPT.json"
+          python3 - "$folder/DEPLOYMENT-INTENT.json" "$RUNNER_TEMP/STAGED-RECEIPT.json" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          intent=Path(sys.argv[1]).read_bytes()
+          p=Path(sys.argv[2]);assert 0<p.stat().st_size<=8192
+          doc=json.loads(p.read_text())
+          assert doc.get('status')=='staged-not-activated' and doc.get('repositoryId')==0
+          assert doc.get('packageSha256')==os.environ['PACKAGE_SHA'] and doc.get('sourceCommit')==os.environ['COMMIT']
+          assert doc.get('intentSha256')==hashlib.sha256(intent).hexdigest()
+          PY
+          echo "Exact candidate staged only. Fresh operator preflight and explicit owner maintenance approval still required."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-plugin-staging-receipt
+          path: ${{ runner.temp }}/STAGED-RECEIPT.json
+          if-no-files-found: error
+          retention-days: 3

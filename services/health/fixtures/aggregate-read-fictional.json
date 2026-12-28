@@ -1,0 +1,65 @@
+{
+  "recovery_score": {
+    "schemaVersion": 1,
+    "view": "health",
+    "status": "ready",
+    "metric": "recovery_score",
+    "unit": "score_0_100_tenths",
+    "source": "noop-computed",
+    "method": "noop-charge-five-direct-sessionweighted-v1",
+    "producerRevision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timeZone": "UTC",
+    "observedAt": "2042-05-03T12:00:00Z",
+    "expiresInMs": 60000,
+    "firstDay": "2042-05-02",
+    "today": "2042-05-03",
+    "rows": [
+      {
+        "day": "2042-05-02",
+        "valueTenths": 723
+      }
+    ]
+  },
+  "strain_effort": {
+    "schemaVersion": 1,
+    "view": "health",
+    "status": "ready",
+    "metric": "strain_effort",
+    "unit": "score_0_100_tenths",
+    "source": "noop-computed",
+    "method": "noop-effort-edwards-hrr-fullday-v1",
+    "producerRevision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timeZone": "UTC",
+    "observedAt": "2042-05-03T12:00:00Z",
+    "expiresInMs": 60000,
+    "firstDay": "2042-05-02",
+    "today": "2042-05-03",
+    "rows": [
+      {
+        "day": "2042-05-02",
+        "valueTenths": 413
+      }
+    ]
+  },
+  "hrv_rmssd_ms": {
+    "schemaVersion": 1,
+    "view": "health",
+    "status": "ready",
+    "metric": "hrv_rmssd_ms",
+    "unit": "ms_tenths",
+    "source": "noop-computed",
+    "method": "noop-rmssd-sessionweighted-v1",
+    "producerRevision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "timeZone": "UTC",
+    "observedAt": "2042-05-03T12:00:00Z",
+    "expiresInMs": 60000,
+    "firstDay": "2042-05-02",
+    "today": "2042-05-03",
+    "rows": [
+      {
+        "day": "2042-05-02",
+        "valueTenths": 513
+      }
+    ]
+  }
+}

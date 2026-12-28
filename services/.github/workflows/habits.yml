@@ -1,0 +1,70 @@
+name: Waypoint habits verification and release review
+'on':
+  pull_request:
+    paths:
+    - habits/**
+    - sync/layout.py
+    - sync/source-layout.json
+    - sync/source-provenance.json
+    - ci/**
+    - sync/runtime/**
+    - reminders/runtime/reminders_binding.py
+    - reminders/runtime/reminders_socket_wire.py
+    - .github/workflows/habits.yml
+  push:
+    branches:
+    - main
+    paths:
+    - habits/**
+    - sync/layout.py
+    - sync/source-layout.json
+    - sync/source-provenance.json
+    - ci/**
+    - sync/runtime/**
+    - reminders/runtime/reminders_binding.py
+    - reminders/runtime/reminders_socket_wire.py
+    - .github/workflows/habits.yml
+  workflow_dispatch:
+    inputs:
+      request_review:
+        description: Request protected release-candidate review (no automatic deployment)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: waypoint-habits-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: ${{ github.repository == 'review-required/waypoint-services' && github.repository_owner == 'review-required' && github.repository_id == '0' && github.event.repository.private == true && (github.event_name
+      != 'pull_request' || github.event.pull_request.head.repo.id == github.event.repository.id) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+      with:
+        python-version: 3.13.12
+    - name: Build and verify habits independently
+      run: bash ci/verify-service.sh habits
+    - name: Package habits review-only artifact
+      run: python3 ci/package_review.py habits "$GITHUB_SHA" "$RUNNER_TEMP/waypoint-habits-REVIEW-ONLY.zip"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: waypoint-habits-review-only
+        path: ${{ runner.temp }}/waypoint-habits-REVIEW-ONLY.zip
+        if-no-files-found: error
+        retention-days: 3
+  release-review:
+    needs: verify
+    if: ${{ github.repository == 'review-required/waypoint-services' && github.repository_owner == 'review-required' && github.repository_id == '0' && github.event.repository.private == true && github.event_name
+      == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.request_review == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: waypoint-habits-review
+    steps:
+    - name: Review-only approval boundary
+      run: echo "Source/test artifact verified. No deployed receiver or provider authorization is configured for this service. No activation performed."

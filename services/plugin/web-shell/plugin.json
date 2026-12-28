@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "waypoint",
+  "version": "0.1.0",
+  "description": "Open your Waypoint dashboard with the read-only connected plugin.",
+  "author": {"name": "wtf403"},
+  "extensions": {"com.openai": {"interface": {
+    "displayName": "Waypoint",
+    "shortDescription": "Open Waypoint.",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "category": "Productivity",
+    "capabilities": ["Interactive"]
+  }}}
+}

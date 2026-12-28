@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:12px system-ui}p{margin:0;height:32px;padding:4px 8px;box-sizing:border-box;background:#f0eee6;text-align:center}iframe{display:block;border:0;width:100%;height:calc(100vh - 32px)}</style></head><body><p>Fictional grant fixture · no real data or writes</p><iframe id="app" sandbox="allow-scripts"></iframe><script>
+const frame=document.querySelector('iframe');
+window.calls=[];window.opens=[];window.fixtureInitialized=false;
+const seen=new Map(),opened=new Set();
+const read={schemaVersion:1,status:'ready',observedAt:'2026-12-25T22:00:00Z',expiresInMs:60000,folders:[{id:'fictional-folder',title:'Fictional study',version:0}],items:[]};
+function reply(e,id,result){e.source.postMessage({jsonrpc:'2.0',id,result},'*')}
+window.addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow||e.data?.jsonrpc!=='2.0')return;
+  const m=e.data;
+  if(m.method==='ui/initialize'){reply(e,m.id,{protocolVersion:'2026-01-26',hostContext:{theme:'light'}});return}
+  if(m.method==='ui/notifications/initialized'){window.fixtureInitialized=true;return}
+  if(m.method==='ui/open-link'){window.opens.push(m.params.url);opened.add(m.params.url);reply(e,m.id,{});return}
+  if(m.method!=='tools/call')return;
+  const p=m.params;calls.push(p);
+  if(p.name==='learning.list'){reply(e,m.id,{structuredContent:read});return}
+  if(p.name==='learning.prepare_create'){
+    const req=p.arguments;let previous=seen.get(req.requestId);
+    if(previous&&previous.request!==JSON.stringify(req)){reply(e,m.id,{isError:true});return}
+    if(!previous){
+      const url='https://waypoint.403.wtf/learning/confirm/'+String(seen.size+1).padStart(32,'A');
+      previous={url,request:JSON.stringify(req)};seen.set(req.requestId,previous);
+    }
+    const structuredContent=opened.has(previous.url)?{status:'already_committed',receipt:{status:'created',version:0,resourceType:req.action==='create_folder'?'folder':'item',resourceId:'fixture-receipt'}}:
+      {status:'confirmation_required',confirmationUrl:previous.url,expiresInMs:60000};
+    reply(e,m.id,{structuredContent});return;
+  }
+  reply(e,m.id,{isError:true});
+});
+frame.src=location.search.includes('prepare')?'fixture-prepare.html':'fixture-off.html';
+</script></body></html>

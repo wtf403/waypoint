@@ -1,0 +1,36 @@
+--- a/service.py
++++ b/service.py
+@@ -74,18 +74,33 @@
+     verify_initialized(state,MANIFEST)
+     path=runtime/"memory.sock"
+     listener=None
++    recent=None
+     try:
+         require(not path.exists() and not path.is_symlink(),"socket path already exists")
+         listener=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+         listener.bind(str(path));os.chmod(path,0o660)
+         s=path.lstat();require(stat.S_ISSOCK(s.st_mode) and s.st_uid==os.getuid() and s.st_gid==os.getgid() and stat.S_IMODE(s.st_mode)==0o660,"socket identity invalid")
+         listener.listen(32)
++        # Optional separate AF_UNIX recent-only transport. Absent flag means
++        # no import, config/credential access, new listener or owner query.
++        # Existing general gateway stays available on optional failure.
++        if os.environ.get("MEM0_RECENT_ENABLED")=="1":
++            try:
++                from recent_provider_release import start_recent
++                recent=start_recent(m,g)
++                if not recent.enabled:print("Memory recent provider unavailable",file=sys.stderr)
++            except Exception:
++                print("Memory recent provider unavailable",file=sys.stderr)
+         config=uvicorn.Config(MemoryASGI(g),http="httptools",loop="asyncio",ws="none",lifespan="off",proxy_headers=False,access_log=False,log_config=None,server_header=False,timeout_keep_alive=1,limit_concurrency=64,timeout_graceful_shutdown=15)
+         uvicorn.Server(config).run(sockets=[listener])
+     finally:
+         if listener is not None:
+             listener.close()
+             if path.exists() and path.is_socket():path.unlink()
++        # Stop/revoke narrow transport before closing shared Memory/Qdrant.
++        # A stuck read must NOT race with close of the existing provider.
++        if recent is not None and not recent.close():
++            raise RuntimeError("Memory recent shutdown incomplete; shared provider left intact")
+         close_components(m,g)
+ def open_components(state,mapping):
+     from mem0 import Memory

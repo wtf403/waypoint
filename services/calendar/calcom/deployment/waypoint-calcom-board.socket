@@ -1,0 +1,15 @@
+[Unit]
+Description=Waypoint Cal.com scoped app board (optional, not enabled by enrollment)
+[Socket]
+ListenStream=/run/waypoint-calcom/board.sock
+SocketUser=sidebar-apps-waypoint
+SocketGroup=sidebar-apps-waypoint
+SocketMode=0600
+DirectoryMode=0755
+Accept=no
+Service=waypoint-calcom.service
+FileDescriptorName=board
+RemoveOnStop=yes
+Backlog=8
+[Install]
+WantedBy=sockets.target

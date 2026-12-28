@@ -1,0 +1,17 @@
+--- a/provider_socket.py
++++ b/provider_socket.py
+@@ -160,12 +160,13 @@
+         except Exception:
+             self.close();return False
+     def close(self):
++        deadline=time.monotonic()+6.0
+         self._closed.set();self._lease.close()
+         for listener in self._listeners.values():
+             try:listener.close()
+             except OSError:pass
+         for t in self._threads.values():
+-            if t.ident is not None:t.join(7.0)
++            if t.ident is not None:t.join(max(0.0,deadline-time.monotonic()))
+         if any(t.is_alive() for t in self._threads.values()):
+             # Caller must NOT close the shared Memory object while a read
+             # remains in flight; process manager owns eventual shutdown.

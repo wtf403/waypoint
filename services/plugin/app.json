@@ -1,0 +1,8 @@
+{
+  "route": "life-os",
+  "server_name": "life-os-preview",
+  "title": "Waypoint",
+  "tool_name": "life_os.open",
+  "resource_uri": "ui://life-os-preview/today-v0.2.9",
+  "html_sha256": "afa2a57c340572d12c56603e92b3284c3990c18d508aac69f5ba45ebf40016c1"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "waypoint-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "node /opt/local-plugin-auth/bin/dev-supervise.mjs waypoint",
+    "dev:app": "python3 -B local-dev/waypoint_dev.py",
+    "verify:plugin:source": "bash local-dev/verify_plugin_source.sh",
+    "verify:public-source:integrity": "python3 -B local-dev/verify_public_source.py"
+  }
+}

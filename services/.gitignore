@@ -1,0 +1,28 @@
+# Build and fictional fixture outputs (never commit credentials or state)
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/.venv/
+**/.env
+**/.env.*
+**/*.pyc
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/*.p8
+**/*.p12
+**/*.pem
+**/*.key
+**/*.mobileprovision
+**/Waypoint-Apps-SDK-UI.html
+**/Waypoint-Web-Review.html
+**/synthetic-mcp-result.json
+**/learning-envelope-fixture.json
+**/learning-catalog-fixture.json
+**/*.zip
+**/coverage/
+.DS_Store
+
+# Isolated mcp-use source preview generated files
+/plugin/mcp-use-v2/.mcp-use/
+/plugin/mcp-use-v2/views/dashboard/view.css

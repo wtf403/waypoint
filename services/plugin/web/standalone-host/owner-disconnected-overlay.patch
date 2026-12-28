@@ -1,0 +1,165 @@
+diff --git a/plugin/web/apps-sdk-ui/src/App.tsx b/plugin/web/apps-sdk-ui/src/App.tsx
+--- a/plugin/web/apps-sdk-ui/src/App.tsx
++++ b/plugin/web/apps-sdk-ui/src/App.tsx
+@@ -101 +101 @@
+-  <p className={closed?'wp-shell-closed text-secondary text-sm':'sr-only'} role="status">{message}</p>
++  <p className="wp-shell-closed text-secondary text-sm" role="status">{closed?message:<>Disconnected preview · Sign-in unavailable<span className="sr-only">. {message}</span></>}</p>
+diff --git a/plugin/web/apps-sdk-ui/src/Calendar.tsx b/plugin/web/apps-sdk-ui/src/Calendar.tsx
+--- a/plugin/web/apps-sdk-ui/src/Calendar.tsx
++++ b/plugin/web/apps-sdk-ui/src/Calendar.tsx
+@@ -6 +5,0 @@
+-import {fictionalCalendar} from './calendar-sample';
+@@ -81 +80 @@
+- const [example,setExample]=useState(Boolean(fictionalItems)),[mode,setMode]=useState<Mode>('Month');
++ const example=false; const [mode,setMode]=useState<Mode>('Month');
+@@ -85,2 +84 @@
+- const exampleSnapshot=useMemo(()=>fictionalSnapshot??fictionalCalendar(fictionalDay),[fictionalDay,fictionalSnapshot]);
+- const snapshot=example?exampleSnapshot:actual&&!expired&&actual.expiresAt>performance.now()?actual:undefined;
++ const snapshot=actual&&!expired&&actual.expiresAt>performance.now()?actual:undefined;
+@@ -97 +95 @@
+- const status=example?'Fictional example · no account data':snapshot?snapshot.coverage==='selected-device-query-only'?(snapshot.truncated?'From this device · today, partial':'From this device · today only'):snapshot.truncated?'Selected calendars · partial snapshot':'Selected calendars · next 7 days':result.status==='loading'?'Loading calendar…':expired||result.status==='unavailable'?'Calendar unavailable':'Calendar not connected';
++ const status=snapshot?snapshot.coverage==='selected-device-query-only'?(snapshot.truncated?'From this device · today, partial':'From this device · today only'):snapshot.truncated?'Selected calendars · partial snapshot':'Selected calendars · next 7 days':result.status==='loading'?'Loading calendar…':expired||result.status==='unavailable'?'Calendar unavailable':'Calendar not connected';
+@@ -110 +108 @@
+-   <div className="wp-calendar-status-group"><span className="wp-calendar-state" role="status">{status}</span>{(example||!snapshot)&&<Button variant="ghost" color="secondary" aria-pressed={example} onClick={()=>{setExample(old=>!old);setMode('Month')}}>{example?'Hide example':'Show fictional example'}</Button>}</div>
++   <div className="wp-calendar-status-group"><span className="wp-calendar-state" role="status">{status}</span></div>
+diff --git a/plugin/web/apps-sdk-ui/src/HealthTab.tsx b/plugin/web/apps-sdk-ui/src/HealthTab.tsx
+--- a/plugin/web/apps-sdk-ui/src/HealthTab.tsx
++++ b/plugin/web/apps-sdk-ui/src/HealthTab.tsx
+@@ -4 +4 @@
+-import {disconnectedReadings, fictionalHealthExample, type HealthMetric, type HealthReadingByMetric, type HealthObservation} from './health-example';
++import {disconnectedReadings, type HealthMetric, type HealthReadingByMetric, type HealthObservation} from './health-example';
+@@ -97,8 +97 @@
+- const [showExample,setShowExample]=useState(false);
+- const [showWeek,setShowWeek]=useState(false);
+- const [historyMetric,setHistoryMetric]=useState<HealthMetric>('sleep');
+- const example=showExample?fictionalHealthExample:null;
+- const readings=example?.latest.readings??disconnectedReadings;
+- const history=example?projectHealthHistory([example.latest,...example.history],historyMetric):[];
+- const reported=history.filter(x=>x.reading.state==='reported').length;
+- const trend=example?projectHealthTrend(example.heartRate):null;
++ const readings=disconnectedReadings;
+@@ -107,8 +100,3 @@
+-  <div className="wp-health-context">
+-   {example?<p><strong>Fictional example</strong><span className="text-secondary"> · <time dateTime={example.latest.day}>{dayLabel(example.latest.day,true)}</time></span></p>:<p className="text-secondary">Noop · Not connected</p>}
+-   <Button size="2xl" color="secondary" variant="ghost" className="wp-health-sample" aria-label={showExample?'Hide fictional example':'Show fictional example'} aria-pressed={showExample} onClick={e=>{if(!e.nativeEvent.isTrusted)return;setShowExample(!showExample);setShowWeek(false);setHistoryMetric('sleep');}}>
+-    {showExample?<X width={18} height={18} aria-hidden="true"/>:'Fictional example'}
+-   </Button>
+-  </div>
+-  <dl className="wp-health-rings" aria-label={example?'Fictional Noop readings':'Unavailable health readings'}>
+-   {prominent.map(metric=><MetricRing key={metric} metric={metric} readings={readings} day={example?.latest.day??null}/>)}
++  <div className="wp-health-context"><p className="text-secondary">Noop · Not connected</p></div>
++  <dl className="wp-health-rings" aria-label="Unavailable health readings">
++   {prominent.map(metric=><MetricRing key={metric} metric={metric} readings={readings} day={null}/>)}
+@@ -116,2 +103,0 @@
+-  {trend&&<HeartRateTrend trend={trend}/>}
+-  {example&&<RecentMeasurements readings={readings} observations={example.observations} day={example.latest.day}/>}
+@@ -119,10 +105 @@
+-   {example&&<section aria-label="Fictional seven-day readings" className="wp-health-history">
+-    <Button size="2xl" className="wp-health-week-toggle" color="secondary" variant="ghost" pill={false} aria-label={showWeek?'Hide 7 days':'View 7 days'} aria-expanded={showWeek} aria-controls="health-week" onClick={e=>{if(e.nativeEvent.isTrusted)setShowWeek(!showWeek);}}><span>7-day readings</span><Caret/></Button>
+-    <div id="health-week" hidden={!showWeek}>
+-     <div className="wp-health-history-controls"><label><span className="sr-only">History metric</span><select value={historyMetric} onChange={e=>{const chosen=metrics.find(([key])=>key===e.currentTarget.value);if(chosen)setHistoryMetric(chosen[0]);}}>{metrics.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><span className="text-secondary" aria-live="polite">{reported} of {history.length} days reported</span></div>
+-     <ul aria-label="Fictional seven-day readings" className="wp-health-week" key={historyMetric}>
+-      {history.map(({day,reading,readings,delta})=><li key={day}>{reading.state==='reported'?<details className="wp-health-day"><summary className="wp-health-history-row"><time dateTime={day}>{dayLabel(day)}</time><strong>{formatReading(historyMetric,readings,historyMetric!=='strain')}</strong><Caret/></summary><div className="wp-health-history-detail text-secondary"><ReadingDetails reading={reading}/>{delta!==null&&<span>{describeDayChange(historyMetric,delta)}</span>}</div></details>:<div className="wp-health-history-row"><time dateTime={day}>{dayLabel(day)}</time><span className="text-secondary">{unavailable[reading.state]}</span></div>}</li>)}
+-     </ul>
+-    </div>
+-   </section>}
+-   <details key={showExample?'example':'disconnected'} className="wp-health-disclosure"><summary><span>{example?'Sources & definitions':'What metrics mean'}</span><Caret/></summary><SourceRows readings={readings} includeSources={Boolean(example)}/></details>
++   <details className="wp-health-disclosure"><summary><span>What metrics mean</span><Caret/></summary><SourceRows readings={readings} includeSources={false}/></details>
+diff --git a/plugin/web/apps-sdk-ui/src/Learning.tsx b/plugin/web/apps-sdk-ui/src/Learning.tsx
+--- a/plugin/web/apps-sdk-ui/src/Learning.tsx
++++ b/plugin/web/apps-sdk-ui/src/Learning.tsx
+@@ -4 +4 @@
+-import {fictionalLearningLibrary,learningTitle,learningUrl,linkHost,createLearningRequest,type LearningFolder,type LearningItem,type LearningItemKind,type LearningLibrary,type LearningSnapshot,type LearningCreateRequest,type LearningProposal} from './learning-contract';
++import {learningTitle,learningUrl,linkHost,createLearningRequest,type LearningFolder,type LearningItem,type LearningItemKind,type LearningLibrary,type LearningSnapshot,type LearningCreateRequest,type LearningProposal} from './learning-contract';
+@@ -137 +137 @@
+-  const [demo,setDemo]=useState(false),[library,setLibrary]=useState<LearningLibrary>(fictionalLearningLibrary);
++  const demo=false; const [library,setLibrary]=useState<LearningLibrary>({folders:[],items:[]});
+@@ -163,2 +162,0 @@
+-  const showExample=()=>{generation.current++;commitAttempt(null);setLibrary(fictionalLearningLibrary());setSelected(null);setForm(null);setQuery('');setDemo(true);};
+-  const leaveExample=()=>{setQuery('');setDemo(false);setSelected(null);setForm(null);setLibrary(fictionalLearningLibrary());};
+@@ -203 +201 @@
+-    <header className="learning-head"><div><h2>Learning</h2>{observed&&<time className="learning-muted" dateTime={live!.observedAt}>Library as of {observed}</time>}</div>{demo&&<Button variant="ghost" color="secondary" className="learning-exit" onClick={leaveExample}>Exit example</Button>}</header>
++    <header className="learning-head"><div><h2>Learning</h2>{observed&&<time className="learning-muted" dateTime={live!.observedAt}>Library as of {observed}</time>}</div></header>
+@@ -208 +205,0 @@
+-      <Button variant="ghost" color="secondary" onClick={showExample}>Show fictional example</Button>
+diff --git a/plugin/web/apps-sdk-ui/src/health-example.ts b/plugin/web/apps-sdk-ui/src/health-example.ts
+--- a/plugin/web/apps-sdk-ui/src/health-example.ts
++++ b/plugin/web/apps-sdk-ui/src/health-example.ts
+@@ -40,19 +39,0 @@
+-const missing = { state: 'missing' } as const;
+-const pending = { state: 'pending' } as const;
+-const sleep = (day: string, value: number, performance?: number): HealthReadingByMetric['sleep'] => ({
+-  state: 'reported', source: 'Noop', value, window: 'Main sleep',
+-  measurement: { kind: 'day', day },
+-  ...(performance===undefined?{}:{performance:{source:'Noop' as const, value:performance,day}}),
+-});
+-const recovery = (day: string, value: number): HealthReadingByMetric['recovery'] => ({
+-  state: 'reported', source: 'Noop', value, measurement: { kind: 'day', day },
+-});
+-const strain = (day: string, value: number): HealthReadingByMetric['strain'] => ({
+-  state: 'reported', source: 'Noop', value, scaleMax: 100,
+-  measurement: { kind: 'day', day },
+-});
+-const hrv = (day: string, value: number): HealthReadingByMetric['hrv'] => ({
+-  state: 'reported', source: 'Noop', value, method: 'RMSSD', window: 'Main sleep',
+-  measurement: { kind: 'day', day },
+-});
+-
+@@ -64,37 +44,0 @@
+-const recentDay = '2042-05-14';
+-export const fictionalHealthExample: {
+-  synthetic: true;
+-  timeZone: 'UTC';
+-  latest: HealthDay;
+-  history: readonly HealthDay[];
+-  observations: readonly HealthObservation[];
+-  heartRate: HealthHeartRateTrend;
+-} = {
+-  synthetic: true,
+-  timeZone: 'UTC',
+-  latest: {
+-    day: recentDay,
+-    readings: {
+-      sleep: sleep(recentDay, 444, 84), recovery: recovery(recentDay, 78),
+-      strain: strain(recentDay, 61), hrv: hrv(recentDay, 46),
+-    },
+-  },
+-  history: [
+-    { day: '2042-05-13', readings: {sleep:sleep('2042-05-13',415),recovery:recovery('2042-05-13',64),strain:strain('2042-05-13',0),hrv:hrv('2042-05-13',38)} },
+-    { day: '2042-05-12', readings: {sleep:sleep('2042-05-12',438),recovery:recovery('2042-05-12',71),strain:strain('2042-05-12',54),hrv:missing} },
+-    { day: '2042-05-11', readings: {sleep:sleep('2042-05-11',449),recovery:recovery('2042-05-11',76),strain:strain('2042-05-11',38),hrv:missing} },
+-    { day: '2042-05-10', readings: {sleep:missing,recovery:missing,strain:missing,hrv:missing} },
+-    { day: '2042-05-09', readings: {sleep:sleep('2042-05-09',401),recovery:recovery('2042-05-09',54),strain:pending,hrv:missing} },
+-    { day: '2042-05-08', readings: {sleep:sleep('2042-05-08',424),recovery:recovery('2042-05-08',68),strain:strain('2042-05-08',47),hrv:missing} },
+-  ],
+-  observations: [
+-    {metric:'restingHr',value:56,source:'Noop',day:recentDay,window:'Main sleep'},
+-    {metric:'respiration',value:15.2,source:'Noop',day:recentDay,window:'Main sleep'},
+-    {metric:'skinTempDeviation',value:0.2,source:'Noop',day:recentDay,window:'Daily baseline'},
+-  ],
+-  heartRate: {
+-    source:'Noop',kind:'hourly-mean-heart-rate',from:`${recentDay}T06:00:00Z`,toExclusive:`${recentDay}T18:00:00Z`,
+-    // The gap is deliberate. Neither missing hour is rendered as zero or bridged.
+-    points:[55,59,73,84,null,79,97,110,88,71,null,66].map((bpm,i)=>({at:`${recentDay}T${String(6+i).padStart(2,'0')}:00:00Z`,bpm})),
+-  },
+-};
+diff --git a/plugin/web/apps-sdk-ui/src/learning-contract.ts b/plugin/web/apps-sdk-ui/src/learning-contract.ts
+--- a/plugin/web/apps-sdk-ui/src/learning-contract.ts
++++ b/plugin/web/apps-sdk-ui/src/learning-contract.ts
+@@ -60,16 +59,0 @@
+-export function fictionalLearningLibrary():LearningLibrary{
+-  return {
+-    folders:[
+-      {id:'example-design',title:'Design & development',version:0},
+-      {id:'example-languages',title:'Languages',version:0},
+-      {id:'example-reading',title:'Reading list',version:0},
+-    ],
+-    items:[
+-      {id:'example-course-1',folderId:'example-design',kind:'course',title:'Foundations of product design',url:'https://example.com/courses/product-design',version:0},
+-      {id:'example-link-1',folderId:'example-design',kind:'link',title:'Course notes & exercises',url:'https://example.com/course-notes',version:0},
+-      {id:'example-course-2',folderId:'example-languages',kind:'course',title:'Spanish essentials',url:'https://example.com/courses/spanish',version:0},
+-      {id:'example-link-2',folderId:'example-reading',kind:'link',title:'Introduction to distributed systems',url:'https://example.com/reading/distributed-systems',version:0},
+-    ],
+-  };
+-}
+-

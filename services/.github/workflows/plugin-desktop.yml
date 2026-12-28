@@ -1,0 +1,203 @@
+name: Waypoint desktop and Web shell release
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ['plugin/desktop/**','plugin/web-shell/**','plugin/web/**','.github/workflows/plugin-desktop.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.repository == 'review-required/waypoint-services' && github.repository_id == '0' && github.event.repository.private == true && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.id == github.event.repository.id) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      desktop_rebuild: ${{ steps.desktop.outputs.rebuild }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: 3.13.12
+      - name: Check exact source inventory and classify intentional Desktop member change
+        id: desktop
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          python3 -B ci/source_guard.py
+          case "$EVENT" in push) base="$BEFORE";; pull_request) base="$PR_BASE";; *) exit 2;; esac
+          [[ "$base" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$base^{commit}"
+          git merge-base --is-ancestor "$base" HEAD
+          # Only changes to the five installed Desktop members request a new
+          # Desktop release. Hosted UI, package checks and docs do not.
+          if git diff --quiet "$base" HEAD -- plugin/desktop/plugin.json plugin/desktop/mcp.json plugin/desktop/server.py plugin/desktop/view.html plugin/desktop/assets/icon.svg; then
+            echo "rebuild=false" >> "$GITHUB_OUTPUT"
+          else
+            test "$?" = 1
+            python3 -B - "$base" <<'PY'
+          import json,re,subprocess,sys
+          def version(raw):
+              value=json.loads(raw)["version"]
+              if not isinstance(value,str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",value):
+                  raise ValueError("Invalid Desktop version")
+              return tuple(map(int,value.split(".")))
+          previous=version(subprocess.check_output(["git","show",sys.argv[1]+":plugin/desktop/plugin.json"]))
+          current=version(open("plugin/desktop/plugin.json","rb").read())
+          if current<=previous:
+              raise SystemExit("Changed Desktop shell requires a separately reviewed newer version and checksum pin.")
+          PY
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate actual disconnected Desktop resource and protocol
+        run: python3 -B plugin/desktop/test_desktop.py
+      - name: Verify retained immutable Desktop release (no UI rebuild or ZIP output)
+        if: steps.desktop.outputs.rebuild == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          version=$(python3 -c 'import json,re; v=json.load(open("plugin/desktop/plugin.json"))["version"]; assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",v); print(v)')
+          zip="waypoint-desktop-v$version.zip"
+          d=$(mktemp -d "$RUNNER_TEMP/waypoint-desktop-retained.XXXXXXXX")
+          trap 'rm -f -- "$d/$zip" "$d/$zip.sha256"; rmdir -- "$d"' EXIT
+          gh release download "waypoint-desktop-v$version" --repo review-required/waypoint-services --pattern "$zip" --pattern "$zip.sha256" --dir "$d"
+          mkdir -m 700 "$RUNNER_TEMP/waypoint-release"
+          python3 -B plugin/desktop/package_release.py --verify-existing "$d/$zip" --checksum "$d/$zip.sha256" --receipt "$RUNNER_TEMP/waypoint-release/DESKTOP-SHELL-RETAINED.json"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: steps.desktop.outputs.rebuild == 'true'
+        with:
+          node-version: 26.7.0
+      - name: Rebuild intentional new disconnected Desktop version without examples
+        if: steps.desktop.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          test "$(npm --version)" = 11.19.0
+          d="$(mktemp -d "$RUNNER_TEMP/waypoint-desktop-rebuild.XXXXXXXX")"
+          trap 'rm -rf -- "$d"' EXIT
+          mkdir "$d/home" "$d/deps" "$d/cache"
+          touch "$d/usercfg" "$d/globalcfg"
+          cp plugin/web/apps-sdk-ui/package{,-lock}.json "$d/deps/"
+          (cd "$d/deps"; env HOME="$d/home" NPM_CONFIG_USERCONFIG="$d/usercfg" NPM_CONFIG_GLOBALCONFIG="$d/globalcfg" npm ci --ignore-scripts --no-audit --no-fund --cache "$d/cache")
+          python3 -B plugin/desktop/build_desktop.py --review-only --npm-cache "$d/cache" --output "$d/owner.html"
+          python3 -B plugin/desktop/package_view.py "$d/owner.html" "$d/view.html"
+          cmp "$d/view.html" plugin/desktop/view.html
+          python3 -B plugin/desktop/package_release.py "$RUNNER_TEMP/waypoint-release"
+      - name: Validate independent portable Web shell on main (live Connect review required)
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        env:
+          WAYPOINT_WEB_SHELL_REVIEW: ${{ secrets.WAYPOINT_WEB_SHELL_REVIEW }}
+        run: python3 -B plugin/web-shell/build.py --out "$RUNNER_TEMP/waypoint-release"
+      - name: Validate source-only Web shell on pull requests (no protected review)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: python3 -B plugin/web-shell/build.py --out "$RUNNER_TEMP/waypoint-release"
+      - name: Retain stable shell source separately (not an installer)
+        id: shell_source
+        run: |
+          set -euo pipefail
+          umask 077
+          stage=$(mktemp -d "$RUNNER_TEMP/waypoint-web-shell-source.XXXXXXXX")
+          echo "stage=$stage" >>"$GITHUB_OUTPUT"
+          python3 -B plugin/web-shell/build.py --source-only --out "$stage/source"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-web-shell-SOURCE-NOT-INSTALLABLE
+          path: ${{ steps.shell_source.outputs.stage }}/source/plugin-shell-SOURCE-NOT-INSTALLABLE/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Clean only this job's shell-source staging files
+        if: always() && steps.shell_source.outputs.stage != ''
+        shell: bash
+        env:
+          STAGE: ${{ steps.shell_source.outputs.stage }}
+        run: |
+          set -euo pipefail
+          [[ "$STAGE" == "$RUNNER_TEMP"/waypoint-web-shell-source.* && -d "$STAGE" && ! -L "$STAGE" ]]
+          base="$STAGE/source"
+          source="$base/plugin-shell-SOURCE-NOT-INSTALLABLE"
+          [[ ! -L "$base" && ! -L "$source" && ! -L "$source/assets" ]]
+          if [[ -d "$source" ]]; then
+            rm -f -- "$source"/{plugin.json,contract.json,assets/icon.png,SHA256SUMS,SOURCE-NOT-INSTALLABLE.txt}
+            [[ ! -d "$source/assets" ]] || rmdir -- "$source/assets"
+            rmdir -- "$source"
+          fi
+          [[ ! -d "$base" ]] || rmdir -- "$base"
+          rmdir -- "$STAGE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-qualified-release-assets
+          path: ${{ runner.temp }}/waypoint-release
+          retention-days: 3
+          if-no-files-found: error
+  release:
+    needs: verify
+    if: ${{ github.repository == 'review-required/waypoint-services' && github.repository_id == '0' && github.event.repository.private == true && github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.forced && !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: waypoint-qualified-release-assets
+          path: ${{ runner.temp }}/waypoint-release
+      - name: Publish only new immutable verified shell versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DESKTOP_REBUILD: ${{ needs.verify.outputs.desktop_rebuild }}
+        working-directory: ${{ runner.temp }}/waypoint-release
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          repo=review-required/waypoint-services
+          desktop=(waypoint-desktop-v*.zip)
+          case "$DESKTOP_REBUILD" in
+            true) test "${#desktop[@]}" = 1;;
+            false) test "${#desktop[@]}" = 0; test -f DESKTOP-SHELL-RETAINED.json;;
+            *) exit 2;;
+          esac
+          web=(waypoint-web-v*.zip)
+          test "${#web[@]}" -le 1
+          exact_release(){
+            local zip="$1" tag="$2" latest="$3"
+            [[ "$zip" =~ ^waypoint-(desktop|web)-v[0-9]+\.[0-9]+\.[0-9]+\.zip$ ]]
+            sha256sum -c "$zip.sha256"
+            local expected; expected=$(sha256sum "$zip" | cut -d' ' -f1)
+            verify_existing(){
+              local work; work=$(mktemp -d)
+              if gh release download "$tag" --repo "$repo" --pattern "$zip" --dir "$work" >/dev/null 2>&1; then
+                local actual; actual=$(sha256sum "$work/$zip" | cut -d' ' -f1)
+                rm -rf "$work"
+                test "$actual" = "$expected" || { echo "Release version collision: bump the changed shell version. Existing asset preserved."; return 1; }
+              else
+                rm -rf "$work"; return 1
+              fi
+            }
+            if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+              verify_existing
+              echo "$tag is unchanged; keeping the existing known-good download."
+              return
+            fi
+            local notes="Verified private Waypoint distribution. No server deployment or client enrollment occurs in this workflow."
+            if [[ "$zip" == waypoint-desktop-* ]]; then notes="$notes Desktop shows the real shared dashboard in disconnected mode. $(cat WEB-SHELL-GATE.txt)"; fi
+            if ! gh release create "$tag" "$zip" "$zip.sha256" --repo "$repo" --target "$GITHUB_SHA" --title "$tag" --notes "$notes" --latest="$latest"; then
+              verify_existing
+            fi
+            verify_existing
+          }
+          if [[ "$DESKTOP_REBUILD" == true ]]; then
+            exact_release "${desktop[0]}" "${desktop[0]%.zip}" true
+          else
+            echo 'Verified existing Desktop shell retained; no publication or new Desktop ZIP.'
+          fi
+          if [[ "${#web[@]}" -eq 1 ]]; then
+            exact_release "${web[0]}" "${web[0]%.zip}" false
+          else
+            cat WEB-SHELL-GATE.txt
+          fi

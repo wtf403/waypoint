@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!mcp-env.d.ts
+!index.ts
+!runtime.ts
+!src/
+!src/**
+!views/
+!views/dashboard/
+!views/dashboard/contract.ts
+!views/dashboard/styles.source.css
+!views/dashboard/view.tsx

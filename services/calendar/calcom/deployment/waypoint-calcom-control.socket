@@ -1,0 +1,15 @@
+[Unit]
+Description=Waypoint Cal.com local root owner control
+[Socket]
+ListenStream=/run/waypoint-calcom/control.sock
+SocketUser=root
+SocketGroup=root
+SocketMode=0600
+DirectoryMode=0755
+Accept=no
+Service=waypoint-calcom.service
+FileDescriptorName=control
+RemoveOnStop=yes
+Backlog=8
+[Install]
+WantedBy=sockets.target

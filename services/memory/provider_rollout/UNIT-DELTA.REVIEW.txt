@@ -1,0 +1,33 @@
+REVIEW ONLY / not an installable unit / no credential content.
+Exact active fragment preimage SHA256 6b4efa905f8019752f16f044e38ff935f070101c46c72be1ec1fb1041b122552.
+Path /etc/systemd/system/mem0-private.service. Keep exact [Unit], [Service]
+primary User=mem0-private, Group=mem0-client, StateDirectory=mem0-private,
+RuntimeDirectory=mem0-private, modes, UMask, original principal credential,
+private network/sandbox, resource limits, stop/restart policy.
+maintenance_guard requires DropInPaths empty, original unit fragment path,
+primary user/group, state directory and MainPID binding. Do NOT add drop-in.
+Future separately approved optional activation: root reviews exact base-unit
+revision, replaces existing ExecStart only to pin old immutable venv:
+  ExecStart=/usr/bin/env /opt/mem0-private/releases/48b95c53a0c8cad0/venv/bin/python /opt/mem0-private/current/service.py
+Keep new release model in its own exact relative model/ directory.
+Only after dedicated group/path/protected inputs are provisioned, add
+reviewed lines within [Service] of exact base fragment (not applied here):
+  Environment=MEM0_RECENT_ENABLED=1
+  ReadWritePaths=/run/mem0-recent
+  LoadCredential=mem0-recent-policy.json:<root-protected reviewed source>
+  LoadCredential=MEM0_RECENT_CONTROL_KEY:<root-protected reviewed source>
+  LoadCredential=MEM0_RECENT_READ_KEY:<root-protected reviewed source>
+Credential mounts expected root:root 0440 as existing provider principal
+loader; validate metadata and actual service namespace before activation.
+No actual credentials generated/read/provisioned. Raw dedicated 32-byte key
+material only (different keys), no current general token/share.
+Root-provisioned independent group mem0-recent-bridge with distinct gid,
+runtime directory /run/mem0-recent mem0-private:mem0-recent-bridge mode
+2750 (root-owned exact tmpfiles rule proposed, verify before applying).
+No group change for current mem0-client. Do not grant sidebar runtime or
+unrelated users. Separate waypoint-auth deployment/restart adds only
+dedicated supplementary group and loads dedicated bridge credentials.
+Service DynamicUser UID/GID verified after restart and pinned in protected
+provider policy; if identity drifts, deny and review deliberate rebind.
+No actual unit, tmpfiles, group, directory, credentials, listener or service
+changes by this stage.

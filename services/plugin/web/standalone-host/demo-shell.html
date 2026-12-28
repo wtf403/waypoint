@@ -1,0 +1,123 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waypoint · fictional local fixture, not a live account</title>
+<style>html,body{margin:0;font-family:system-ui,sans-serif;} .demo{height:32px;display:flex;align-items:center;justify-content:center;background:#f2eafa;color:#582b83;font-size:12px;font-weight:600;} iframe{display:block;border:0;width:100%;height:calc(100dvh - 32px);}html[data-theme=dark]{background:#212121;color:#ececec;}html[data-theme=dark] .demo{background:#38264f;color:#e2d1fa;}</style>
+<div class="demo">Fictional dashboard · no account data <a id="exit-example" href="/" style="margin-left:12px;color:inherit;text-underline-offset:2px">Exit example</a></div>
+<iframe id="app" sandbox="allow-scripts"></iframe>
+<script>
+const frame=document.querySelector('iframe');window.opens=[];const opt=new URLSearchParams(location.search);window.calls=[];window.fixtureMode="matrix";window.mode='valid';window.fixtureInitialized=false;
+const themeQuery=matchMedia('(prefers-color-scheme:dark)'),themeChoice=opt.get('theme');
+const fixtureTheme=()=>themeChoice==='dark'||themeChoice==='light'?themeChoice:themeQuery.matches?'dark':'light';
+const outerTheme=()=>{document.documentElement.dataset.theme=fixtureTheme();document.documentElement.style.colorScheme=fixtureTheme();};
+outerTheme();themeQuery.addEventListener('change',()=>{outerTheme();if(themeChoice!=='dark'&&themeChoice!=='light'&&window.fixtureInitialized)frame.contentWindow.postMessage({jsonrpc:'2.0',method:'ui/notifications/host-context-changed',params:{theme:fixtureTheme()}},'*');});
+
+const civilDay=d=>d.toISOString().slice(0,10);
+const current='2026-12-25';
+const days=[];
+let seed=0x19fa7b93;
+const rng=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+for(let i=364;i>=0;i--){
+ const d=new Date(current+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-i);
+ const date=civilDay(d),week=Math.floor(i/7),q=Math.floor(101*rng());
+ if(i>28&&(week%17===8||q<5)){days.push({date,state:'unknown'});continue;}
+ if(i>6&&q<14){days.push({date,state:'unscheduled'});continue;}
+ // Fictional streaks and fallow periods, not a daily repeated pattern.
+ const threshold=week%11===2||week%11===3?74:week%9===5?32:53;
+ const done=i===0?7:i<7?[7,9,4,8,6,11,10][i]:q<threshold?0:q<75?2:q<91?5:q<97?8:q<100?10:12;
+ days.push({date,state:'covered',done,total:12});
+}
+const fixtureNames=['Take a walk','Read 10 pages','Plan tomorrow','Meditate','Log mood','Practice Spanish','Journal','Stretch for 10 minutes','No phone before bed','Drink water','Review coursework','Prepare tomorrow’s desk'];
+const rows=fixtureNames.map((title,index)=>({key:'fixture-'+index,title,days:days.map((day,i)=>({
+ date:day.date,state:day.state==='covered'?((day.date===current?index:(index+i*5)%12)<day.done?'completed':day.date===current?'pending':'missed'):day.state,
+}))}));
+const sampleHabit={
+ status:'ready',stats:{schemaVersion:1,kind:'waypoint.widget-stats',synthetic:false,availability:'ready',done:7,scheduled_total:12,streak_days:7,date:current},
+ habits:rows.map((row,index)=>({id:'fixture-'+index,day:current,version:1,title:row.title,done:index<7})),
+ reminders:{schemaVersion:1,timeZone:'UTC',lastSyncedAt:'2026-12-25T14:00:00Z',streak:7,days},
+ habitHistory:{schemaVersion:1,coverage:'verified-selected-lists',timeZone:'UTC',lastSyncedAt:'2026-12-25T14:00:00Z',
+ expiresInMs:900000,firstDate:days[days.length-90].date,lastDate:current,rows},
+};
+for(const row of sampleHabit.habitHistory.rows)row.days=row.days.slice(-90);
+const list=i=>'list-'+i.toString(16).padStart(64,'0'),task=i=>'task-'+i.toString(16).padStart(64,'0');
+const node=(i,title,parent,dueDate,group,done=false)=>({key:task(i),title,parentKey:parent===null?null:task(parent),dueDate,group,done});
+const today='2026-12-25';
+const groups=[
+ {key:list(3),title:'Habits',nodes:fixtureNames.map((title,i)=>node(20+i,title,null,today,'today',i<7))},
+ {key:list(1),title:'Personal',nodes:[
+  node(1,'Weekend errands',null,today,'today'),
+  node(2,'Return library book',1,today,'today'),
+  node(3,'Pick up groceries',1,'2026-12-26','upcoming'),
+  node(4,'Make shopping list',3,null,'undated',true),
+  node(5,'Book a haircut',null,null,'undated'),
+  node(10,'Completed project',null,null,'undated',true),
+  node(11,'Open follow-up',10,null,'undated'),
+ ]},
+ {key:list(2),title:'Projects',nodes:[
+  node(6,'Prepare presentation',null,'2026-12-27','upcoming'),
+  node(7,'Outline key points',6,null,'undated'),
+  node(8,'Draft opening slide',7,today,'today'),
+ ]},
+];
+const reminderRows=groups.flatMap(l=>l.nodes.filter(n=>!n.done).map(n=>({title:n.title,listTitle:l.title,dueDate:n.dueDate,group:n.group})));
+function sampleReminders(){
+ if(window.mode==='disconnected')return {status:'disconnected',view:'tasks'};
+ if(window.mode==='stale')return {schemaVersion:1,view:'tasks',items:{status:'stale'},aggregate:{status:'unavailable'}};
+ const tree=structuredClone({schemaVersion:1,kind:'verified-selected-list-graph',lists:groups});
+ if(window.mode==='invalid-tree')tree.lists[0].nodes[1].parentKey=task(999);
+ return {schemaVersion:1,view:'tasks',items:{status:'ready',observedAt:'2026-12-25T22:00:00Z',timeZone:'UTC',expiresInMs:120000,coverage:'unknown',rows:reminderRows,truncated:false,...(window.mode==='legacy'?{}:{tree})},aggregate:{status:'unavailable'}};
+}
+// An explicitly fictional account adapter: IDs and records generated here, no external calls.
+const listV3=i=>'list-'+i.toString(16).padStart(64,'0');const taskV3=i=>'task-'+i.toString(16).padStart(64,'0');
+const listCatalog=[{listAlias:listV3(1),title:'Habits'},{listAlias:listV3(2),title:'Personal'},{listAlias:listV3(3),title:'Study'},{listAlias:listV3(4),title:'Projects'}];
+const accountCatalog={schemaVersion:3,status:'ready',kind:'owner-private-reminders-catalog',coverage:'unknown',expiresInMs:60000,lists:listCatalog};
+const dayV3=new Date().toISOString().slice(0,10);
+function currentList(alias){const l=listCatalog.find(r=>r.listAlias===alias);if(!l)return null;const i=listCatalog.indexOf(l)*10;
+ const make=(j,title,parent=null,done=false,recurrence=null)=>({id:taskV3(i+j),list_id:alias,title,due_date:dayV3,completed:done,completed_at:done?dayV3+'T08:00:00Z':null,parent_id:parent===null?null:taskV3(i+parent),recurrence,due_source:'provider-record',completion_source:'provider-record-only'});
+ const items= l.title==='Habits'?[make(1,'Read 10 pages',null,false,{kind:'linked-rule',frequency:'daily',interval:1}),make(2,'Highlight one idea',1),make(3,'Save one note',1,true),make(4,'Walk outside'),make(5,'Practice vocabulary',null,false,{kind:'linked-rule',frequency:'weekly',interval:1})]:[make(1,'Review '+l.title.toLowerCase()+' plan'),make(2,'Prepare next steps',1),make(3,'Check completed task',1,true)];
+ return {schemaVersion:3,status:'ready',kind:'owner-private-reminders-current-list',listAlias:alias,title:l.title,expiresInMs:60000,timeZone:'UTC',day:dayV3,currentRecords:{schema_version:2,status:'ready',observation:'current-provider-records',coverage:'unknown',occurrence_coverage:'unknown',items}};
+}
+const notebookFixture={"content":[],"structuredContent":{"status":"ready","count":2},"_meta":{"notebookLearningV1":{"schemaVersion":1,"kind":"waypoint.notebook.learning","status":"ready","observedAt":"2027-01-01T00:30:00.000Z","expiresInMs":280000,"courses":[{"id":"4009b41f7a1f94f9d014a4e68c035fe539186b6fe4d03b21809ee080b594e783","kind":"notebook","provider":"gemini-notebook","title":"Fictional Notebook course","createdAt":"2027-01-01T00:28:20.000Z","sourceCount":1,"sourceCountTruncated":true,"openUrl":null,"thumbnailKind":"notebook-placeholder"},{"id":"5d6a91220197a7d362f774c6a5b15d6245c00456ffafc1909d5a7b70b1602531","kind":"notebook","provider":"gemini-notebook","title":null,"createdAt":null,"sourceCount":0,"sourceCountTruncated":false,"openUrl":null,"thumbnailKind":"notebook-placeholder"}]}}};
+notebookFixture._meta.notebookLearningV1.observedAt=new Date().toISOString();
+const sampleMemory={state:'ready',schemaVersion:1,items:[{id:'00000000-0000-4000-8000-000000000001'},{id:'00000000-0000-4000-8000-000000000002'}]};
+function reply(event,id,result){event.source.postMessage({jsonrpc:'2.0',id,result},'*')}
+window.addEventListener('message',event=>{
+ if(event.source!==frame.contentWindow)return;
+ const m=event.data;if(!m||m.jsonrpc!=='2.0')return;
+ if(m.method==='ui/initialize'){reply(event,m.id,{protocolVersion:'2026-01-26',hostCapabilities:opt.get('links')==='off'?{}:{openLinks:{}},hostContext:{theme:fixtureTheme()}});return;}
+ if(m.method==='ui/notifications/initialized'){window.fixtureInitialized=true;return;}
+ if(m.method==='ui/open-link'){opens.push(m.params); reply(event,m.id,opt.get('links')==='deny'?{isError:true}:{});return;}
+ if(m.method!=='tools/call')return;
+ calls.push(m.params);
+ const p=m.params;let fixture;
+ if(p.name==='notebook.learning.selected'&&Object.keys(p.arguments).length===0){reply(event,m.id,notebookFixture);return;}
+ else if(p.name==='reminders.account_catalog'&&Object.keys(p.arguments).length===0){reply(event,m.id,{content:[],structuredContent:opt.get('private')==='invalid'?accountCatalog:{status:'ready'},_meta:{remindersAccountV3:accountCatalog},isError:false,resultType:'complete'});return;}
+ else if(p.name==='reminders.account_current_list'&&Object.keys(p.arguments).length===1){const row=currentList(p.arguments.list_alias);reply(event,m.id,row?{content:[],structuredContent:{status:'ready'},_meta:{remindersAccountV3:row},isError:false,resultType:'complete'}:{content:[],structuredContent:{status:'unavailable'}});return;}
+ else if(p.name==='waypoint.progress'&&Object.keys(p.arguments).length===0)fixture=window.fixtureMode==="matrix"?sampleHabit:window.fixtureMode==="aggregate"?(({habitHistory,...rest})=>rest)(sampleHabit):{status:"disconnected"};
+ else if(p.name==='life_os.read'&&p.arguments.view==='tasks')fixture=sampleReminders();
+ else if(p.name==='memory.metadata_list'&&Object.keys(p.arguments).length===0)fixture=sampleMemory;
+ if(fixture)reply(event,m.id,{structuredContent:fixture});else reply(event,m.id,{isError:true});
+});
+const fixtureViews=['today','goals','tasks','calendar','memory','health','learning'];
+const validFixtureView=v=>typeof v==='string'&&fixtureViews.includes(v);
+const initialFixtureView=validFixtureView(location.hash.slice(6))&&location.hash.startsWith('#view=')?location.hash.slice(6):'today';
+const exampleExit=document.getElementById('exit-example');
+const saveFixtureView=view=>{if(!validFixtureView(view))return;history.replaceState(null,'','#view='+view);exampleExit.href='/#view='+view;};
+exampleExit.href='/#view='+initialFixtureView;
+window.addEventListener('message',event=>{if(event.source===frame.contentWindow&&event.data?.type==='waypoint-fixture-view')saveFixtureView(event.data.view)});
+// Per-tab, fictional-only state. No account or provider is involved.
+const demoGoalsKey='waypoint-fictional-goals-v1';
+const demoGoalsLimit=65536;
+window.addEventListener('message',event=>{
+ if(event.source!==frame.contentWindow||event.origin!=='null')return;
+ const m=event.data;if(!m||typeof m!=='object')return;
+ try{
+  if(m.type==='waypoint-demo-goals-request'){
+   const raw=sessionStorage.getItem(demoGoalsKey);
+   if(raw&&raw.length<=demoGoalsLimit)event.source.postMessage({type:'waypoint-demo-goals-state',state:JSON.parse(raw)},'*');
+  }else if(m.type==='waypoint-demo-goals-save'&&m.state?.version===1&&Array.isArray(m.state.goals)){
+   const raw=JSON.stringify(m.state);
+   if(raw.length<=demoGoalsLimit)sessionStorage.setItem(demoGoalsKey,raw);
+  }else if(m.type==='waypoint-demo-goals-reset')sessionStorage.removeItem(demoGoalsKey);
+ }catch{/* The example remains usable in memory when storage is unavailable. */}
+});
+const fixtureHtml=__INLINE_DEMO_JSON__;
+frame.srcdoc=fixtureHtml.replace('<head>','<head><meta name="waypoint-fixture-view" content="'+initialFixtureView+'">');
+</script>

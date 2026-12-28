@@ -1,0 +1,82 @@
+name: Waypoint memory verification and release review
+'on':
+  pull_request:
+    paths:
+    - memory/**
+    - sync/layout.py
+    - sync/source-layout.json
+    - sync/source-provenance.json
+    - ci/**
+    - plugin/app/**
+    - plugin/app.json
+    - plugin/SHA256SUMS
+    - sync/runtime/**
+    - learning/runtime/**
+    - .github/workflows/memory.yml
+  push:
+    branches:
+    - main
+    paths:
+    - memory/**
+    - sync/layout.py
+    - sync/source-layout.json
+    - sync/source-provenance.json
+    - ci/**
+    - plugin/app/**
+    - plugin/app.json
+    - plugin/SHA256SUMS
+    - sync/runtime/**
+    - learning/runtime/**
+    - .github/workflows/memory.yml
+  workflow_dispatch:
+    inputs:
+      request_review:
+        description: Request protected release-candidate review (no automatic deployment)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: waypoint-memory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: ${{ github.repository == 'review-required/waypoint-services' && github.repository_owner == 'review-required' && github.repository_id == '0' && github.event.repository.private == true && (github.event_name
+      != 'pull_request' || github.event.pull_request.head.repo.id == github.event.repository.id) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+      with:
+        python-version: 3.13.12
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: 22.23.4
+    - name: Install reviewed synthetic-fixture dependency locks
+      run: |-
+        set -euo pipefail
+        python3 -m pip install -r ci/runtime-fixture.lock
+        python3 -m pip check
+    - name: Build and verify memory independently
+      run: bash ci/verify-service.sh memory
+    - name: Package memory review-only artifact
+      run: python3 ci/package_review.py memory "$GITHUB_SHA" "$RUNNER_TEMP/waypoint-memory-REVIEW-ONLY.zip"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: waypoint-memory-review-only
+        path: ${{ runner.temp }}/waypoint-memory-REVIEW-ONLY.zip
+        if-no-files-found: error
+        retention-days: 3
+  release-review:
+    needs: verify
+    if: ${{ github.repository == 'review-required/waypoint-services' && github.repository_owner == 'review-required' && github.repository_id == '0' && github.event.repository.private == true && github.event_name
+      == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.request_review == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: waypoint-memory-review
+    steps:
+    - name: Review-only approval boundary
+      run: echo "Source/test artifact verified. No deployed receiver or provider authorization is configured for this service. No activation performed."

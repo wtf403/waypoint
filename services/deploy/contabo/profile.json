@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "review-required/waypoint-services",
+  "image_repository": "ghcr.io/review-required/waypoint-canonical-mcp",
+  "compose_image_variable": "WAYPOINT_CANONICAL_IMAGE",
+  "compose": "deploy/contabo/compose.yaml",
+  "mcp_use_package": "plugin/mcp-use-v2/package.json",
+  "mcp_use_entry": "plugin/mcp-use-v2/runtime.ts",
+  "desktop_manifest": "plugin/desktop/plugin.json",
+  "web_manifest": "plugin/web-shell/plugin.json",
+  "resource": "https://waypoint.403.wtf/mcp",
+  "issuer": "https://waypoint.403.wtf/api/auth",
+  "read_scope": "waypoint.canonical.read"
+}

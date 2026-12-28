@@ -1,0 +1,17 @@
+Schema only, not actual config and not deployable. Root must verify exact
+existing owner-to-provider mapping prior to protected provisioning. No actual
+account/principal IDs supplied or read; do not paste credentials in chat.
+Expected mem0-recent-policy.json (protected systemd credential):
+  schemaVersion: 1 (integer)
+  mode: owner-recent-readonly-v1
+  scope: memory.preview_recent_selected
+  dedicatedBindingApproved: true (only after exact reviewed owner decision)
+  accountRef: <verified Waypoint owner subject>
+  mem0Owner: <exact existing provider owner principal chosen/verified separately>
+  storeRef: <fixed opaque dedicated binding reference>
+  bridgeGid: <new distinct bridge group numeric id>
+  peerUid: <current verified waypoint-auth effective UID>
+  peerGid: <current verified waypoint-auth effective primary GID>
+No other fields. Provider checks current actual systemd unit/UID/GID,
+distinct provider/peer/bridge groups, and existing owner membership before
+reading dedicated keys. No records obtained on activation/proposal/approve.

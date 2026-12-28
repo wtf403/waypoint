@@ -1,0 +1,13 @@
+[Unit]
+Description=Private owner-selected Reminders connector for Waypoint
+[Socket]
+ListenStream=/run/waypoint-reminders/selected.sock
+Accept=yes
+MaxConnections=1
+SocketUser=sidebar-apps-waypoint
+SocketGroup=sidebar-apps-waypoint
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

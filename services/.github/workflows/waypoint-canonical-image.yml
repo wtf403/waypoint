@@ -1,0 +1,115 @@
+name: Waypoint canonical private image qualification
+on:
+  workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: Exact reviewed private main commit (build and publish private artifact only)
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: waypoint-canonical-image
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: >-
+      github.repository == 'review-required/waypoint-services' &&
+      github.repository_owner == 'review-required' &&
+      github.repository_id == '0' &&
+      github.event.repository.private == true &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.sha == inputs.approved_commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.4
+      - name: Verify exact private source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B ci/source_guard.py
+      - name: Retain stable shell source separately (not an installer)
+        id: shell_source
+        run: |
+          set -euo pipefail
+          umask 077
+          stage=$(mktemp -d "$RUNNER_TEMP/waypoint-web-shell-source.XXXXXXXX")
+          echo "stage=$stage" >>"$GITHUB_OUTPUT"
+          python3 -B plugin/web-shell/build.py --source-only --out "$stage/source"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-web-shell-SOURCE-NOT-INSTALLABLE
+          path: ${{ steps.shell_source.outputs.stage }}/source/plugin-shell-SOURCE-NOT-INSTALLABLE/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Clean only this job's shell-source staging files
+        if: always() && steps.shell_source.outputs.stage != ''
+        shell: bash
+        env:
+          STAGE: ${{ steps.shell_source.outputs.stage }}
+        run: |
+          set -euo pipefail
+          [[ "$STAGE" == "$RUNNER_TEMP"/waypoint-web-shell-source.* && -d "$STAGE" && ! -L "$STAGE" ]]
+          base="$STAGE/source"
+          source="$base/plugin-shell-SOURCE-NOT-INSTALLABLE"
+          [[ ! -L "$base" && ! -L "$source" && ! -L "$source/assets" ]]
+          if [[ -d "$source" ]]; then
+            rm -f -- "$source"/{plugin.json,contract.json,assets/icon.png,SHA256SUMS,SOURCE-NOT-INSTALLABLE.txt}
+            [[ ! -d "$source/assets" ]] || rmdir -- "$source/assets"
+            rmdir -- "$source"
+          fi
+          [[ ! -d "$base" ]] || rmdir -- "$base"
+          rmdir -- "$STAGE"
+      - name: Build immutable canonical runtime candidate
+        working-directory: plugin/mcp-use-v2
+        run: |
+          set -euo pipefail
+          docker build --pull -t "waypoint-canonical-local:$GITHUB_SHA" .
+          docker image inspect "waypoint-canonical-local:$GITHUB_SHA" --format '{{.Id}}'
+      - name: Verify real issuer binding and isolated container
+        working-directory: plugin/mcp-use-v2
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          (cd ../../sync/auth && npm ci --ignore-scripts --no-audit --no-fund)
+          npm run build:inline
+          npm run typecheck
+          MCP_USE_ANONYMIZED_TELEMETRY=false node verify_canonical.mjs
+          WAYPOINT_FIXTURE_IMAGE="waypoint-canonical-local:$GITHUB_SHA" MCP_USE_ANONYMIZED_TELEMETRY=false node verify_issuer_composition.mjs
+      - name: Publish exact immutable private artifact only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Existing non-private or unbound packages must never be repurposed.
+          code=$(gh api -i "/users/review-required/packages/container/waypoint-canonical-mcp" > "$RUNNER_TEMP/waypoint-package-meta" 2>/dev/null && echo ok || echo unavailable)
+          if [[ "$code" == ok ]]; then
+            python3 - "$RUNNER_TEMP/waypoint-package-meta" <<'PY'
+          import json,sys
+          body=open(sys.argv[1]).read().split('\n\n',1)[1]
+          value=json.loads(body)
+          assert value['visibility']=='private'
+          assert value['repository']['full_name']=='review-required/waypoint-services'
+          PY
+          else
+            # First publication is private by GHCR contract; fail closed for
+            # any error other than absent package. Unique package checked by owner.
+            grep -qE '^HTTP/[^ ]+ 404' "$RUNNER_TEMP/waypoint-package-meta"
+          fi
+          rm -f "$RUNNER_TEMP/waypoint-package-meta"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          ref="ghcr.io/review-required/waypoint-canonical-mcp:$GITHUB_SHA"
+          docker tag "waypoint-canonical-local:$GITHUB_SHA" "$ref"
+          docker push "$ref"
+          docker buildx imagetools inspect "$ref"
+          echo "Private build artifact only; no Coolify deployment, credentials, active app change, or live authorization."

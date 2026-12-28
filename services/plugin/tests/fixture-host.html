@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waypoint Reminders · fictional preview</title>
+<style>html,body{margin:0;background:#fff;font-family:system-ui,sans-serif}.sample{height:32px;display:grid;place-items:center;background:#f3edf9;color:#624487;font-weight:600;font-size:11px}iframe{display:block;border:0;width:100%;height:calc(100dvh - 32px)}</style>
+<div class="sample">Fictional preview · no account data</div><iframe id="app" sandbox="allow-scripts"></iframe>
+<script>
+const frame=document.getElementById('app');
+window.calls=[];window.mode='valid';
+const list=i=>'list-'+i.toString(16).padStart(64,'0'),task=i=>'task-'+i.toString(16).padStart(64,'0');
+const node=(i,title,parent,dueDate,group,done=false)=>({key:task(i),title,parentKey:parent===null?null:task(parent),dueDate,group,done});
+const today='2026-12-25';
+const groups=[
+ {key:list(1),title:'Personal',nodes:[
+  node(1,'Weekend errands',null,today,'today'),
+  node(2,'Return library book',1,today,'today'),
+  node(3,'Pick up groceries',1,'2026-12-26','upcoming'),
+  node(4,'Make shopping list',3,null,'undated',true),
+  node(5,'Book a haircut',null,null,'undated'),
+  node(10,'Completed project',null,null,'undated',true),
+  node(11,'Open follow-up',10,null,'undated'),
+ ]},
+ {key:list(2),title:'Projects',nodes:[
+  node(6,'Prepare presentation',null,'2026-12-27','upcoming'),
+  node(7,'Outline key points',6,null,'undated'),
+  node(8,'Draft opening slide',7,today,'today'),
+ ]},
+];
+const rows=groups.flatMap(l=>l.nodes.filter(n=>!n.done).map(n=>({title:n.title,listTitle:l.title,dueDate:n.dueDate,group:n.group})));
+function sample(){
+ if(window.mode==='disconnected')return {status:'disconnected',view:'tasks'};
+ if(window.mode==='stale')return {schemaVersion:1,view:'tasks',items:{status:'stale'},aggregate:{status:'unavailable'}};
+ const tree=structuredClone({schemaVersion:1,kind:'verified-selected-list-graph',lists:groups});
+ if(window.mode==='invalid-tree')tree.lists[0].nodes[1].parentKey=task(999);
+ return {schemaVersion:1,view:'tasks',items:{status:'ready',observedAt:'2026-12-25T22:00:00Z',timeZone:'UTC',expiresInMs:120000,coverage:'unknown',rows,truncated:false,...(window.mode==='legacy'?{}:{tree})},aggregate:{status:'unavailable'}};
+}
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||e.data?.jsonrpc!=='2.0')return;
+ const m=e.data;
+ if(m.method==='ui/initialize'){frame.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2026-01-26',hostContext:{theme:'light'}}},'*');return;}
+ if(m.method==='tools/call'){
+  window.calls.push(m.params);
+  frame.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,result:{structuredContent:m.params.name==='life_os.read'&&m.params.arguments?.view==='tasks'?sample():{status:'disconnected'}}},'*');
+ }
+});
+frame.src='../web/apps-sdk-ui/Waypoint-Apps-SDK-UI.html';
+</script>

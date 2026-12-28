@@ -1,0 +1,12 @@
+{
+  "format": "portable-fixed-oauth-shell-v1",
+  "endpoint": "https://waypoint.403.wtf/mcp",
+  "issuer": "https://waypoint.403.wtf/api/auth",
+  "authorization_url": "https://waypoint.403.wtf/api/auth/oauth2/authorize",
+  "token_url": "https://waypoint.403.wtf/api/auth/oauth2/token",
+  "scope": "waypoint.canonical.read",
+  "client_mode": "provided",
+  "client_id": null,
+  "callback": null,
+  "token_endpoint_auth_method": "none"
+}

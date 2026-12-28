@@ -1,0 +1,55 @@
+--- a/plugin/web/apps-sdk-ui/src/Learning.tsx
++++ b/plugin/web/apps-sdk-ui/src/Learning.tsx
+@@ -133,8 +133,13 @@
+   open:(requestId:string,url:string)=>Promise<boolean>;
+ };
+ type Attempt={request:LearningCreateRequest;reply?:LearningProposal;opened?:boolean;openError?:boolean;opening?:boolean};
+-export function Learning({snapshot,status,writer,notebook,readNotebook}: {snapshot?:LearningSnapshot;status?:string;writer?:LearningWriter;notebook?:NotebookLearningProjection;readNotebook?:ReadSelectedNotebooks}={}){
+-  const [demo,setDemo]=useState(false),[library,setLibrary]=useState<LearningLibrary>(fictionalLearningLibrary);
++// Standalone review App can share its explicitly fictional library with Home.
++// The production App never supplies this prop or any real data to it.
++type FictionalLearning = {library:LearningLibrary;onChange:(next:LearningLibrary)=>void};
++export function Learning({snapshot,status,writer,notebook,readNotebook,fictional}: {snapshot?:LearningSnapshot;status?:string;writer?:LearningWriter;notebook?:NotebookLearningProjection;readNotebook?:ReadSelectedNotebooks;fictional?:FictionalLearning}={}){
++  const [localDemo,setDemo]=useState(false),[localLibrary,setLocalLibrary]=useState<LearningLibrary>(fictionalLearningLibrary);
++  const demo=localDemo||!!fictional,library=fictional?.library??localLibrary;
++  const setLibrary=(next:LearningLibrary)=>fictional?fictional.onChange(next):setLocalLibrary(next);
+   const [query,setQuery]=useState('');
+   const [selected,setSelected]=useState<string|null>(null),[form,setForm]=useState<FormMode|null>(null);
+   const [attempt,setAttempt]=useState<Attempt|null>(null),current=useRef<Attempt|null>(null),generation=useRef(0);
+@@ -185,22 +190,23 @@
+     if(!demo)return start(createLearningRequest(title));
+     if(library.folders.some(f=>f.title.toLocaleLowerCase()===title.toLocaleLowerCase()))return 'A folder with this name already exists.';
+     if(library.folders.length>=100)return 'Example folder limit reached.';
+-    const folderId='example-new-folder-'+(++next.current);
+-    setLibrary(v=>({...v,folders:[...v.folders,{id:folderId,title,version:0}]}));
++    let folderId:string;do{folderId='example-new-folder-'+(++next.current)}while(library.folders.some(f=>f.id===folderId));
++    setLibrary({...library,folders:[...library.folders,{id:folderId,title,version:0}]});
+     setForm(null);return null;
+   };
+   const createItem=(title:string,url?:string,kind?:LearningItemKind)=>{
+     if(!folder||!url||!kind)return 'Choose a folder.';
+     if(!demo)return start(createLearningRequest(title,folder.id,url,kind));
+     if(library.items.length>=500)return 'Example item limit reached.';
+-    const itemId='example-new-item-'+(++next.current);
+-    setLibrary(v=>({...v,items:[...v.items,{id:itemId,folderId:folder.id,title,url,kind,version:0}]}));
++    let itemId:string;do{itemId='example-new-item-'+(++next.current)}while(library.items.some(i=>i.id===itemId));
++    const item={id:itemId,folderId:folder.id,title,url,kind,version:0};
++    setLibrary({...library,items:fictional?[item,...library.items]:[...library.items,item]});
+     setForm(null);return null;
+   };
+   const creationEnabled=demo||(writable&&!attempt);
+   const readyProposal=attempt?.reply?.status==='confirmation_required'&&attempt.reply.expiresAt>performance.now();
+   return <section className="learning-view" aria-label="Learning">
+-    <header className="learning-head"><div><h2>Learning</h2>{observed&&<time className="learning-muted" dateTime={live!.observedAt}>Library as of {observed}</time>}</div>{demo&&<Button variant="ghost" color="secondary" className="learning-exit" onClick={leaveExample}>Exit example</Button>}</header>
++    <header className="learning-head"><div><h2>Learning</h2>{observed&&<time className="learning-muted" dateTime={live!.observedAt}>Library as of {observed}</time>}</div>{demo&&!fictional&&<Button variant="ghost" color="secondary" className="learning-exit" onClick={leaveExample}>Exit example</Button>}</header>
+     {!data?<div className="learning-empty">
+       <Cover kind="folder"/>
+       <h3>Your library</h3>
+@@ -241,6 +247,6 @@
+         </div>}
+       </div>}
+     </>}
+-    {!demo&&!folder&&(reviewProviderUI?<NotebookSection projection={notebook} readNotebook={readNotebook}/>:<NotebookSnapshot projection={notebook}/>)}
++    {(!demo||fictional)&&!folder&&(reviewProviderUI?<NotebookSection projection={notebook} readNotebook={readNotebook}/>:<NotebookSnapshot projection={notebook}/>)}
+   </section>;
+ }

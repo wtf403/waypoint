@@ -1,0 +1,20 @@
+import {test,expect} from 'bun:test';
+import {filterReminderNodes,visibleReminderNodes,decodeReminderTree,type ReminderNode,type ReminderFilter} from './web/apps-sdk-ui/src/reminders-tree';
+const key=(n:number)=>'task-'+n.toString(16).padStart(64,'0');
+const row=(n:number,parent:number|null,done:boolean,group:ReminderNode['group']='today'):ReminderNode=>({key:key(n),parentKey:parent===null?null:key(parent),done,group,dueDate:group==='undated'?null:'2027-01-11',title:'Fiction '+n});
+const nodes=[row(1,null,true,'undated'),row(2,1,false),row(3,1,true),row(4,null,false,'upcoming'),row(5,4,true),row(6,null,false,'overdue'),row(7,null,false,'undated')];
+const projection=(f:ReminderFilter)=>{const {visible,matched}=filterReminderNodes(nodes,f);return [visible.map(x=>x.key),[...matched]];};
+const names=(ids:number[])=>ids.map(key);
+test('Open preserves complete ancestor path without counting context or completed siblings',()=>expect(projection('open')).toEqual([names([1,2,4,6,7]),names([2,4,6,7])]));
+test('Today includes open due-today records only, with context and no upcoming/overdue/undated',()=>expect(projection('today')).toEqual([names([1,2]),names([2])]));
+test('Completed preserves incomplete ancestor only as context and no unrelated open rows',()=>expect(projection('completed')).toEqual([names([1,3,4,5]),names([1,3,5])]));
+test('All preserves source order and source is never mutated',()=>{const before=JSON.stringify(nodes);expect(projection('all')).toEqual([names([1,2,3,4,5,6,7]),names([1,2,3,4,5,6,7])]);for(const f of ['open','today','completed'] as const)projection(f);expect(JSON.stringify(nodes)).toBe(before);expect(visibleReminderNodes(nodes,false).map(x=>x.key)).toEqual(names([1,2,4,6,7]));});
+test('Empty projection does not manufacture data',()=>expect(filterReminderNodes([], 'all')).toEqual({visible:[],matched:new Set()}));
+test('Decoder still rejects cross-list parent, cycle, contradictory open rows and invalid aliases',()=>{
+ const listKey=(n:number)=>'list-'+n.toString(16).padStart(64,'0');const tree={schemaVersion:1,kind:'verified-selected-list-graph',lists:[{key:listKey(1),title:'Habits',nodes:[row(1,null,true),row(2,1,false)]},{key:listKey(2),title:'Habits',nodes:[row(3,null,false)]}]};
+ const legacy=tree.lists.flatMap(l=>l.nodes.filter(n=>!n.done).map(n=>({title:n.title,dueDate:n.dueDate,listTitle:l.title,group:n.group})));expect(decodeReminderTree(tree,legacy,false)?.lists.length).toBe(2);
+ const cross=structuredClone(tree);cross.lists[1].nodes[0].parentKey=key(1);expect(decodeReminderTree(cross,legacy,false)).toBeUndefined();
+ const cycle=structuredClone(tree);cycle.lists[0].nodes[0].parentKey=key(2);expect(decodeReminderTree(cycle,legacy,false)).toBeUndefined();
+ expect(decodeReminderTree(tree,legacy.slice(0,1),false)).toBeUndefined();
+ const invalid=structuredClone(tree);invalid.lists[0].key='Habits';expect(decodeReminderTree(invalid,legacy,false)).toBeUndefined();
+});

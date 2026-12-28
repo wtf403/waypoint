@@ -1,0 +1,22 @@
+[Unit]
+Description=Selected Reminders private stdio connection
+[Service]
+Type=simple
+User=reminders-mcp
+Group=reminders-mcp
+WorkingDirectory=/opt/reminders-mcp/source
+Environment=PYTHONPATH=/opt/reminders-mcp/source:/opt/waypoint-reminders-bridge
+Environment=PYTHONNOUSERSITE=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/reminders-mcp/venv/bin/python /opt/waypoint-reminders-bridge/selected_socket_bridge.py
+StandardInput=socket
+StandardOutput=null
+StandardError=null
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/reminders-mcp
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RuntimeMaxSec=35s

@@ -1,0 +1,48 @@
+name: Prepare first private Waypoint Connect candidate
+on:
+  workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: Full approved private main commit for owner web-import review only
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: >-
+      github.repository == 'review-required/waypoint-services' &&
+      github.repository_id == '0' && github.event.repository.private &&
+      github.ref == 'refs/heads/main' && github.sha == inputs.approved_commit &&
+      github.actor == 'review-required' && github.triggering_actor == 'review-required'
+    environment: waypoint-private-web-shell-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Create candidate in private temporary workspace
+        env:
+          WAYPOINT_WEB_CANDIDATE_REVIEW: ${{ secrets.WAYPOINT_WEB_CANDIDATE_REVIEW }}
+        run: |
+          set -euo pipefail
+          umask 077
+          workspace="$(mktemp -d "$RUNNER_TEMP/waypoint-owner-import.XXXXXXXX")"
+          echo "CANDIDATE_DIR=$workspace" >> "$GITHUB_ENV"
+          python3 -B plugin/web-shell/review_candidate.py --out "$workspace/candidate"
+      - name: Retain review-only bytes, not a release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: waypoint-private-connect-pending
+          path: ${{ env.CANDIDATE_DIR }}/candidate/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Clean only this run's staging directory
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ -n "${CANDIDATE_DIR:-}" && "$CANDIDATE_DIR" == "$RUNNER_TEMP"/waypoint-owner-import.* ]]; then
+            rm -rf -- "$CANDIDATE_DIR"
+          fi

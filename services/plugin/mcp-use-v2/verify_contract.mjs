@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {parsePreview,previewResult,tabs} from './views/dashboard/contract.ts';
+assert.equal(parsePreview(previewResult),true);
+assert.equal(parsePreview(Object.assign(Object.create(null),previewResult)),true);
+for(const invalid of [null,[],{...previewResult,status:"ready"},{...previewResult,provider:"synthetic"},{...previewResult,mode:"live"},new class{schemaVersion=1;mode="source-preview";status="disconnected"}(),{schemaVersion:1,mode:"source-preview"}])assert.equal(parsePreview(invalid),false);
+let getterCalls=0;
+const deceptive={schemaVersion:1,mode:"source-preview",get status(){getterCalls++;return "disconnected"}};
+assert.equal(parsePreview(deceptive),false);
+assert.equal(getterCalls,0);
+assert.deepEqual(tabs.map(t=>t[0]),["today","goals","tasks","calendar","memory","health","learning"]);
+assert.equal(new Set(tabs.map(t=>t[0])).size,7);
+console.log("verified disconnected projection accepts only exact literal own data; seven static dashboard tabs");

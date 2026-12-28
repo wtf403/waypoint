@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "waypoint-desktop",
+  "version": "0.1.1",
+  "description": "Open the real Waypoint dashboard in disconnected desktop mode, or sign in in your browser.",
+  "author": {
+    "name": "wtf403"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Waypoint",
+        "shortDescription": "Open the real Waypoint dashboard in disconnected desktop mode, or sign in in your browser.",
+        "longDescription": "Open the real Waypoint dashboard in disconnected desktop mode, or sign in in your browser.",
+        "developerName": "wtf403",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}
