@@ -1,0 +1,27 @@
+/* Loaded after the app's base styles. Unknown is pale, missed is muted charcoal,
+   pending is lavender. Accessible cell names don't depend on color. */
+.habits-dashboard .habits-matrix-marker:is([data-state=missed],[data-state=pending]),
+.habits-dashboard .habits-matrix .habits-matrix-marker:is([data-state=missed],[data-state=pending]) {
+  border: 0;
+  border-radius: 50%;
+}
+.habits-dashboard .habits-matrix-marker[data-state=missed],
+.habits-dashboard .habits-matrix .habits-matrix-marker[data-state=missed] {
+  background: color-mix(in srgb,var(--color-text-primary,CanvasText) 48%,var(--color-background-primary,Canvas));
+}
+.habits-dashboard .habits-matrix-marker[data-state=pending],
+.habits-dashboard .habits-matrix .habits-matrix-marker[data-state=pending] {
+  background: var(--activity-1);
+}
+
+/* Mobile reference: two key metrics, concise Today checklist, then detailed history. */
+.habits-dashboard .habits-summary {grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(min-width:361px) {
+  .habits-dashboard .habits-checklist {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.habits-dashboard .habits-checklist .habits-matrix-marker {width:16px;height:16px;border-radius:4px;border:0;}
+.habits-dashboard .habits-checklist .habits-matrix-marker svg {width:10px;height:10px;}
+.habits-dashboard .habits-matrix :is(th,td):not(.habits-matrix-name) {width:33px;min-width:33px;max-width:33px;}
+.habits-dashboard .habits-matrix .habits-matrix-marker {width:18px;height:18px;border-radius:5px;border:0;}
+.habits-dashboard .habits-matrix .habits-matrix-marker svg {width:11px;height:11px;color:#fff;}
+.habits-dashboard .habits-matrix .habits-matrix-marker[data-state=completed] {background:var(--activity-4);}

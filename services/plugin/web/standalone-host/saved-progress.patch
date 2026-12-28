@@ -1,0 +1,18 @@
+--- a/plugin/web/apps-sdk-ui/src/Habits.tsx
++++ b/plugin/web/apps-sdk-ui/src/Habits.tsx
+@@ -69 +69 @@
+-  const connection=status==='loading'?'Loading…':status==='unavailable'?'Unavailable':status==='idle'?'Not loaded':status==='ready'&&!projection?'No habit data':!projection?'Not connected':null;
++  const connection=status==='loading'?'Loading…':status==='unavailable'?'Unavailable':status==='idle'?'Not loaded':status==='ready'&&!projection?'History unavailable':!projection?'Not connected':null;
+@@ -192,0 +193,6 @@
++  // The standalone owner browser may read the same local Waypoint progress
++  // wire without a selected-list coverage grant. Display only exact current
++  // counts/rows, not a fabricated Reminders lineage or historical streak.
++  const stats=result.status==='ready'&&!projection&&!history?result.stats:undefined;
++  const saved=result.groups?.find(g=>g.title==='Today');
++  const local=Boolean(stats&&saved&&!saved.truncated&&Number.isInteger(stats.total)&&stats.total>=0&&stats.total<=4096&&Number.isInteger(stats.done)&&stats.done>=0&&stats.done<=stats.total&&saved.items.length===stats.total&&new Set(saved.items.map(row=>row.key)).size===stats.total&&saved.items.every(row=>row.detail===stats.date&&typeof row.done==='boolean')&&saved.items.filter(row=>row.done).length===stats.done&&/^\d{4}-\d{2}-\d{2}$/.test(stats.date)&&Number.isFinite(Date.parse(stats.date))&&new Date(stats.date).toISOString().slice(0,10)===stats.date);
+@@ -197 +203 @@
+-        <Matrix history={history} todayOnly={covered&&group?.items.length?{date:projection!.date,rows:group.items.map(row=>({key:row.key,title:row.title,days:new Map([[projection!.date,row.done?'completed' as const:'pending' as const]])})),truncated:group.truncated}:undefined} onToggleToday={onToggleToday} onAdd={()=>setAddSection('habits')}/>
++        {local&&saved?<section className="plain-section habits-matrix-section"><HabitHeading onAdd={()=>setAddSection('habits')}/><p className="text-secondary text-xs" role="status">Saved Waypoint progress · today only</p>{saved.items.length?<ul className="habits-checklist" aria-label="Saved current-day habits, read only" style={{maxHeight:144,overflow:'auto'}}>{saved.items.map(row=><li key={row.key}><span className="habits-matrix-marker" data-state={row.done?'completed':'pending'} aria-hidden="true">{row.done?<Checkmark/>:null}</span><span aria-label={row.title+' · '+(row.done?'Completed':'Pending')}>{row.title}</span></li>)}</ul>:<p className="text-secondary text-xs">No saved habits today</p>}</section>:<Matrix history={history} todayOnly={covered&&group?.items.length?{date:projection!.date,rows:group.items.map(row=>({key:row.key,title:row.title,days:new Map([[projection!.date,row.done?'completed' as const:'pending' as const]])})),truncated:group.truncated}:undefined} onToggleToday={onToggleToday} onAdd={()=>setAddSection('habits')}/>}
+@@ -201 +207 @@
+-          <div><strong>{covered ? covered.done + ' / ' + covered.total : '—'}</strong><span>Today</span></div>
++          <div><strong>{covered ? covered.done + ' / ' + covered.total : local&&stats&&stats.total>0?stats.done+' / '+stats.total:'—'}</strong><span>Today</span></div>

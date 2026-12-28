@@ -1,0 +1,14 @@
+{
+  "name": "waypoint-auth-private",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@better-auth/cimd": "1.7.32",
+    "@better-auth/oauth-provider": "1.7.32",
+    "better-auth": "1.7.32",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+/* Pinned official SDK style foundations (no KaTeX: this demo renders no math). */
+@import "../../node_modules/@openai/apps-sdk-ui/dist/es/styles/base.css";
+@import "../../node_modules/@openai/apps-sdk-ui/dist/es/styles/variables-primitive.css";
+@import "../../node_modules/@openai/apps-sdk-ui/dist/es/styles/variables-semantic.css";
+@import "../../node_modules/@openai/apps-sdk-ui/dist/es/styles/variables-components.css";
+@import "../../node_modules/@openai/apps-sdk-ui/dist/es/styles/tailwind-utilities.css";
+@import "../../node_modules/@openai/apps-sdk-ui/dist/es/styles/globals.css";
+/* Tailwind scan limited to SDK components in the built dependency graph. Add new component paths on imports. */
+@source "../../node_modules/@openai/apps-sdk-ui/dist/es/components/AppsSDKUIProvider";
+@source "../../node_modules/@openai/apps-sdk-ui/dist/es/components/Badge";
+@source "../../node_modules/@openai/apps-sdk-ui/dist/es/components/Indicator";
+@source "../../node_modules/@openai/apps-sdk-ui/dist/es/components/Transition";
+:root { color-scheme: light dark; }
+body { margin:0; background:transparent; color:var(--color-text-primary,CanvasText); }
+.demo-card { width:100%; max-width:36rem; margin-inline:auto; padding:clamp(.75rem,4vw,1.5rem); min-width:0; }
+.demo-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.5rem; align-items:start; padding-block:.75rem; border-bottom:1px solid var(--color-border-subtle,#d4d4d4); }
+.demo-row:last-child {border-bottom:0}
+.demo-row dt,.demo-row dd {min-width:0;overflow-wrap:anywhere}
+.demo-row dd {text-align:end}
+.demo-button {min-height:44px;width:100%}
+.wp-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem; margin-block:1rem; }
+.wp-tabs button { min-height:44px; }
+.wp-tab { background:transparent; color:inherit; padding:.55rem .8rem; min-height:2.75rem; border:1px solid transparent; border-radius:.75rem; cursor:pointer; font:inherit; }
+.wp-tab[aria-pressed=true] { background:var(--color-background-secondary,ButtonFace); border-color:var(--color-border,ButtonBorder); }
+.wp-tab:focus-visible { outline:2px solid currentColor; outline-offset:2px; }

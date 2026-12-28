@@ -1,0 +1,13 @@
+.demo-goals-editor,.demo-goals-form,.demo-goals-milestones{display:grid;min-width:0;gap:16px}
+.demo-goals-actions,.demo-goals-actions>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.demo-goals-actions{justify-content:space-between}
+.demo-goals-actions button{min-height:44px;color:var(--color-text-primary);background:transparent!important;box-shadow:none!important}
+.demo-goals-actions button:hover{color:var(--color-text-secondary)!important}
+.demo-goals-form{max-width:740px;padding:4px 0 12px}
+.demo-goals-form label{display:grid;gap:4px;font-size:13px;color:var(--color-text-secondary);min-width:0}
+.demo-goals-form select{font:inherit;color:var(--color-text-primary);background:var(--color-background-primary);min-height:44px;border:1px solid var(--color-border-primary);border-radius:8px;padding:6px;max-width:100%;min-width:0}
+.demo-goals-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demo-goals-form .demo-goals-check{display:flex;min-height:44px;gap:8px;align-items:center}
+.demo-goals-check input{appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;accent-color:var(--activity-4);cursor:pointer}
+.demo-goals-milestones>div{padding:0 0 10px}
+@media(max-width:550px){.demo-goals-fields{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,65 @@
+/* One quiet detail surface, using the same purple rings and host colors as Home. */
+.wp-health {width:100%;max-width:720px;margin-inline:auto;display:grid;gap:24px;align-content:start;min-width:0;font-size:14px;}
+.wp-health-context {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-block:-8px -12px;}
+.wp-health-context p {min-width:0;margin:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere;}
+.wp-health-context strong {font-weight:550;color:var(--color-text-primary,CanvasText);}
+.wp-health-sample {margin-inline-start:auto;min-height:44px;min-width:44px;flex:none;font-size:13px;padding-inline:8px;}
+.wp-health-rings {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:3px 0 0;justify-items:center;}
+.wp-health-ring {width:100%;min-width:0;display:flex;flex-direction:column-reverse;align-items:center;gap:0;text-align:center;}
+.wp-health-ring dt {font-size:14px;line-height:20px;font-weight:550;margin-top:6px;}
+.wp-health-ring dd {margin:0;display:grid;justify-items:center;min-width:0;}
+.wp-health-ring-figure {margin:0;position:relative;display:grid;place-items:center;width:min(100%,126px);aspect-ratio:1;color:var(--activity-3,#945ded);}
+.wp-health-ring[data-state="reported"] .wp-health-ring-figure {color:var(--activity-3,#945ded);}
+.wp-health-ring-svg {width:100%;height:100%;}
+.wp-health-track {stroke:color-mix(in srgb,currentColor 18%,transparent);}
+.wp-health-ring[data-state]:not([data-state="reported"]) .wp-health-track {stroke:var(--color-border-primary,#e5e5e5);}
+.wp-health-ring-value {position:absolute;inset:auto;font-size:clamp(16px,4.8vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-weight:650;color:var(--color-text-primary,CanvasText);white-space:nowrap;}
+.wp-health-ring[data-state="pending"] .wp-health-ring-value {font-size:13px;letter-spacing:0;}
+.wp-health-ring-caption {font-size:11px;line-height:16px;white-space:nowrap;margin-top:1px;}
+.wp-health-trend,.wp-health-recent {min-width:0;display:grid;gap:8px;}
+.wp-health :is(h3) {margin:0;font-size:15px;line-height:20px;font-weight:600;}
+.wp-health-section-heading {display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.wp-health-section-heading>span {font-size:12px;white-space:nowrap;}
+.wp-health-chart {margin:0;display:grid;gap:9px;min-width:0;}
+.wp-health-chart-summary {font-size:13px;color:var(--color-text-secondary,GrayText);}
+.wp-health-chart-summary strong {font-size:24px;line-height:1.1;letter-spacing:-.035em;font-weight:620;font-variant-numeric:tabular-nums;color:var(--color-text-primary,CanvasText);}
+.wp-health-chart-body {display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:120px;gap:5px;}
+.wp-health-axis {height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-block:3px;font-size:10px;font-variant-numeric:tabular-nums;}
+.wp-health-chart-plot {min-width:0;min-height:0;position:relative;align-self:stretch;}
+.wp-health-chart-plot svg {position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;}
+.wp-health-gridline {stroke:var(--color-border-primary,#e5e5e5);stroke-width:1;}
+.wp-health-trace {stroke:var(--activity-3,#945ded);stroke-width:2;}
+.wp-health-trace-point {fill:var(--activity-3,#945ded);}
+.wp-health-chart-caption {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-variant-numeric:tabular-nums;}
+.wp-health-observations {margin:0;display:grid;}
+.wp-health-observations>div {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-border-primary,#e5e5e5);min-width:0;}
+.wp-health-observations>div:last-child {border-bottom:0;}
+.wp-health-observations dt {min-width:0;display:grid;gap:3px;font-size:14px;font-weight:500;line-height:18px;}
+.wp-health-observations dt>span {font-size:11px;line-height:14px;font-weight:400;}
+.wp-health-observations dd {margin:0;font-size:16px;font-variant-numeric:tabular-nums;font-weight:550;white-space:nowrap;}
+.wp-health-sections {min-width:0;border-top:1px solid var(--color-border-primary,#e5e5e5);}
+.wp-health-disclosure {min-width:0;border-bottom:1px solid var(--color-border-primary,#e5e5e5);}
+.wp-health-disclosure>summary,.wp-health-week-toggle {display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;}
+.wp-health-week-toggle {width:100%;padding-inline:0 4px;text-align:start;border-bottom:1px solid var(--color-border-primary,#e5e5e5);}
+.wp-health-week-toggle>span {justify-content:space-between;}
+.wp-health summary {list-style:none;cursor:pointer;}
+.wp-health summary::-webkit-details-marker {display:none;}
+.wp-health summary:focus-visible {outline:2px solid currentColor;outline-offset:-2px;border-radius:4px;}
+.wp-health-caret {flex:none;color:var(--color-text-secondary,GrayText);}
+.wp-health details[open]>summary>.wp-health-caret,.wp-health-week-toggle[aria-expanded=true] .wp-health-caret {transform:rotate(180deg);}
+.wp-health-source-rows {margin:0;padding:1px 0 12px;display:grid;gap:10px;}
+.wp-health-source-rows>div {display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start;gap:8px;font-size:12px;line-height:1.45;}
+.wp-health-source-rows dt {font-weight:500;}
+.wp-health-source-rows dd {margin:0;overflow-wrap:anywhere;}
+.wp-health-definition {display:block;}
+.wp-health-history {min-width:0;}
+.wp-health-week {padding:0;margin:0;list-style:none;}
+.wp-health-week>li {border-top:1px solid var(--color-border-primary,#e5e5e5);}
+.wp-health-history-controls {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;}
+.wp-health-history-controls select {min-width:80px;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;font-weight:550;}
+.wp-health-history-controls select:focus-visible {outline:2px solid currentColor;outline-offset:-2px;border-radius:4px;}
+.wp-health-history-row {display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:8px;min-height:44px;font-size:13px;font-variant-numeric:tabular-nums;}
+.wp-health-history-row strong {font-weight:550;}
+.wp-health-history-detail {display:grid;gap:4px;margin-bottom:10px;line-height:1.45;font-size:12px;overflow-wrap:anywhere;}
+@media(min-width:600px) {.wp-health {gap:28px;padding-inline:16px;}.wp-health-chart-body {height:158px;}}
+@media(max-width:360px) {.wp-health {gap:20px;}.wp-health-rings {gap:6px;}.wp-health-ring-value {font-size:16px;}.wp-health-sample {padding-inline:6px;font-size:12px;}.wp-health-section-heading>span {font-size:11px;}}

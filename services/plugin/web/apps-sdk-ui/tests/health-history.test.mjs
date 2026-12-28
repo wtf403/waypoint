@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {projectHealthHistory as project, describeDayChange as change,healthRingFraction as ring,projectHealthObservations as observations,projectHealthTrend as trend} from '../src/health-history.ts';
+import {fictionalHealthExample as example} from '../src/health-example.ts';
+const days=[example.latest,...example.history];
+const mirror=(d,opts)=>({...d,...opts});
+test('whole seven days sorted without mutating input',()=>{const reversed=days.slice().reverse();assert.deepEqual(project(reversed,'sleep').map(d=>d.day),days.map(d=>d.day));assert.equal(reversed[0].day,days[6].day)});
+test('sleep minutes compare only with previous day',()=>assert.equal(project(days,'sleep')[0].delta,29));
+test('gaps do not silently skip days',()=>assert.equal(project([days[0],days[2]],'sleep')[0].delta,null));
+test('never compare duplicate date',()=>assert.equal(project([days[0],days[1],days[1]],'sleep').length,1));
+test('rejects malformed date and nonexistent date',()=>assert.equal(project([mirror(days[0],{day:'2042-02-31'}),mirror(days[0],{day:'yesterday'})],'sleep').length,0));
+test('different HRV methods/sources are not comparable',()=>{const prior={...days[1],readings:{...days[1].readings,hrv:{...days[1].readings.hrv,source:'Apple Health',method:'SDNN',window:'Daily mean'}}};assert.equal(project([days[0],prior],'hrv')[0].delta,null)});
+test('different scale for strain is not comparable',()=>{const prior={...days[3],readings:{...days[3].readings,strain:{...days[3].readings.strain,scaleMax:21,source:'WHOOP'}}};assert.equal(project([days[2],prior],'strain')[0].delta,null)});
+test('reported zero is not missing',()=>{const r=project(days,'strain')[1];assert.equal(r.reading.value,0);assert.equal(r.delta,-54)});
+test('pending and missing are not zero',()=>{const r=project(days,'strain');assert.equal(r[5].reading.state,'pending');assert.equal(r[5].delta,null);assert.equal(r[4].reading.state,'missing');assert.equal(r[4].delta,null)});
+test('recovery uses percentage point not percent change',()=>assert.equal(change('recovery',8),'+8 percentage points vs. previous day'));
+test('zero change is explicit and no comparison stays absent',()=>{assert.equal(change('sleep',0),'Unchanged from the previous day');assert.equal(change('hrv',null),null)});
+test('bounded input view',()=>assert.equal(project([...days,mirror(days[0],{day:'2041-01-01'})],'sleep').length,7));
+
+test('sleep ring uses explicit same-day Noop sleep score only',()=>{const day=example.latest.day;const s=example.latest.readings.sleep;assert.equal(ring('sleep',s,day),.84);assert.equal(ring('sleep',{...s,performance:undefined},day),null);assert.equal(ring('sleep',{...s,performance:{...s.performance,day:'2042-05-13'}},day),null);assert.equal(ring('sleep',{...s,measurement:{kind:'day',day:'2042-05-13'}},day),null)});
+test('rings retain valid zero, never invent unavailable or out-of-range scores',()=>{assert.equal(ring('strain',days[1].readings.strain,days[1].day),0);assert.equal(ring('strain',days[5].readings.strain,days[5].day),null);assert.equal(ring('recovery',{...days[0].readings.recovery,value:101},days[0].day),null);assert.equal(ring('recovery',days[0].readings.recovery,days[0].day),.78);assert.equal(ring('strain',days[0].readings.strain,days[0].day),.61);});
+test('observations enforce Noop, exact day, unique metric and valid measurements',()=>{const a=example.observations;const day=example.latest.day;assert.equal(observations(a,day).length,3);assert.equal(observations(a,'2042-05-13').length,0);assert.equal(observations([...a,a[0]],day).length,2);assert.equal(observations([{...a[0],source:'Apple Health'}],day).length,0);assert.equal(observations([{...a[0],value:NaN}],day).length,0)});
+test('12h evidence projection leaves explicit gaps as separate runs',()=>{const t=trend(example.heartRate);assert.equal(t.reported,10);assert.equal(t.slots.length,12);assert.equal(t.slots[4].bpm,null);assert.equal(t.slots[10].bpm,null);assert.deepEqual(t.runs.map(r=>r.map(p=>p.index)),[[0,1,2,3],[5,6,7,8,9],[11]]);assert.equal(t.min,55);assert.equal(t.max,110)});
+test('no 12h trend when unsupported, empty, duplicate, misdated or invalid',()=>{const h=example.heartRate;assert.equal(trend(undefined),null);assert.equal(trend({...h,points:[]}),null);assert.equal(trend({...h,points:[h.points[0],h.points[0]]}),null);assert.equal(trend({...h,toExclusive:'2042-05-14T17:00:00Z'}),null);assert.equal(trend({...h,points:[{at:'2042-05-14T18:00:00Z',bpm:60}]}),null);assert.equal(trend({...h,points:[{at:'2042-05-14T08:00:00Z',bpm:0}]}),null)});

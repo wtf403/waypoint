@@ -1,0 +1,60 @@
+/* Profile-style, compact navigation using the host's semantic colors and SDK buttons. */
+.dashboard-shell.wp-shell {gap:24px;}
+.wp-shell .tabs {gap:2px;scrollbar-width:thin;scrollbar-color:var(--color-border-primary) transparent;--tab-fade-direction:to right;}
+.wp-shell .tabs:dir(rtl) {--tab-fade-direction:to left;}
+.wp-shell .tabs[data-overflow=after] {mask-image:linear-gradient(var(--tab-fade-direction),#000 calc(100% - 14px),transparent);}
+.wp-shell .tabs[data-overflow=before] {mask-image:linear-gradient(var(--tab-fade-direction),transparent,#000 14px);}
+.wp-shell .tabs[data-overflow=both] {mask-image:linear-gradient(var(--tab-fade-direction),transparent,#000 14px,#000 calc(100% - 14px),transparent);}
+.wp-shell .tabs:has(.nav-tab:focus-visible) {mask-image:none;}
+@media(forced-colors:active) {.wp-shell .tabs[data-overflow] {mask-image:none;}}
+.wp-shell .tabs .nav-tab {flex:none;min-block-size:44px;min-inline-size:44px;padding-inline:10px;font-size:14px;border-radius:6px;font-weight:400;}
+.wp-shell .tabs .nav-tab[aria-pressed=true] {font-weight:600;background:transparent;}
+.wp-shell .tabs .nav-tab:focus-visible {outline-offset:-2px;}
+.wp-shell .wp-shell-retry {display:flex;justify-content:flex-end;margin-block:-10px -10px;}
+.wp-shell .wp-shell-retry-button {min-height:44px;min-width:44px;font-size:13px;}
+.wp-shell .wp-shell-closed {margin:0;}
+@media(max-width:600px) {
+ .dashboard-shell.wp-shell {gap:18px;}
+ .wp-shell .tabs {gap:0;}
+ .wp-shell .tabs .nav-tab {padding-inline:4px;font-size:13px;}
+}
+
+/* Native disclosure/select controls complement SDK Buttons, but use the same ring and hover tokens. */
+.wp-shell :is(summary,select):focus-visible {outline:2px solid var(--color-ring,Highlight);outline-offset:-2px;border-radius:6px;}
+
+/* Native-like text navigation; no gray selected or hover plates. */
+.wp-shell .tabs .nav-tab::before {opacity:0!important;}
+.wp-shell .tabs .nav-tab[aria-pressed=true] {color:var(--color-text-primary,CanvasText);font-weight:650;background:transparent;}
+.wp-shell .tabs .nav-tab[data-drop-target=true] {box-shadow:inset 2px 0 0 var(--color-text-secondary,GrayText);}
+
+/* Keep horizontal drag/touch/keyboard scroll without visible tracks. */
+.wp-shell .tabs,.wp-shell .activity-scroll,.wp-shell .habits-matrix-scroll {scrollbar-width:none;-ms-overflow-style:none;}
+.wp-shell .tabs::-webkit-scrollbar,.wp-shell .activity-scroll::-webkit-scrollbar,.wp-shell .habits-matrix-scroll::-webkit-scrollbar {display:none;width:0;height:0;}
+
+/* Text-only navigation; exactly align Home's label with content. */
+.wp-shell .tabs .nav-tab {font-size:16px;min-block-size:44px;min-inline-size:44px;}
+.wp-shell .tabs .nav-tab:first-child {padding-inline-start:0;text-align:start;}
+.wp-shell .tabs .nav-tab:first-child>span:last-child {justify-content:flex-start;}
+.wp-shell h2 {font-size:15px;font-weight:600;}
+@media(hover:hover) and (pointer:fine) {
+ .wp-shell .tabs .nav-tab:not([aria-pressed=true]):hover {color:var(--color-text-primary,CanvasText);}
+}
+@media(max-width:600px) {
+ .wp-shell .tabs .nav-tab {font-size:15px;padding-inline:7px;}
+ .wp-shell .tabs .nav-tab:first-child {padding-inline-start:0;}
+}
+
+/* The navigation belongs to the workspace, not the selected tab. Reserve
+   the active weight's label width so selecting a tab never shifts its peers. */
+.dashboard-shell.wp-shell>.tabs{flex:0 0 48px;block-size:48px;min-block-size:48px;align-items:stretch;}
+.dashboard-shell.wp-shell>.tabs .nav-tab{block-size:48px;min-block-size:48px;}
+.nav-tab-label{display:grid;grid-template-areas:"label";white-space:nowrap;}
+.nav-tab-label>span,.nav-tab-label::after{grid-area:label;}
+.nav-tab-label::after{content:attr(data-label);visibility:hidden;font-weight:650;pointer-events:none;}
+.nav-tab-label>span{position:relative;}
+@media(min-width:741px){
+ .dashboard-shell.wp-shell{width:min(100%,1360px);height:100dvh;min-height:0;max-height:100dvh;padding-block:10px 12px;overflow:hidden;}
+ html:has(.wp-shell),body:has(.wp-shell),#root:has(.wp-shell){height:100dvh;max-height:100dvh;min-height:0;overflow:hidden;}
+ .dashboard-shell.wp-shell:not(.home-shell)>.view-body{width:100%;max-width:952px;min-height:0;margin-inline:auto;overflow:auto;overscroll-behavior:contain;}
+ .dashboard-shell.wp-shell:not(.home-shell)>.wp-shell-retry{width:100%;max-width:952px;margin-inline:auto;}
+}
