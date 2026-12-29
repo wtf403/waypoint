@@ -78,7 +78,7 @@ session identifiers, cookies, OAuth tokens, provider credentials or receipts.
 Remove the file to revoke all browser aggregate access. Replace it
 atomically to apply a new approval. Replacement invalidates an in-flight
 read, and sign-out or session revocation denies that session. The issuer
-rereads the approval before and after the private stats read. Enrollment
+rereads the approval before and after the private count-only provider read. Enrollment
 and canonical maintenance modes leave the route unavailable.
 
 
@@ -124,3 +124,22 @@ process with fresh, isolated owner enrollment and state. Verify the private
 listeners and service-manager paths before selecting a container networking
 and mount arrangement. This artifact does not qualify the sidecar Compose
 resource as a full Waypoint deployment.
+
+
+## Count-only browser provider
+
+The issuer reads browser totals on demand from
+`/run/waypoint-owner-aggregate-provider/aggregate.sock`. Provision the
+bridge separately. Give the root-owned directory mode 0750 and the
+root-owned socket mode 0660, with the same dedicated supplemental issuer
+group. Set its numeric ID in the original protected service-manager
+settings as `ownerAggregateProviderGid`. Mount the directory read-only
+where applicable. The existing explicit browser enable setting and current
+owner approval remain required.
+
+The issuer sends the fixed ASCII line `WAYPOINT_AGGREGATE_V1` plus LF
+and half-closes the write side. It accepts one compact JSON line and EOF
+within five seconds. A missing bridge or invalid response leaves counts
+unavailable. This path never uses the legacy widget reader. Keep canonical
+MCP on the maintained issuer's gateway. This public source interface does
+not qualify an installed runtime, private provider, or deployment.

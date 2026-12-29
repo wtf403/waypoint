@@ -7,6 +7,7 @@ import {createHttpAdapter,createPrivateForwarder} from './http-adapter.mjs';
 import {createPageHandler} from './pages.mjs';
 import {createEnrollment,createCodexEnrollment,effectiveCodexEnrollment} from './enrollment.mjs';
 import {createOwnerAggregateAuthority,createOwnerAggregateHandler,readOwnerAggregatePolicy} from './owner-aggregate.mjs';
+import {createOwnerAggregateReader} from './owner-aggregate-provider.mjs';
 import {createOwnerDashboard} from './owner-dashboard.mjs';
 import {createWidgetReader} from './widget-reader.mjs';
 import {createActivatedNativeApple} from './native-apple-activation.mjs';
@@ -92,7 +93,8 @@ if(process.argv[2]==='--migrate') {
   ?createOwnerAggregateAuthority({issuer,ownerGithubId:settings.ownerGithubId})
   :undefined;
  const ownerAggregateRequest=authorizeOwnerAggregate
-  ?createOwnerAggregateHandler({issuer,readStats:readWidgetStats,authorize:authorizeOwnerAggregate})
+  ?createOwnerAggregateHandler({issuer,authorize:authorizeOwnerAggregate,readAggregate:createOwnerAggregateReader({
+    ownerGithubId:settings.ownerGithubId,providerGid:settings.ownerAggregateProviderGid})})
   :undefined;
  const ownerDashboardRequest=authorizeOwnerAggregate
   ?createOwnerDashboard({issuer,ownerGithubId:settings.ownerGithubId,readPolicy:readOwnerAggregatePolicy,

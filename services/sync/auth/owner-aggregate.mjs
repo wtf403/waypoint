@@ -1,6 +1,5 @@
 import {constants} from 'node:fs';
 import {lstat,open,realpath} from 'node:fs/promises';
-import {validWidgetStats} from './widget-projection.mjs';
 
 const ORIGIN = 'https://waypoint.403.wtf';
 export const OWNER_AGGREGATE_PATH = '/owner/home/aggregate';
@@ -65,10 +64,10 @@ export function createOwnerAggregateAuthority({issuer, ownerGithubId}) {
 // The HTTP adapter must supply the single, validated raw Host, the
 // unnormalized target (including any query), and actual body presence.
 // authorize must consult the independent current owner approval on every call.
-// readStats is the service-owned private widget reader, with no browser token.
-export function createOwnerAggregateHandler({issuer, authorize, readStats} = {}) {
+// readAggregate is the separately provisioned count-only provider reader.
+export function createOwnerAggregateHandler({issuer, authorize, readAggregate} = {}) {
   if (typeof issuer?.currentOwnerSession !== 'function' ||
-      typeof authorize !== 'function' || typeof readStats !== 'function') {
+      typeof authorize !== 'function' || typeof readAggregate !== 'function') {
     throw new Error('Owner aggregate dependencies required');
   }
   async function principal(request) {
@@ -99,15 +98,14 @@ export function createOwnerAggregateHandler({issuer, authorize, readStats} = {})
       const subject = await principal(request);
       const grant = subject && await currentGrant(subject);
       if (!grant) return empty(403);
-      const stats = await readStats();
-      if (!validWidgetStats(stats) || stats.availability !== 'ready') return empty(503);
+      const aggregate = await readAggregate(grant);
       const current = await principal(request);
       if (!current || current.ownerId !== subject.ownerId ||
           current.sessionId !== subject.sessionId) return empty(403);
       const latest = await currentGrant(current);
       if (!latest || latest.version !== grant.version) return empty(403);
-      return Response.json({schemaVersion: 1, done: stats.done, total: stats.scheduled_total},
-        {headers});
+      if (aggregate.expiresAt <= Date.now() || aggregate.expiresAt > latest.expiresAt) return empty(503);
+      return Response.json({schemaVersion: 1, done: aggregate.done, total: aggregate.total}, {headers});
     } catch {
       return empty(503);
     }
