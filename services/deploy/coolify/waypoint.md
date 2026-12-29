@@ -80,3 +80,47 @@ atomically to apply a new approval. Replacement invalidates an in-flight
 read, and sign-out or session revocation denies that session. The issuer
 rereads the approval before and after the private stats read. Enrollment
 and canonical maintenance modes leave the route unavailable.
+
+
+## Review the first-party dashboard artifact
+
+Use a dedicated clean checkout of the exact reviewed public commit on the
+approved build host. Verify every committed service hash with
+`python3 -B local-dev/verify_public_source.py`. Export only the committed
+`services/plugin/web/apps-sdk-ui` tree and the three standalone inputs
+`browser-host.ts`, `vite.browser.config.mjs`, and `inline_browser_bundle.py`
+into a fresh private scratch directory. In the exported UI tree, copy
+`browser-host.ts` to `src/browser-host.ts` and place the other two inputs at
+the UI root. Use Node 26.7.0 and npm 11.19.0 and the committed lockfile.
+Install with `npm ci --offline --ignore-scripts --no-audit --no-fund` using a
+prepopulated package cache and no user npm configuration. Run
+`node_modules/.bin/tsc --noEmit`, then
+`node_modules/.bin/vite build --config vite.browser.config.mjs`, then
+`python3 -B inline_browser_bundle.py`. Retain only
+`Waypoint-Browser-Dashboard.html` and its SHA-256 for independent review.
+Use no private overlays, demo fixtures, or historical approval receipts.
+Compare the lockfile before and after the build. Treat output as source
+review evidence with `releaseQualified=false`.
+
+Only after approval, install the exact HTML as
+`/etc/waypoint-owner-dashboard/dashboard.html` under root control (directory
+0750, file 0640, dedicated issuer group). Put its reviewed digest in the
+protected issuer setting `ownerDashboardSha256`. The issuer hashes the
+served bytes and sets a CSP using the inline script and stylesheet hashes.
+The first-party login uses the existing GitHub provider and callback. The
+signed-in dashboard requires both the verified owner session and current
+count-only policy. Test initial navigation, callback and retry behavior,
+CSP, real counts, sign-out and policy removal before exposure.
+
+The full runtime additionally requires the private issuer service
+(`auth/service.mjs`, its assembled imports, pinned auth lock and protected
+service-manager credentials) and the private Python runtime
+(`runtime/serve_systemd.py`, `runtime/server.py`, their assembled imports,
+reviewed Python dependencies and actual owner stats source). The issuer and
+private runtime currently use loopback ports 31124 and 31121 respectively.
+The canonical MCP sidecar still requires its separately reviewed issuer
+socket and binding. Provision these through the reviewed US1 operator
+process with fresh, isolated owner enrollment and state. Verify the private
+listeners and service-manager paths before selecting a container networking
+and mount arrangement. This artifact does not qualify the sidecar Compose
+resource as a full Waypoint deployment.

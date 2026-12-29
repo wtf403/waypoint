@@ -6,7 +6,8 @@ import {createWaypointIssuer,verifyMcpGrant,verifyWidgetGrant} from './issuer.mj
 import {createHttpAdapter,createPrivateForwarder} from './http-adapter.mjs';
 import {createPageHandler} from './pages.mjs';
 import {createEnrollment,createCodexEnrollment,effectiveCodexEnrollment} from './enrollment.mjs';
-import {createOwnerAggregateAuthority,createOwnerAggregateHandler} from './owner-aggregate.mjs';
+import {createOwnerAggregateAuthority,createOwnerAggregateHandler,readOwnerAggregatePolicy} from './owner-aggregate.mjs';
+import {createOwnerDashboard} from './owner-dashboard.mjs';
 import {createWidgetReader} from './widget-reader.mjs';
 import {createActivatedNativeApple} from './native-apple-activation.mjs';
 import {createWidgetVerifier} from './native-widget-verifier.mjs';
@@ -86,12 +87,18 @@ if(process.argv[2]==='--migrate') {
  const readWidgetStats=createWidgetReader(privateToken);
  // Only the original service-manager settings may enable the route. The
  // separate, current operator approval is still required for every read.
- const ownerAggregateRequest=!optionalProviderOff&&settings.ownerAggregateEnabled===true&&
+ const authorizeOwnerAggregate=!optionalProviderOff&&settings.ownerAggregateEnabled===true&&
   settings.ownerGithubId===config.ownerGithubId
-  ?createOwnerAggregateHandler({issuer,readStats:readWidgetStats,
-    authorize:createOwnerAggregateAuthority({issuer,ownerGithubId:settings.ownerGithubId})})
+  ?createOwnerAggregateAuthority({issuer,ownerGithubId:settings.ownerGithubId})
   :undefined;
- const server=createHttpAdapter({issuerRequest:issuer.issuerRequest,learning,ownerAggregateRequest,
+ const ownerAggregateRequest=authorizeOwnerAggregate
+  ?createOwnerAggregateHandler({issuer,readStats:readWidgetStats,authorize:authorizeOwnerAggregate})
+  :undefined;
+ const ownerDashboardRequest=authorizeOwnerAggregate
+  ?createOwnerDashboard({issuer,ownerGithubId:settings.ownerGithubId,readPolicy:readOwnerAggregatePolicy,
+    authorize:authorizeOwnerAggregate,artifactSha256:settings.ownerDashboardSha256})
+  :undefined;
+ const server=createHttpAdapter({issuerRequest:issuer.issuerRequest,learning,ownerAggregateRequest,ownerDashboardRequest,
   canonicalMcpEnabled:config.canonicalMcpEnabled===true,
   canonicalChatgptCimdEnabled:config.canonicalChatgptCimdEnabled===true,
   verify:(authorizationValues,resource)=>verifyMcpGrant({auth:issuer.auth,authorizationValues,config,resource,canonicalConsentAuthority:issuer.canonicalConsentAuthority}),

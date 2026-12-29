@@ -16,7 +16,7 @@ const MAX_APPROVAL_BYTES = 4096;
 // The service manager enables the route separately. Each authorization opens
 // the current operator-owned approval; deletion or atomic replacement revokes
 // it without a restart. There is no request-controlled path or stored cookie.
-async function readOwnerAggregatePolicy(ownerGithubId) {
+export async function readOwnerAggregatePolicy(ownerGithubId) {
   try {
     if (await realpath(APPROVAL_DIRECTORY) !== APPROVAL_DIRECTORY) return null;
     const directory = await lstat(APPROVAL_DIRECTORY);
