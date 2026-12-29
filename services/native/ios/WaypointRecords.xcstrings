@@ -1,0 +1,281 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld of %lld milestones complete": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "%lld von %lld Meilensteinen erreicht"}},
+      "es": {"stringUnit": {"state": "translated", "value": "%lld de %lld hitos completados"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "%lld étapes sur %lld terminées"}},
+      "it": {"stringUnit": {"state": "translated", "value": "%lld traguardi su %lld raggiunti"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Ukończone etapy: %lld z %lld"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "%lld de %lld etapas concluídas"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Выполнено этапов: %lld из %lld"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "已完成 %lld/%lld 个里程碑"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "已完成 %lld/%lld 個里程碑"}}
+    }},
+    "%lld selected": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "%lld ausgewählt"}},
+      "es": {"stringUnit": {"state": "translated", "value": "%lld seleccionados"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "%lld sélectionnés"}},
+      "it": {"stringUnit": {"state": "translated", "value": "%lld selezionati"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Wybrano %lld"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "%lld selecionados"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Выбрано: %lld"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "已选择 %lld 项"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "已選取 %lld 項"}}
+    }},
+    "Access unavailable": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Kein Zugriff"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Sin acceso"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Accès indisponible"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Accesso non disponibile"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Brak dostępu"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem acesso"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Нет доступа"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "无法访问"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "無法存取"}}
+    }},
+    "Course": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Kurs"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Curso"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Cours"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Corso"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Kurs"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Curso"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Курс"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "课程"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "課程"}}
+    }},
+    "Current records only": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Nur aktuelle Einträge"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Solo registros actuales"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Entrées actuelles uniquement"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Solo voci attuali"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Tylko bieżące wpisy"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Apenas registos atuais"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Только текущие записи"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "仅显示当前记录"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "僅顯示目前的記錄"}}
+    }},
+    "Data expired": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Daten nicht mehr aktuell"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Datos caducados"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Données expirées"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Dati scaduti"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Dane nieaktualne"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Dados expirados"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Данные устарели"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "数据已过期"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "資料已過期"}}
+    }},
+    "Due %@": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Fällig am %@"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Vence el %@"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Échéance le %@"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Scadenza %@"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Termin: %@"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Prazo: %@"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Срок: %@"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "截止日期 %@"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "截止日期 %@"}}
+    }},
+    "Invalid response": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Ungültige Antwort"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Respuesta no válida"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Réponse non valide"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Risposta non valida"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Nieprawidłowa odpowiedź"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Resposta inválida"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Некорректный ответ"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "响应无效"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "回應無效"}}
+    }},
+    "Link": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Link"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Enlace"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Lien"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Link"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Odnośnik"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Ligação"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Ссылка"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "链接"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "連結"}}
+    }},
+    "No active goals": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Keine aktiven Ziele"}},
+      "es": {"stringUnit": {"state": "translated", "value": "No hay objetivos activos"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aucun objectif actif"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Nessun obiettivo attivo"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Brak aktywnych celów"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem objetivos ativos"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Нет активных целей"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "没有进行中的目标"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "沒有進行中的目標"}}
+    }},
+    "No habits in the selected list": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Die ausgewählte Liste enthält keine Gewohnheiten"}},
+      "es": {"stringUnit": {"state": "translated", "value": "No hay hábitos en la lista seleccionada"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aucune habitude dans la liste sélectionnée"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Nessuna abitudine nell’elenco selezionato"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Brak nawyków na wybranej liście"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem hábitos na lista selecionada"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "В выбранном списке нет привычек"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "所选列表中没有习惯"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "所選清單中沒有習慣"}}
+    }},
+    "No habits list selected": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Keine Gewohnheitsliste ausgewählt"}},
+      "es": {"stringUnit": {"state": "translated", "value": "No se ha seleccionado ninguna lista de hábitos"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aucune liste d’habitudes sélectionnée"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Nessun elenco di abitudini selezionato"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Nie wybrano listy nawyków"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Nenhuma lista de hábitos selecionada"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Список привычек не выбран"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "未选择习惯列表"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "未選取習慣清單"}}
+    }},
+    "No learning folders": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Keine Lernordner"}},
+      "es": {"stringUnit": {"state": "translated", "value": "No hay carpetas de aprendizaje"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aucun dossier d’apprentissage"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Nessuna cartella di studio"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Brak folderów do nauki"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem pastas de aprendizagem"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Нет учебных папок"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "没有学习文件夹"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "沒有學習資料夾"}}
+    }},
+    "No memories selected": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Keine Erinnerungen ausgewählt"}},
+      "es": {"stringUnit": {"state": "translated", "value": "No hay recuerdos seleccionados"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aucun souvenir sélectionné"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Nessun ricordo selezionato"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Nie wybrano wspomnień"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem memórias selecionadas"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Записи памяти не выбраны"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "未选择记忆"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "未選取記憶"}}
+    }},
+    "No milestones": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Keine Meilensteine"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Sin hitos"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aucune étape"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Nessun traguardo"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Brak etapów"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem etapas"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Нет этапов"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "没有里程碑"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "沒有里程碑"}}
+    }},
+    "Partial list · %lld shown": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Teilliste · %lld angezeigt"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Lista parcial · %lld visibles"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Liste partielle · %lld affichés"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Elenco parziale · %lld visibili"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Lista częściowa · wyświetlono %lld"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Lista parcial · %lld visíveis"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Неполный список · показано %lld"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "部分列表 · 已显示 %lld 项"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "部分清單 · 已顯示 %lld 項"}}
+    }},
+    "Previews unavailable": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Vorschau nicht verfügbar"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Vistas previas no disponibles"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Aperçus indisponibles"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Anteprime non disponibili"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Podgląd niedostępny"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Pré-visualizações indisponíveis"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Предпросмотр недоступен"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "预览不可用"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "無法預覽"}}
+    }},
+    "Show goals": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Ziele anzeigen"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Mostrar objetivos"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Afficher les objectifs"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Mostra obiettivi"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Pokaż cele"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Mostrar objetivos"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Показать цели"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示目标"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "顯示目標"}}
+    }},
+    "Show library": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Bibliothek anzeigen"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Mostrar biblioteca"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Afficher la bibliothèque"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Mostra raccolta"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Pokaż bibliotekę"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Mostrar biblioteca"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Показать библиотеку"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示学习库"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "顯示學習資料庫"}}
+    }},
+    "Show selected habits": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Ausgewählte Gewohnheiten anzeigen"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Mostrar hábitos seleccionados"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Afficher les habitudes sélectionnées"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Mostra abitudini selezionate"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Pokaż wybrane nawyki"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Mostrar hábitos selecionados"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Показать выбранные привычки"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示所选习惯"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "顯示所選習慣"}}
+    }},
+    "Show selected previews": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Vorschau der Auswahl anzeigen"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Ver vista previa de la selección"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Afficher les aperçus de la sélection"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Mostra anteprime della selezione"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Pokaż podgląd wybranych wpisów"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Pré-visualizar seleção"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Показать фрагменты выбранных записей"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "预览所选记忆"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "預覽所選記憶"}}
+    }},
+    "Show selection": {"extractionState": "manual", "localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Auswahl anzeigen"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Mostrar selección"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Afficher la sélection"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Mostra selezione"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Pokaż wybrane"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Mostrar seleção"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Показать выбранное"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示所选内容"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "顯示所選內容"}}
+    }},
+    "Showing %lld of %lld milestones": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "%lld von %lld Meilensteinen angezeigt"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Se muestran %lld de %lld hitos"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "%lld étapes affichées sur %lld"}},
+      "it": {"stringUnit": {"state": "translated", "value": "%lld traguardi visibili su %lld"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Wyświetlono %lld z %lld etapów"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "A mostrar %lld de %lld etapas"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Показано этапов: %lld из %lld"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "已显示 %lld/%lld 个里程碑"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "已顯示 %lld/%lld 個里程碑"}}
+    }},
+    "Target %@": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Zieldatum %@"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Fecha objetivo %@"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Date cible %@"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Data obiettivo %@"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Planowany termin: %@"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Data prevista %@"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "Целевая дата: %@"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "目标日期 %@"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "目標日期 %@"}}
+    }},
+    "This folder is empty": {"localizations": {
+      "de": {"stringUnit": {"state": "translated", "value": "Dieser Ordner ist leer"}},
+      "es": {"stringUnit": {"state": "translated", "value": "Esta carpeta está vacía"}},
+      "fr": {"stringUnit": {"state": "translated", "value": "Ce dossier est vide"}},
+      "it": {"stringUnit": {"state": "translated", "value": "Questa cartella è vuota"}},
+      "pl": {"stringUnit": {"state": "translated", "value": "Ten folder jest pusty"}},
+      "pt-PT": {"stringUnit": {"state": "translated", "value": "Esta pasta está vazia"}},
+      "ru": {"stringUnit": {"state": "translated", "value": "В этой папке пока ничего нет"}},
+      "zh-Hans": {"stringUnit": {"state": "translated", "value": "此文件夹为空"}},
+      "zh-Hant": {"stringUnit": {"state": "translated", "value": "此資料夾是空的"}}
+    }}
+  },
+  "version": "1.0"
+}

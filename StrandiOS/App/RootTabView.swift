@@ -46,6 +46,8 @@ struct RootTabView: View {
     /// Selected tab — bound so tab switches can crossfade (README §Motion: ~240ms opacity swap
     /// between tab roots, calm easing). Defaults to Today.
     @State private var selectedTab: Int = 0
+    @State private var waypointTab: WaypointTab = .home
+    @State private var pendingWidgetLink = false
     /// One `NavigationPath` per tab, indexed by tab tag. Re-tapping the already-active tab pops
     /// that tab's stack to its root (#135) by clearing its path — an animated pop that leaves the
     /// root view alive, so an at-root re-tap keeps scroll position and never re-runs `.task`
@@ -114,7 +116,9 @@ struct RootTabView: View {
                 guard selectedTab != 0 else { return }
                 let dx = v.translation.width, dy = v.translation.height
                 guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                let next = min(4, max(0, selectedTab + (dx < 0 ? 1 : -1)))
+                let step = dx < 0 ? 1 : -1
+                var next = min(4, max(0, selectedTab + step))
+                if next == 3 && !coachEnabled { next += step }
                 if next != selectedTab {
                     withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = next }
                 }
@@ -125,10 +129,10 @@ struct RootTabView: View {
         // The platform tab bar is intentionally left fully native. iOS 26 supplies Liquid Glass and
         // its dynamic interaction with scrolling content automatically; older supported releases use
         // the corresponding system material and safe-area behaviour from the same TabView.
-        TabView(selection: nativeTabSelection) {
-            tab(todayTabRoot, "Today", "square.grid.2x2", path: $tabPaths[0], scrollSignal: scrollTop[0]).tag(0)
-            tab(TrendsView(), "Trends", "chart.line.uptrend.xyaxis", path: $tabPaths[1], scrollSignal: scrollTop[1]).tag(1)
-            tab(SleepView(), "Sleep", "bed.double", path: $tabPaths[2], scrollSignal: scrollTop[2]).tag(2)
+        WaypointShell(selection: $waypointTab, healthSelection: nativeTabSelection, coachEnabled: coachEnabled) {
+            tab(todayTabRoot, 0)
+            tab(TrendsView(), 1)
+            tab(SleepView(), 2)
             // K3: Coach promoted to a top-level tab (was behind the More list). The sparkles icon
             // matches the More-tab row and the macOS sidebar entry.
             // Conditional on the master switch. The tags stay LITERAL rather than being renumbered when
@@ -136,16 +140,16 @@ struct RootTabView: View {
             // shapes, so a wearer's More tab keeps its identity, its navigation path and its scroll
             // position across a flip instead of inheriting Coach's.
             if coachEnabled {
-                tab(CoachView(), "Coach", "sparkles", path: $tabPaths[3], scrollSignal: scrollTop[3]).tag(3)
+                tab(CoachView(), 3)
             }
-            moreTab(path: $tabPaths[4], scrollSignal: scrollTop[4]).tag(4)
+            moreTab(path: $tabPaths[4], scrollSignal: scrollTop[4])
+                .waypointHealthPage(4, selected: selectedTab)
         }
-        .tint(StrandPalette.accent)
         .onOpenURL { url in
-            guard homeScreenQuickActionsEnabled, url == WaypointLinks.companion else { return }
-            selectedTab = 4
-            tabPaths[4] = NavigationPath()
-            tabPaths[4].append(MoreDestination.waypointWidgets)
+            if url.scheme == "noop", url.host == "import-health" { waypointTab = .health }
+            guard url == WaypointLinks.companion else { return }
+            pendingWidgetLink = true
+            openPendingWidgetLink()
         }
         // Switching Coach off while STANDING on it leaves `selectedTab` pointing at a tag no tab claims
         // any more, which renders as an empty tab rather than as an error. Send that wearer to Today, and
@@ -180,7 +184,7 @@ struct RootTabView: View {
             // the subview hierarchy TOO, which on a pushed screen would take out scrolling, taps and the
             // interactive-pop itself: far worse than the bug being fixed.
             .simultaneousGesture(tabSwipeGesture,
-                                 including: tabPaths[selectedTab].isEmpty ? .all : .subviews)
+                                 including: waypointTab == .health && tabPaths[selectedTab].isEmpty ? .all : .subviews)
         .task {
             await repo.refresh()
             // Backup & Sync: on-launch catch-up (see RootView). Detached + utility priority so a
@@ -209,6 +213,7 @@ struct RootTabView: View {
         // Honour a router request: Devices keeps its dedicated sheet; the v5 pillars route through the
         // shared pillar sheet. Cleared so the same tap can fire again later.
         .onChange(of: router.requestedDestination) { _, dest in
+            if let dest, dest != .coach || coachEnabled { waypointTab = .health }
             switch dest {
             case .devices:
                 showDevices = true
@@ -258,6 +263,7 @@ struct RootTabView: View {
         // A screen's top-bar "+" routes here: open the quick-action sheet, then clear the flag.
         .onChange(of: router.quickActionsRequested) { _, req in
             if req {
+                waypointTab = .health
                 withAnimation(Self.sheetEase) { quickAction = .menu }
                 router.quickActionsRequested = false
             }
@@ -271,13 +277,11 @@ struct RootTabView: View {
             presentPendingHomeScreenQuickActionIfPossible()
         }
         .onChange(of: homeScreenQuickActionsEnabled) { _, _ in
+            openPendingWidgetLink()
             presentPendingHomeScreenQuickActionIfPossible()
         }
-        // The running gym session, reachable from ANY tab. It sits above the tab bar rather than
-        // inside the Lift Log screen, because a workout outlives whichever screen you wandered to —
-        // and because swiping the sheet away must minimise the session, not end it.
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if liftSession.isActive {
+            if waypointTab == .health && liftSession.isActive {
                 LiftSessionBar()
                     .padding(.horizontal, 14)
                     // Clear the floating tab bar with the same constant every screen uses, or the
@@ -295,12 +299,22 @@ struct RootTabView: View {
         }
     }
 
+    private func openPendingWidgetLink() {
+        guard homeScreenQuickActionsEnabled, pendingWidgetLink else { return }
+        pendingWidgetLink = false
+        waypointTab = .health
+        selectedTab = 4
+        tabPaths[4] = NavigationPath()
+        tabPaths[4].append(MoreDestination.waypointWidgets)
+    }
+
     /// Mandatory launch gates defer an external action. Once the shell is available, an explicit Home
     /// Screen choice supersedes any ordinary shell sheet; choosing the already-open destination simply
     /// consumes the request and leaves that screen in place.
     private func presentPendingHomeScreenQuickActionIfPossible() {
         guard homeScreenQuickActionsEnabled,
               let action = homeScreenQuickActions.pendingAction else { return }
+        waypointTab = .health
 
         let destination: QuickAction = switch action {
         case .liveHeartRate: .live
@@ -437,8 +451,7 @@ struct RootTabView: View {
         }
     }
 
-    private func tab<V: View>(_ view: V, _ title: LocalizedStringKey, _ icon: String,
-                              path: Binding<NavigationPath>, scrollSignal: Int) -> some View {
+    private func tab<V: View>(_ view: V, _ index: Int) -> some View {
         // Each primary tab gets its OWN NavigationStack so the in-content NavigationLinks (e.g. the Today
         // dashboard card rows) both navigate AND render opaque. An ORPHANED NavigationLink (no
         // NavigationStack ancestor) renders its whole label in a disabled/translucent state — that was
@@ -447,7 +460,7 @@ struct RootTabView: View {
         // detail screens get their own nav bar + back button. The stack is bound to the tab's path so a
         // re-tap of the active tab can pop it to the root (#135/#198); the roots' first-hop links push
         // TabRoute values, registered here ONCE per stack (a double registration double-pushes, #38).
-        NavigationStack(path: path) {
+        NavigationStack(path: $tabPaths[index]) {
             view
                 .background(StrandPalette.surfaceBase.ignoresSafeArea())
                 .toolbar(.hidden, for: .navigationBar)
@@ -455,8 +468,8 @@ struct RootTabView: View {
         }
         // Drive this tab's root scroll-to-top on an at-root re-tap (#198 follow-up); read by ScreenScaffold
         // / LiquidTodayView inside. Only THIS tab's token changes on its reselect, so the others don't scroll.
-        .environment(\.scrollToTopSignal, scrollSignal)
-        .tabItem { Label(title, systemImage: icon) }
+        .environment(\.scrollToTopSignal, scrollTop[index])
+        .waypointHealthPage(index, selected: selectedTab)
     }
 
     // The "More" tab is the app's catch-all index. It was a plain SwiftUI `List` with system large-title
@@ -541,7 +554,6 @@ struct RootTabView: View {
         }
         // Scroll the More index to the top on an at-root re-tap (#198 follow-up); read by its ScreenScaffold.
         .environment(\.scrollToTopSignal, scrollSignal)
-        .tabItem { Label("More", systemImage: "ellipsis") }
     }
 
     /// One titled, COLLAPSIBLE group in the More index (S2): the app's overline (UPPERCASE) becomes a
@@ -639,7 +651,11 @@ private enum MoreDestination: Hashable {
         case .siriShortcuts:   SiriShortcutsSettingsView()
         case .powerSaving:     PowerSavingView()
         case .settings:        SettingsView()
+        #if WAYPOINT_CONNECTED
+        case .waypointWidgets: WaypointConnectedWidgets()
+        #else
         case .waypointWidgets: WaypointWidgetSettingsView(snapshot: WidgetStore.read())
+        #endif
         }
     }
 }
