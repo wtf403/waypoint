@@ -29,6 +29,7 @@
     "auth/notebook-gateway.mjs": "notebook/auth/notebook-gateway.mjs",
     "auth/notebook-gateway.test.mjs": "notebook/auth/notebook-gateway.test.mjs",
     "auth/notebook-grant-store.mjs": "notebook/auth/notebook-grant-store.mjs",
+    "auth/owner-aggregate.mjs": "sync/auth/owner-aggregate.mjs",
     "auth/owner-link-result.test.mjs": "sync/auth/owner-link-result.test.mjs",
     "auth/package-lock.json": "sync/auth/package-lock.json",
     "auth/package.json": "sync/auth/package.json",
@@ -368,7 +369,6 @@
     "reminders/v3_account/test_monorepo_fixture.py",
     "reminders/v3_account/transport.py",
     "reminders/v3_account/wire.py",
-    "sync/auth/owner-aggregate.mjs",
     "sync/web_owner_contract/README.md",
     "sync/web_owner_contract/github_authorization_url.mjs"
   ]

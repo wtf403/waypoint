@@ -53,3 +53,30 @@ Verify Coolify's running source commit, actual image and health before
 checking public TLS, anonymous MCP denial and discovery, the real browser
 dashboard, owner OAuth consent and authenticated MCP resource rendering.
 Preserve existing issuer sessions and provider grants during rollback.
+
+
+## Owner browser habit totals
+
+The public Compose resource builds the canonical MCP sidecar. The owner
+browser route belongs to the separately reviewed issuer service and requires
+its real private stats producer. Qualify that issuer, the owner dashboard
+bundle, and the producer before exposing the route.
+
+In the issuer service manager's protected settings, enable
+`ownerAggregateEnabled` only for the approved release. Atomically install
+`/etc/waypoint-owner-aggregate/approval.json` in a root-owned directory
+(mode 0750), with a root-owned regular file (mode 0640) readable by the
+issuer's dedicated service group. The exact fields are `schemaVersion` (1),
+`ownerGithubId` (the same stable GitHub ID as in protected issuer settings),
+`scope` (`waypoint.browser.home.aggregate.read`), and `expiresAt` (Unix
+milliseconds, at most 24 hours ahead).
+
+The owner signs in through the normal browser flow. The issuer resolves the
+configured GitHub account to its maintained owner subject and binds each
+request to the verified current session. The approval file contains no
+session identifiers, cookies, OAuth tokens, provider credentials or receipts.
+Remove the file to revoke all browser aggregate access. Replace it
+atomically to apply a new approval. Replacement invalidates an in-flight
+read, and sign-out or session revocation denies that session. The issuer
+rereads the approval before and after the private stats read. Enrollment
+and canonical maintenance modes leave the route unavailable.

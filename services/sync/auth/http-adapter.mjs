@@ -3,6 +3,7 @@
 import http from 'node:http';
 import {ORIGIN,MCP_RESOURCE,CANONICAL_MCP_RESOURCE} from './issuer.mjs';
 import {createMcpGateway} from './mcp-gateway.mjs';
+import {OWNER_AGGREGATE_PATH} from './owner-aggregate.mjs';
 import {createWidgetGateway} from './widget-gateway.mjs';
 import {LEARNING_HEADER,learningGrantAllowed,isLearningList,isLearningCatalog,createLearningEnvelope} from './learning-access.mjs';
 
@@ -69,10 +70,12 @@ export function createPrivateForwarder(privateToken,upstream='http://127.0.0.1:3
   };
 }
 
-export function createHttpAdapter({issuerRequest,verify,verifyWidget,readWidgetStats,forward,pageRequest,enrollmentRequest,canonicalMaintenanceRequest,nativeAppleRequest,canonicalMcpEnabled=false,canonicalChatgptCimdEnabled=false,learning=null,notebookRequest}) {
+export function createHttpAdapter({issuerRequest,verify,verifyWidget,readWidgetStats,forward,pageRequest,enrollmentRequest,canonicalMaintenanceRequest,nativeAppleRequest,canonicalMcpEnabled=false,canonicalChatgptCimdEnabled=false,learning=null,notebookRequest,ownerAggregateRequest}) {
   if(typeof issuerRequest!=='function')throw Error('issuer required');
   if(canonicalMaintenanceRequest!==undefined&&(typeof canonicalMaintenanceRequest!=='function'||enrollmentRequest||canonicalMcpEnabled||canonicalChatgptCimdEnabled||learning!==null||notebookRequest!==undefined))throw Error('Conflicting canonical maintenance mode');
   if(enrollmentRequest&&(learning!==null||notebookRequest!==undefined))throw Error('Conflicting enrollment provider mode');
+  if(ownerAggregateRequest!==undefined&&(typeof ownerAggregateRequest!=='function'||enrollmentRequest||canonicalMaintenanceRequest))
+    throw Error('Conflicting owner aggregate mode');
   const mcp=createMcpGateway({verify,forward,canonicalMcpEnabled,canonicalChatgptCimdEnabled,learning});
   const widget=verifyWidget?createWidgetGateway({verify:verifyWidget,readStats:readWidgetStats}):null;
   return http.createServer({maxHeaderSize:16384},async(req,res)=>{
@@ -85,6 +88,13 @@ export function createHttpAdapter({issuerRequest,verify,verifyWidget,readWidgetS
       if(!rawPath.startsWith('/') || rawPath.includes('#') || rawPath.includes('\\'))return status(res,400);
       if(rawPath==='/life-os/widget-stats' && (rawValues(req.rawHeaders,'transfer-encoding').length ||
          rawValues(req.rawHeaders,'content-length').some(v=>v!=='0')))return status(res,400);
+      if(rawPath===OWNER_AGGREGATE_PATH && ownerAggregateRequest && (
+         rawValues(req.rawHeaders,'transfer-encoding').length ||
+         rawValues(req.rawHeaders,'content-length').some(value=>value!=='0') ||
+         rawValues(req.rawHeaders,'cookie').length!==1 ||
+         rawValues(req.rawHeaders,'origin').length>1)) {
+        res.writeHead(403,{'cache-control':'private, no-store'});res.end();return;
+      }
       const body=await bounded(req,MAX_REQUEST);
       const url=new URL(ORIGIN+req.url);
       // Reject WHATWG normalization, percent-encoded aliases, and dot segments.
@@ -112,7 +122,9 @@ export function createHttpAdapter({issuerRequest,verify,verifyWidget,readWidgetS
          rawValues(req.rawHeaders,'origin').length!==1 ||
          rawValues(req.rawHeaders,'content-type').length!==1))return status(res,404);
       const nativeApplePath=['/api/native/apple/challenge','/api/native/apple/exchange','/api/native/apple/v2/challenge','/api/native/apple/v2/exchange','/api/native/apple/v2/refresh','/api/native/apple/v2/revoke'].includes(rawPath);
-      const response=nativeApplePath && nativeAppleRequest
+      const response=rawPath===OWNER_AGGREGATE_PATH && ownerAggregateRequest
+        ?await ownerAggregateRequest(request,{rawHost:hosts[0],rawTarget:req.url,bodyPresent:body.length>0})
+        :nativeApplePath && nativeAppleRequest
         ?await nativeAppleRequest(request,{rawPath,authorizationValues:auth,cookieValues:rawValues(req.rawHeaders,'cookie'),contentTypes:rawValues(req.rawHeaders,'content-type')})
         :notebookPaths.has(rawPath) && notebookRequest
           ?await notebookRequest(request,{rawPath,authorizationValues:auth,cookieValues:rawValues(req.rawHeaders,'cookie'),contentTypes:rawValues(req.rawHeaders,'content-type'),originValues:rawValues(req.rawHeaders,'origin'),intentValues:rawValues(req.rawHeaders,'x-waypoint-notebook-action'),bodyPresent:body.length>0})

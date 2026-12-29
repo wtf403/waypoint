@@ -6,6 +6,7 @@ import {createWaypointIssuer,verifyMcpGrant,verifyWidgetGrant} from './issuer.mj
 import {createHttpAdapter,createPrivateForwarder} from './http-adapter.mjs';
 import {createPageHandler} from './pages.mjs';
 import {createEnrollment,createCodexEnrollment,effectiveCodexEnrollment} from './enrollment.mjs';
+import {createOwnerAggregateAuthority,createOwnerAggregateHandler} from './owner-aggregate.mjs';
 import {createWidgetReader} from './widget-reader.mjs';
 import {createActivatedNativeApple} from './native-apple-activation.mjs';
 import {createWidgetVerifier} from './native-widget-verifier.mjs';
@@ -82,14 +83,22 @@ if(process.argv[2]==='--migrate') {
  const notebook=await createActivatedNotebook({issuer,policy:optionalProviderOff?undefined:settings.notebookAccess});
  if(!optionalProviderOff&&settings.notebookAccess!==undefined&&!notebook.available)console.error('Waypoint Notebook integration unavailable');
  const learning=optionalProviderOff?null:configuredLearning(config);
- const server=createHttpAdapter({issuerRequest:issuer.issuerRequest,learning,
+ const readWidgetStats=createWidgetReader(privateToken);
+ // Only the original service-manager settings may enable the route. The
+ // separate, current operator approval is still required for every read.
+ const ownerAggregateRequest=!optionalProviderOff&&settings.ownerAggregateEnabled===true&&
+  settings.ownerGithubId===config.ownerGithubId
+  ?createOwnerAggregateHandler({issuer,readStats:readWidgetStats,
+    authorize:createOwnerAggregateAuthority({issuer,ownerGithubId:settings.ownerGithubId})})
+  :undefined;
+ const server=createHttpAdapter({issuerRequest:issuer.issuerRequest,learning,ownerAggregateRequest,
   canonicalMcpEnabled:config.canonicalMcpEnabled===true,
   canonicalChatgptCimdEnabled:config.canonicalChatgptCimdEnabled===true,
   verify:(authorizationValues,resource)=>verifyMcpGrant({auth:issuer.auth,authorizationValues,config,resource,canonicalConsentAuthority:issuer.canonicalConsentAuthority}),
   verifyWidget:createWidgetVerifier({
     verifyOAuth:authorizationValues=>verifyWidgetGrant({auth:issuer.auth,authorizationValues,config}),
     verifyNative:nativeApple.verifyNativeSession,nativeEnabled:nativeApple.available}),
-  readWidgetStats:createWidgetReader(privateToken),
+  readWidgetStats,
   forward:createPrivateForwarder(privateToken,'http://127.0.0.1:31121/life-os/mcp',learning),pageRequest:createPageHandler(bundle,{enrollmentEnabled,
     canonicalMaintenanceMode:maintenance?()=>maintenance.isOpen()?maintenance.operation:null:undefined}),enrollmentRequest,
   canonicalMaintenanceRequest:maintenance?createCanonicalMaintenanceOwnerAction({window:maintenance,database,config,issuer}):undefined,
