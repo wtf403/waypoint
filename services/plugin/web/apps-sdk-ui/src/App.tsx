@@ -47,6 +47,7 @@ export function App(){
  useEffect(()=>{
   const b=connectHost(r=>{setResult(r);if(r.status==='closed'||r.status==='idle'){setTiles({});if(r.status==='closed'||(reviewProviderUI&&NOTEBOOK_LEARNING_ENABLED&&activeView.current==='learning'))bumpPrivacy(n=>n+1);return;}const current=activeView.current;if(current==='today'||current==='tasks')return;setTiles(prev=>{const next={...pruneSummaries(prev)},entry=summarizeTile(current,r);if(entry)next[current]=entry;else delete next[current];return next;});},setReady);
   bridge.current=b;
+  if(activeView.current==='today'&&'loadInitialHome' in b&&typeof b.loadInitialHome==='function')b.loadInitialHome();
   const hidden=()=>{if(document.visibilityState!=='visible'){setTiles({});bumpPrivacy(n=>n+1)}};
   document.addEventListener('visibilitychange',hidden);
   return()=>{document.removeEventListener('visibilitychange',hidden);b.dispose();bridge.current=null};
@@ -103,7 +104,12 @@ export function App(){
    <Button className="wp-shell-retry-button" size="3xl" variant="ghost" color="secondary" onClick={e=>{if(e.nativeEvent.isTrusted)bridge.current?.load(view)}}>Try again</Button>
   </div>}
   {!closed&&<div ref={body} key={view+':'+privacyEpoch} className="view-body" aria-busy={result.status==='loading'}>
-   {view==='today'?<Habits result={result} tiles={tiles} ready={ready} navigate={navigate}/>:view==='goals'?<Goals result={result}/>:view==='tasks'?<Reminders result={result} accountAccess={reviewProviderUI?deployedAccountRemindersAccess():'off'} readAccountList={reviewProviderUI&&ready?key=>bridge.current?.readAccountList(key)??Promise.resolve(null):undefined}/>:
+   {view==='today'?(result.browserHome?<section className="plain-section">
+     <h2>Habit totals</h2>
+     {result.browserHome.state==='ready'
+      ?<p>{result.browserHome.aggregate.done} of {result.browserHome.aggregate.total} completed</p>
+      :<p role="status">{result.browserHome.state==='loading'?'Loading habit totals…':result.browserHome.state==='paused'?'Habit totals paused.':'Habit totals unavailable.'}</p>}
+    </section>:<Habits result={result} tiles={tiles} ready={ready} navigate={navigate}/>):view==='goals'?<Goals result={result}/>:view==='tasks'?<Reminders result={result} accountAccess={reviewProviderUI?deployedAccountRemindersAccess():'off'} readAccountList={reviewProviderUI&&ready?key=>bridge.current?.readAccountList(key)??Promise.resolve(null):undefined}/>:
     view==='calendar'?<TodayAgenda result={result}/>:view==='memory'?<Memory result={result} readSelected={ready&&MEMORY_PREVIEWS_ENABLED?ids=>bridge.current?.readMemoryPreviews(ids)??Promise.resolve(null):undefined}/>:view==='learning'?<Learning snapshot={result.learning} status={result.status}
       readNotebook={reviewProviderUI&&ready&&NOTEBOOK_LEARNING_ENABLED&&typeof bridge.current?.readNotebookSelected==='function'?()=>bridge.current?.readNotebookSelected()??Promise.resolve({status:'unavailable'}):undefined}
       writer={ready&&learningAccess==='prepare'?{

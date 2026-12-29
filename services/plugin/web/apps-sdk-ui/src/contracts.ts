@@ -11,7 +11,9 @@ export type Status = 'idle'|'loading'|'ready'|'disconnected'|'unavailable'|'clos
 export type Row = { key:string; title:string; detail:string; done?:boolean };
 export type Group = {title:string;items:Row[];truncated:boolean};
 export type MemorySnapshot = {ids:readonly string[];receivedAt:number};
-export type Result = {status:Status; groups?:Group[]; stats?:{done:number;total:number;streak:number|null;date:string}; message?:string; reminders?:RemindersResult; accountReminders?:AccountCatalog; habitCoverage?:RemindersHabits; habitHistory?:HabitHistory; goals?:GoalsData; memory?:MemorySnapshot; calendar?:CalendarSnapshot; learning?:LearningSnapshot};
+export type BrowserHomeAggregate = {done:number;total:number};
+export type BrowserHome = {state:'loading'|'unavailable'|'paused'} | {state:'ready';aggregate:BrowserHomeAggregate};
+export type Result = {status:Status; browserHome?:BrowserHome; groups?:Group[]; stats?:{done:number;total:number;streak:number|null;date:string}; message?:string; reminders?:RemindersResult; accountReminders?:AccountCatalog; habitCoverage?:RemindersHabits; habitHistory?:HabitHistory; goals?:GoalsData; memory?:MemorySnapshot; calendar?:CalendarSnapshot; learning?:LearningSnapshot};
 type Obj=Record<string,unknown>;
 const record=(v:unknown):v is Obj=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const exact=(v:unknown,keys:string[]):v is Obj=>record(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
