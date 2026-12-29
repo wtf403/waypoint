@@ -1,9 +1,7 @@
+import {unavailableWidgetStats,validWidgetStats} from './widget-projection.mjs';
 import {WIDGET_PATH,WIDGET_RESOURCE,WIDGET_SCOPE} from './issuer.mjs';
 const common={'cache-control':'private, no-store','x-content-type-options':'nosniff'};
 const empty=status=>new Response(null,{status,headers:{...common,...(status===401?{'www-authenticate':'Bearer'}:{})}});
-// Until a trusted producer is configured, report unavailable rather than fabricating counts.
-const unavailable=Object.freeze({schemaVersion:1,kind:'waypoint.widget-stats',availability:'unavailable',
- observed_at:null,date:null,timezone:null,scheduled_total:null,done:null,streak_days:null,state:'unknown',synthetic:false});
 export function createWidgetGateway({verify,readStats}) {
  if(typeof verify!=='function')throw Error('verification required');
  return async (request,{rawPath,authorizationValues,bodyPresent=false}={})=>{
@@ -16,15 +14,10 @@ export function createWidgetGateway({verify,readStats}) {
   let grant;try {grant=await verify(authorizationValues);}catch{return empty(503);}
   if(!grant || grant.audience!==WIDGET_RESOURCE || grant.scopes?.length!==1 || grant.scopes[0]!==WIDGET_SCOPE ||
      !Number.isFinite(Date.parse(grant.expires_at)) || Date.parse(grant.expires_at)<=Date.now())return empty(401);
-  if(!readStats)return Response.json(unavailable,{headers:common});
+  if(!readStats)return Response.json(unavailableWidgetStats,{headers:common});
   try {
    const stats=await readStats();
-   const keys=Object.keys(unavailable);
-   if(stats?.schemaVersion!==1 || stats.kind!=='waypoint.widget-stats' || stats.synthetic!==false ||
-      !['ready','unavailable','stale'].includes(stats.availability) ||
-      Object.keys(stats).length!==keys.length || !keys.every(key=>Object.hasOwn(stats,key)))return empty(503);
-   if(stats.availability==='ready' && (!Number.isSafeInteger(stats.done)||!Number.isSafeInteger(stats.scheduled_total)||
-      stats.done<0||stats.done>stats.scheduled_total||stats.scheduled_total>4096))return empty(503);
+   if(!validWidgetStats(stats))return empty(503);
    return Response.json(stats,{headers:common});
   } catch{return empty(503);}
  };

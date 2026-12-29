@@ -594,7 +594,7 @@ export function createWaypointIssuer(database, config, {cimdTransport=fetchClien
     return auth.handler(request);
   }
   const resolveOwnerSubject=async()=>ownerSubject((await auth.$context).adapter,ownerId);
-  return {auth,issuerRequest,ownerOnly,localEnrollment,resolveOwnerSubject,canonicalConsentAuthority:authority?Object.freeze({verify:authority.verify}):null};
+  return {auth,issuerRequest,ownerOnly,localEnrollment,resolveOwnerSubject,currentOwnerSession,canonicalConsentAuthority:authority?Object.freeze({verify:authority.verify}):null};
 }
 
 // Server-only enrollment metadata; integration must obtain and verify owner

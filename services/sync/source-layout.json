@@ -36,6 +36,7 @@
     "auth/read-only-client-check.mjs": "sync/auth/read-only-client-check.mjs",
     "auth/service.mjs": "sync/auth/service.mjs",
     "auth/widget-gateway.mjs": "sync/auth/widget-gateway.mjs",
+    "auth/widget-projection.mjs": "sync/auth/widget-projection.mjs",
     "auth/widget-reader.mjs": "sync/auth/widget-reader.mjs",
     "browser-learning-binding.py": "plugin/browser-learning-binding.py",
     "calendar-contract.test.ts": "plugin/calendar-contract.test.ts",
@@ -367,6 +368,7 @@
     "reminders/v3_account/test_monorepo_fixture.py",
     "reminders/v3_account/transport.py",
     "reminders/v3_account/wire.py",
+    "sync/auth/owner-aggregate.mjs",
     "sync/web_owner_contract/README.md",
     "sync/web_owner_contract/github_authorization_url.mjs"
   ]
