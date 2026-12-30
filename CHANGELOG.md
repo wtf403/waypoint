@@ -19,6 +19,8 @@ approximate; downloads are on the [Releases](https://github.com/NoopApp/noop/rel
 
 ## Unreleased
 
+- 2026-12-30 09:41 UTC — Correct the canonical MCP image OCI source label to the public `wtf403/waypoint` repository. No runtime behavior or deployment settings changed.
+
 - 2026-12-26 13:12 UTC — Bind the exact existing Waypoint global homepage tool to the private native Connect-only review and clarify empty-argument fullscreen resource acceptance and matching logo/composerIcon references to the same rights-reviewed square icon (at least 48 px). No hosted source, app registration, native artwork, deployment or actual installer changed.
 
 - 2026-12-26 12:50 UTC — Replace the owner-local Waypoint installer with the native four-member registered-app Connect-only format: current eligible configured provider, exact canonical read-only global sidebar and responsive UI review, private rights-approved mascot PNG, and digest binding with explicit pending/unverified recipient consent. Remove the desktop-only direct installer path; public main CI remains noninstallable source-only. No actual registration, private archive, upload, hosted service or native runtime change.

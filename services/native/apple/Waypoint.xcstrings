@@ -1,0 +1,253 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Connect Waypoint": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Waypoint verbinden"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Conectar Waypoint"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Connecter Waypoint"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Collega Waypoint"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Połącz z Waypoint"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Ligar ao Waypoint"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Подключить Waypoint"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "连接 Waypoint"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "連接 Waypoint"}}
+      }
+    },
+    "Dashboard unavailable": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Dashboard nicht verfügbar"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Panel no disponible"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Tableau de bord indisponible"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Dashboard non disponibile"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Panel jest niedostępny"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Painel indisponível"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Панель недоступна"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "仪表板不可用"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "儀表板無法使用"}}
+      }
+    },
+    "Goals": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ziele"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Objetivos"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Objectifs"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Obiettivi"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Cele"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Objetivos"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Цели"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "目标"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "目標"}}
+      }
+    },
+    "Habits": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Gewohnheiten"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Hábitos"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Habitudes"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Abitudini"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Nawyki"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Hábitos"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Привычки"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "习惯"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "習慣"}}
+      }
+    },
+    "Home": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Start"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inicio"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Accueil"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Inizio"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Start"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Início"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Главная"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "首页"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "首頁"}}
+      }
+    },
+    "Learning": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Lernen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Aprendizaje"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Apprentissage"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Apprendimento"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Nauka"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Aprendizagem"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Обучение"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "学习"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "學習"}}
+      }
+    },
+    "Memory": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Gedächtnis"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Memoria"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Mémoire"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Memoria"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Pamięć"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Memória"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Память"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "记忆"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "記憶"}}
+      }
+    },
+    "Month": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Monat"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mes"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Mois"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Mese"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Miesiąc"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Mês"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Месяц"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "月"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "月"}}
+      }
+    },
+    "Next month": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Nächster Monat"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mes siguiente"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Mois suivant"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Mese successivo"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Następny miesiąc"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Mês seguinte"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Следующий месяц"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "下个月"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "下個月"}}
+      }
+    },
+    "No fresh Waypoint progress": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Keine aktuellen Fortschrittsdaten von Waypoint"}},
+        "es": {"stringUnit": {"state": "translated", "value": "No hay datos recientes de progreso en Waypoint"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Aucune donnée de progression récente dans Waypoint"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Nessun dato recente sui progressi di Waypoint"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Brak aktualnych danych o postępach w Waypoint"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem dados recentes de progresso no Waypoint"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Нет свежих данных о прогрессе в Waypoint"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "暂无最新的 Waypoint 进度"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "暫無最新的 Waypoint 進度"}}
+      }
+    },
+    "Open Waypoint": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Waypoint öffnen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Abrir Waypoint"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Ouvrir Waypoint"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Apri Waypoint"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Otwórz Waypoint"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Abrir Waypoint"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Открыть Waypoint"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "打开 Waypoint"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "開啟 Waypoint"}}
+      }
+    },
+    "Previous month": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Vorheriger Monat"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mes anterior"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Mois précédent"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Mese precedente"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Poprzedni miesiąc"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Mês anterior"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Предыдущий месяц"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "上个月"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "上個月"}}
+      }
+    },
+    "Refresh totals": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Werte aktualisieren"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Actualizar totales"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Actualiser les totaux"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Aggiorna totali"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Odśwież podsumowanie"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Atualizar totais"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Обновить итоги"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "刷新汇总数据"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "更新彙總資料"}}
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Erinnerungen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Recordatorios"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Rappels"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Promemoria"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Przypomnienia"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Lembretes"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Напоминания"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "提醒事项"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "提醒事項"}}
+      }
+    },
+    "Rest day": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ruhetag"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Día de descanso"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Jour de repos"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Giorno di riposo"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Dzień odpoczynku"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Dia de descanso"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "День отдыха"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "休息日"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "休息日"}}
+      }
+    },
+    "Sign in to read today’s counts and streak.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Melde dich an, um den heutigen Fortschritt und deine Serie zu sehen."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Inicia sesión para ver el progreso de hoy y tu racha."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Connectez-vous pour voir vos progrès du jour et votre série."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Accedi per vedere i progressi di oggi e la tua serie."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Zaloguj się, aby zobaczyć dzisiejsze postępy i serię."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Inicie sessão para ver o progresso de hoje e a sua sequência."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Войдите, чтобы увидеть прогресс за сегодня и серию дней."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "登录以查看今日进度和连续打卡天数。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "登入以查看今日進度和連續打卡天數。"}}
+      }
+    },
+    "Streak widget": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Serien-Widget"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Widget de racha"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Widget de série"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Widget della serie"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Widżet serii"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Widget de sequência"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Виджет серии"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "连续打卡小组件"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "連續打卡小工具"}}
+      }
+    },
+    "Waypoint account": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Waypoint-Konto"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Cuenta de Waypoint"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Compte Waypoint"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Account Waypoint"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Konto Waypoint"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Conta Waypoint"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Аккаунт Waypoint"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "Waypoint 账户"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "Waypoint 帳號"}}
+      }
+    },
+    "Week": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Woche"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Semana"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Semaine"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Settimana"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Tydzień"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Semana"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Неделя"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "周"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "週"}}
+      }
+    }
+  },
+  "version": "1.0"
+}

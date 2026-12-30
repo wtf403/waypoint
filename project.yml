@@ -234,6 +234,9 @@ targets:
       - path: StrandiOSShared
       - path: WaypointTracker/Shared
       - path: WaypointTracker/App
+      - path: services/native/apple
+        excludes: [WaypointOfflineDashboard.swift]
+      - path: services/native/ios
     # Same tracked wrapper as the macOS target (Strand/Oura/ is shared, not per-platform).
     configFiles:
       Debug: Strand/Oura/OuraConfig.xcconfig

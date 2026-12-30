@@ -1,0 +1,266 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "All day": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ganztägig"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Todo el día"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Toute la journée"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Tutto il giorno"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Cały dzień"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Todo o dia"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Весь день"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "全天"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "整日"}}
+      }
+    },
+    "All lists": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Alle Listen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Todas las listas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Toutes les listes"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Tutti gli elenchi"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Wszystkie listy"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Todas as listas"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Все списки"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "所有列表"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "所有列表"}}
+      }
+    },
+    "Completed": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Erledigt"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Completados"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Terminés"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Completati"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Ukończone"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Concluídos"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Выполнено"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "已完成"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "已完成"}}
+      }
+    },
+    "No due date": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ohne Fälligkeitsdatum"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Sin fecha límite"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Sans échéance"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Senza scadenza"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Bez terminu"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Sem prazo"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Без срока"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "无截止日期"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "無截止日期"}}
+      }
+    },
+    "No events in the selected calendars.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Keine Termine in den ausgewählten Kalendern."}},
+        "es": {"stringUnit": {"state": "translated", "value": "No hay eventos en los calendarios seleccionados."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Aucun événement dans les calendriers sélectionnés."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Nessun evento nei calendari selezionati."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Brak wydarzeń w wybranych kalendarzach."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Não há eventos nos calendários selecionados."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "В выбранных календарях нет событий."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "所选日历中没有日程。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "所選行事曆中沒有行程。"}}
+      }
+    },
+    "No events were returned for this day.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Für diesen Tag wurden keine Termine zurückgegeben."}},
+        "es": {"stringUnit": {"state": "translated", "value": "No se recibieron eventos para este día."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Aucun événement reçu pour cette journée."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Nessun evento ricevuto per questo giorno."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Nie otrzymano wydarzeń na ten dzień."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Não foram recebidos eventos para este dia."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "В полученных данных нет событий на этот день."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "返回的结果中没有这一天的日程。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "傳回的結果中沒有這一天的行程。"}}
+      }
+    },
+    "No matching reminders were returned.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Keine passenden Erinnerungen in den Ergebnissen."}},
+        "es": {"stringUnit": {"state": "translated", "value": "No se recibieron recordatorios coincidentes."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Aucun rappel correspondant dans les résultats."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Nessun promemoria corrispondente nei risultati."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "W wynikach nie ma pasujących przypomnień."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Não foram recebidos lembretes correspondentes."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "В полученных данных нет подходящих напоминаний."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "返回的结果中没有符合条件的提醒事项。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "傳回的結果中沒有符合條件的提醒事項。"}}
+      }
+    },
+    "Only the first 30 events were returned.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Nur die ersten 30 Termine wurden zurückgegeben."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Solo se recibieron los primeros 30 eventos."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Seuls les 30 premiers événements ont été reçus."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Sono stati ricevuti solo i primi 30 eventi."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Otrzymano tylko pierwsze 30 wydarzeń."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Só foram recebidos os primeiros 30 eventos."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Получены только первые 30 событий."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "仅返回了前 30 个日程。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "僅傳回前 30 個行程。"}}
+      }
+    },
+    "Only the first 30 open reminders were returned.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Nur die ersten 30 offenen Erinnerungen wurden zurückgegeben."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Solo se recibieron los primeros 30 recordatorios pendientes."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Seuls les 30 premiers rappels en attente ont été reçus."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Sono stati ricevuti solo i primi 30 promemoria da completare."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Otrzymano tylko pierwsze 30 otwartych przypomnień."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Só foram recebidos os primeiros 30 lembretes pendentes."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Получены только первые 30 невыполненных напоминаний."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "仅返回了前 30 个未完成的提醒事项。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "僅傳回前 30 個未完成的提醒事項。"}}
+      }
+    },
+    "Open": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Offen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Pendientes"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "En attente"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Da fare"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Otwarte"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Pendentes"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Открытые"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "未完成"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "未完成"}}
+      }
+    },
+    "Outside the available dates": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Außerhalb des verfügbaren Zeitraums"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Fuera de las fechas disponibles"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "En dehors des dates disponibles"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Fuori dalle date disponibili"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Poza dostępnym zakresem dat"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Fora das datas disponíveis"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Дата вне доступного периода"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "超出可用日期范围"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "超出可用日期範圍"}}
+      }
+    },
+    "Overdue": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Überfällig"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Vencidos"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "En retard"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Scaduti"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Zaległe"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Em atraso"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Просроченные"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "已逾期"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "已逾期"}}
+      }
+    },
+    "Reminder data expired": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Die Erinnerungsdaten sind abgelaufen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Los datos de los recordatorios han caducado"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Les données des rappels ont expiré"}},
+        "it": {"stringUnit": {"state": "translated", "value": "I dati dei promemoria sono scaduti"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Dane przypomnień wygasły"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Os dados dos lembretes expiraram"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Данные напоминаний устарели"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "提醒事项数据已过期"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "提醒事項資料已過期"}}
+      }
+    },
+    "Reminders unavailable": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Erinnerungen nicht verfügbar"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Recordatorios no disponibles"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Rappels indisponibles"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Promemoria non disponibili"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Przypomnienia niedostępne"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Lembretes indisponíveis"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Напоминания недоступны"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "提醒事项不可用"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "提醒事項無法使用"}}
+      }
+    },
+    "Selected calendars · 7 days": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ausgewählte Kalender · 7 Tage"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Calendarios seleccionados · 7 días"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Calendriers sélectionnés · 7 jours"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Calendari selezionati · 7 giorni"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Wybrane kalendarze · 7 dni"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Calendários selecionados · 7 dias"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Выбранные календари · 7 дней"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "所选日历 · 7 天"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "所選行事曆 · 7 天"}}
+      }
+    },
+    "Selected lists": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Ausgewählte Listen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Listas seleccionadas"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Listes sélectionnées"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Elenchi selezionati"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Wybrane listy"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Listas selecionadas"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Выбранные списки"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "所选列表"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "所選列表"}}
+      }
+    },
+    "Selected lists only. Coverage is unverified.": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Nur ausgewählte Listen. Die Vollständigkeit wurde nicht geprüft."}},
+        "es": {"stringUnit": {"state": "translated", "value": "Solo las listas seleccionadas. No se ha verificado si están completas."}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Listes sélectionnées uniquement. L’exhaustivité n’est pas vérifiée."}},
+        "it": {"stringUnit": {"state": "translated", "value": "Solo elenchi selezionati. Completezza non verificata."}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Tylko wybrane listy. Kompletność danych nie została potwierdzona."}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Apenas listas selecionadas. Não se verificou se estão completas."}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Только выбранные списки. Полнота данных не проверена."}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "仅限所选列表。数据完整性未经验证。"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "僅限所選列表。資料完整性尚未驗證。"}}
+      }
+    },
+    "Show events": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Termine anzeigen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mostrar eventos"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Afficher les événements"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Mostra eventi"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Pokaż wydarzenia"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Mostrar eventos"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Показать события"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示日程"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "顯示行程"}}
+      }
+    },
+    "Show reminders": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Erinnerungen anzeigen"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Mostrar recordatorios"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "Afficher les rappels"}},
+        "it": {"stringUnit": {"state": "translated", "value": "Mostra promemoria"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Pokaż przypomnienia"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Mostrar lembretes"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Показать напоминания"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "显示提醒事项"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "顯示提醒事項"}}
+      }
+    },
+    "Upcoming": {
+      "localizations": {
+        "de": {"stringUnit": {"state": "translated", "value": "Demnächst"}},
+        "es": {"stringUnit": {"state": "translated", "value": "Próximos"}},
+        "fr": {"stringUnit": {"state": "translated", "value": "À venir"}},
+        "it": {"stringUnit": {"state": "translated", "value": "In arrivo"}},
+        "pl": {"stringUnit": {"state": "translated", "value": "Nadchodzące"}},
+        "pt-PT": {"stringUnit": {"state": "translated", "value": "Próximos"}},
+        "ru": {"stringUnit": {"state": "translated", "value": "Предстоящие"}},
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "即将到期"}},
+        "zh-Hant": {"stringUnit": {"state": "translated", "value": "即將到期"}}
+      }
+    }
+  },
+  "version": "1.0"
+}
