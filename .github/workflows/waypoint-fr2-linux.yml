@@ -1,0 +1,59 @@
+name: Waypoint FR2 Linux qualification
+on:
+  workflow_dispatch:
+    inputs:
+      runner_nonce:
+        description: Single-job FR2 runner nonce issued by the owner
+        required: true
+        type: string
+      source_sha:
+        description: Independently reviewed Waypoint source commit
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: waypoint-fr2-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: github.repository == 'wtf403/waypoint' && github.actor == 'wtf403' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.source_sha == 'bc3bce110eec3c9cacfe6f186c5087a2808c410b'
+    runs-on: ${{ format('waypoint-fr2-{0}', inputs.runner_nonce) }}
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact reviewed public Waypoint revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init waypoint
+          cd waypoint
+          git remote add origin https://github.com/wtf403/waypoint.git
+          git fetch --no-tags --depth=1 origin bc3bce110eec3c9cacfe6f186c5087a2808c410b
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = bc3bce110eec3c9cacfe6f186c5087a2808c410b
+      - name: Verify Linux runner and reviewed revision
+        shell: bash
+        working-directory: waypoint
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          test "$(id -u)" -ne 0
+          test ! -r /root
+          printf 'FR2 Linux x86_64 runner; %s vCPUs; source %s\n' "$(nproc)" "$(git rev-parse HEAD)"
+          echo "FR2 Linux qualification; exact source $(git rev-parse HEAD); no native iOS artifact" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run existing Waypoint source hygiene gates
+        working-directory: waypoint
+        run: |
+          python3 Tools/doc_comment_lint.py
+          python3 docs/protocol-examples/validate_examples.py
+          python3 docs/protocol-examples/check_source_references.py
+      - name: Run existing Apple Auth synthetic server contracts
+        working-directory: waypoint/services/waypoint-auth
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Report native Apple target boundary
+        run: |
+          echo 'Linux qualification only. Native iOS/watchOS archive requires authorized Apple platform SDKs, Xcode-compatible build tooling and separate signing/release approval.' >> "$GITHUB_STEP_SUMMARY"
